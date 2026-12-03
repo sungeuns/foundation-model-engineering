@@ -65,18 +65,20 @@ The chosen experts' mixture weights use the unmodified affinity scores in the do
 
 ```python
 import torch
-import torch.nn.functional as F
 
 
 def compute_moe_losses(router_logits, top_k_indices, alpha=1e-2, beta=1e-4):
     # logits: [T, E]; indices: [T, k]; padding already excluded
     tokens, experts = router_logits.shape
-    if tokens == 0 or top_k_indices.size(0) != tokens:
+    if tokens == 0 or top_k_indices.ndim != 2 or top_k_indices.size(0) != tokens:
         raise ValueError("require a non-empty matching token batch")
-    logits = router_logits.float()  # stable probability/normalizer arithmetic
-    assignment_fraction = F.one_hot(
-        top_k_indices, num_classes=experts
-    ).float().mean(dim=(0, 1))  # includes every selected assignment
+    if not 1 <= top_k_indices.size(1) <= experts:
+        raise ValueError("require 1 <= k <= expert count")
+    logits = router_logits.float()
+    selected = top_k_indices.reshape(-1)  # int64 IDs from topk on these logits
+    counts = torch.zeros(experts, device=logits.device, dtype=torch.long)
+    counts.scatter_add_(0, selected, torch.ones_like(selected))
+    assignment_fraction = counts.float() / selected.numel()
     mean_probability = logits.softmax(dim=-1).mean(dim=0)
     aux = alpha * experts * (assignment_fraction * mean_probability).sum()
     z_loss = beta * logits.logsumexp(dim=-1).square().mean()
@@ -84,6 +86,8 @@ def compute_moe_losses(router_logits, top_k_indices, alpha=1e-2, beta=1e-4):
 ```
 
 The example's assignment fractions sum to one. If an implementation instead normalizes by token count, their sum is $k$, and the coefficient has a different meaning. Distributed implementations must define whether balancing is local to a device/group or global, with consistent gradients and valid-token counts.
+
+With two tokens routed to experts `[[0, 2], [2, 1]]` among four experts, the counts are `[1, 1, 2, 0]`. Dividing by four routes gives fractions `[0.25, 0.25, 0.5, 0]`. A dense one-hot encoding gives the same counts, but at 8,192 tokens, eight routes each and 128 experts its int64 tensor alone occupies 64 MiB. Counting IDs uses 128 int64 counters (1 KiB) plus one increment per route (512 KiB). The router logits and probabilities still require separate memory.
 
 ## 6. Training and Recovery Contract
 

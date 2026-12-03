@@ -26,11 +26,11 @@ Foundation Model 의 파라미터가 1,000억(100B) 개를 넘어서면, 수학�
 이 문제를 완화하기 위해 Google은 **GPipe** [[1]](#ref-1) 를 도입했습니다. GPipe는 거대한 미니 배치(Mini-batch)를 더 작은 **마이크로 배치(Micro-batches)** 로 쪼갭니다. GPU 0이 마이크로 배치 1 ($F_1$) 을 처리하고 GPU 1로 넘기면, GPU 1이 $F_1$ 을 처리하는 동안 GPU 0은 곧바로 $F_2$ 처리를 시작할 수 있습니다. 이를 통해 파이프라인을 항상 '가득 찬' 상태로 유지하여 버블의 상대적 크기를 극적으로 줄입니다.
 
 ### 1F1B (One-Forward-One-Backward) 스케줄링
-GPipe는 활용도(Utilization) 문제는 해결했지만, 심각한 메모리 문제를 야기했습니다. GPipe는 *어떤* 역전파 마이크로 배치를 실행하기 전에 *모든* 순전파 마이크로 배치를 먼저 실행합니다. 이는 곧 GPU 0이 역전파가 도달할 때까지 모든 마이크로 배치에 대한 막대한 양의 활성화(Activations) 텐서를 메모리에 들고 있어야 함을 의미합니다.
+GPipe는 모든 마이크로배치의 순전파를 마친 뒤 역전파를 시작합니다. 따라서 첫 번째 단계는 순전파가 끝나는 시점에 모든 마이크로배치에 대해 역전파에 필요한 정보를 보관합니다. 무엇을 보관할지는 체크포인팅 방식에 따라 다릅니다. GPipe는 단계 경계의 활성화를 저장해 두고 역전파 때 중간값을 다시 계산할 수 있습니다 [[1]](#ref-1).
 
-현대의 프레임워크(Megatron-LM 등)는 GPipe 대신 **1F1B (One-Forward-One-Backward)** 스케줄을 사용합니다. 1F1B에서는 마지막 GPU가 특정 마이크로 배치의 순전파를 마치는 즉시 해당 마이크로 배치의 역전파를 실행합니다. 이 역전파는 파이프라인을 거슬러 올라가며 순전파와 교차(Interleave)하여 실행됩니다.
+동기식 **1F1B** 스케줄에서는 준비 구간이 지나면 한 단계에서 순전파와 역전파를 번갈아 실행합니다. 마이크로배치 하나의 역전파가 끝날 때마다 그 배치를 위해 보관한 활성화를 해제할 수 있습니다. 가중치 갱신은 여전히 모든 마이크로배치가 끝날 때까지 기다릴 수 있습니다.
 
-역전파를 조기에 실행함으로써, 1F1B는 활성화가 차지하고 있던 메모리를 즉각적으로 해제합니다. 파이프라인 버블의 크기는 수학적으로 GPipe와 동일하게 유지되면서도, **최대 메모리 풋프린트(Peak memory footprint)는 전체 마이크로 배치 수가 아닌 파이프라인 스테이지 수에 의해서만 제한** 되는 놀라운 효율을 달성합니다.
+아래 예제는 단계 네 개에 마이크로배치 여덟 개를 보냅니다. 첫 번째 단계에서 역전파를 기다리는 마이크로배치는 GPipe에서 최대 여덟 개, 1F1B에서 최대 네 개입니다. 전체 시간 슬롯 수는 같습니다. 두 스케줄 모두 각 연산 시간이 같다고 가정하고 통신과 재계산은 생략했습니다. 실제 바이트 수를 추정하려면 마이크로배치 하나가 보관하는 텐서 크기를 재고 파라미터, 옵티마이저 상태, 임시 버퍼도 따로 계산해야 합니다.
 
 ### 인터랙티브 시각화: GPipe vs 1F1B
 
@@ -78,7 +78,7 @@ Tensor Parallelism은 Transformer 블록 내부에 collective를 추가하므로
 
 **시퀀스 병렬화** 라는 용어는 여러 의미로 사용됩니다. Megatron 계열 텐서 병렬화에서는 보통 정규화·드롭아웃 같은 연산을 시퀀스 차원으로 샤딩하여 복제된 활성화 메모리를 줄이고 TP collective와 짝을 이룹니다. 이것만으로 모든 토큰이 통신 없이 전역 어텐션을 수행하는 것은 아닙니다.
 
-장문 컨텍스트 시스템은 **컨텍스트 병렬화** 또는 Ring Attention·Ulysses 같은 시퀀스 차원 어텐션 알고리즘도 사용합니다. 이들은 어텐션 토큰을 나누고 서로 다른 collective·메모리 패턴으로 키/값 또는 중간 블록을 교환합니다. 프레임워크가 사용하는 정의, 샤딩 텐서, causal·패딩 마스크의 정확성, 계층당 통신량을 기록합니다. 기법을 같은 것으로 취급하지 말고 실제 시퀀스 길이와 토폴로지에서 벤치마크합니다.
+Li 등은 시퀀스 병렬화라는 용어를 여러 장치가 통신하며 긴 시퀀스의 어텐션 계산을 나누는 기법에 사용합니다 [[3]](#ref-3). 장문 컨텍스트 시스템은 **컨텍스트 병렬화** 또는 Ring Attention·Ulysses 같은 시퀀스 차원 어텐션 알고리즘도 사용합니다. 이들은 어텐션 토큰을 나누고 서로 다른 collective·메모리 패턴으로 키/값 또는 중간 블록을 교환합니다. 프레임워크가 사용하는 정의, 샤딩 텐서, causal·패딩 마스크의 정확성, 계층당 통신량을 기록합니다. 기법을 같은 것으로 취급하지 말고 실제 시퀀스 길이와 토폴로지에서 벤치마크합니다.
 
 ## 4. 3D 병렬화와 자동 샤딩
 
@@ -104,8 +104,8 @@ Tensor Parallelism은 Transformer 블록 내부에 collective를 추가하므로
 </details>
 
 <details>
-<summary>Quiz 2: Pipeline Parallelism에서 1F1B (One-Forward-One-Backward) 스케줄이 GPipe와 정확히 동일한 크기의 파이프라인 버블을 가짐에도 불구하고 최대 메모리(Peak memory) 사용량을 극적으로 줄일 수 있는 이유는 무엇인가?</summary>
-*GPipe는 역전파를 시작하기 전에 모든 마이크로 배치의 순전파를 끝마쳐야 하므로, 파이프라인 앞단에 있는 GPU들은 모든 마이크로 배치의 활성화(Activations)를 동시에 메모리에 쌓아두어야 합니다. 반면 1F1B는 순전파와 역전파를 교차(Interleave)시킵니다. 특정 마이크로 배치의 역전파가 완료되는 즉시 해당 활성화 메모리가 해제됩니다. 따라서 1F1B의 최대 메모리 사용량은 전체 마이크로 배치의 수가 아니라 파이프라인 스테이지(깊이)의 수에 의해서만 제한됩니다.*
+<summary>Quiz 2: 단계 네 개와 마이크로배치 여덟 개일 때, 첫 단계의 최대 보관량이 여덟 개에서 네 개로 줄어드는 이유는 무엇인가요?</summary>
+*GPipe는 순전파 여덟 번을 마쳐야 저장한 활성화를 해제하기 시작합니다. 1F1B는 준비 구간 이후 다른 순전파가 남아 있어도 역전파를 끝낸 마이크로배치의 활성화를 해제합니다. 네 개는 첫 단계에서 동시에 보관한 최대 마이크로배치 수입니다. 바이트로 환산하려면 텐서 모양, 자료형, 재계산 방식을 알아야 합니다.*
 </details>
 
 <details>
@@ -127,8 +127,8 @@ Tensor Parallelism은 Transformer 블록 내부에 collective를 추가하므로
 
 ## References
 
-1. <a id="ref-1"></a>Huang, Y., et al. (2019). *GPipe: Easy Scaling with Micro-Batch Pipeline Parallelism.* NeurIPS. [arXiv:1811.06965](https://arxiv.org/abs/1811.06965).
+1. <a id="ref-1"></a>Huang, Y., et al. (2019). *GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism.* NeurIPS. [arXiv:1811.06965](https://arxiv.org/abs/1811.06965).
 2. <a id="ref-2"></a>Shoeybi, M., et al. (2019). *Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism.* [arXiv:1909.08053](https://arxiv.org/abs/1909.08053).
-3. <a id="ref-3"></a>Li, S., et al. (2021). *Sequence Parallelism: Making 4D Parallelism Possible.* [arXiv:2105.13120](https://arxiv.org/abs/2105.13120).
+3. <a id="ref-3"></a>Li, S., et al. (2021). *Sequence Parallelism: Long Sequence Training from System Perspective.* [arXiv:2105.13120](https://arxiv.org/abs/2105.13120).
 4. <a id="ref-4"></a>Zheng, L., et al. (2022). *Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning.* OSDI. [arXiv:2201.12023](https://arxiv.org/abs/2201.12023).
 5. <a id="ref-5"></a>PyTorch. *Tensor Parallelism APIs*. [PyTorch 문서](https://docs.pytorch.org/docs/stable/distributed.tensor.parallel.html).

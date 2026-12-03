@@ -288,9 +288,9 @@ This maintained table is in navigation order. Each inspected row binds its own i
 | 5.1 | `/chapter-5/sparse-vs-dense-models` | Inspected 2026-11-25 | 01f8735ffcc52bb919dfea3402cb6fbdb0313849c20a83c447820f04e5bb6c08 | 7908d7d81bd30342d4223623ac332bf1d17f91a47e55e1deb8ba8d3ee2b88c37 |
 | 5.2 | `/chapter-5/routing-algorithms` | Inspected 2026-11-15 | 3b83671dec53a4a69ee8c357d810ac48b3b2b069f1b54fdb76a8e567ae6ed3e7 | 436d75fa19297b28084c3bf55cb2e92e341e86d33370e1843de1c263a8f9d356 |
 | 5.3 | `/chapter-5/expert-parallelism` | Inspected 2026-11-25 | df54ccd0e27298c0c41c0cd3ff6104c3a5577f92bef8de72f50201f3e41e050a | 20913a153b99ed266ca7853becfac6cd36e8cda7c1450eda46a451932ec2486b |
-| 5.4 | `/chapter-5/collapsing-load-balancing` | Inspected 2026-11-15 | 9eafbfd1e7b75ad8196d586895ed76c5c16b609fb3b6d7c3c6450331d3fbec83 | e882e33f29592a27d156efc7b998c7f7d1fa8a3f2e8f63179ad4319ef47ab56a |
+| 5.4 | `/chapter-5/collapsing-load-balancing` | Inspected 2026-12-04 | 00f352ea5672dd38c23fe196d8a1edac22f20128ea9ece31e83728a13263c3b5 | efcd8758f3e62686e1f1e717bafd2bd9310f9fc983a849d54a2838f3850ab20e |
 | 5.5 | `/chapter-5/case-study` | Mechanical only | 233d28301c04e7e23dcd0fcca92bd41c79d09a16fd2a33cf29cc3715df60c1de | a29bae4a04b6688590d092d63d11a3ba43d0a19c6de3f09508e7384eb4f54d1a |
-| 6.1 | `/chapter-6/data-engineering-at-scale` | Inspected 2026-11-15 | c962ed779370d70734cdc1d8dad26fd622732ab5add4b42eb33ca13d4e9e1978 | 196b5d2f730cb1450a5c68054444814151be61cda197d8cad6d5e761caf2e85e |
+| 6.1 | `/chapter-6/data-engineering-at-scale` | Inspected 2026-12-04 | b424c667d1b266c2e491ffbf256a97f163fcd3a73344e63773aafa1599bab0bc | 8d04988d4451faea91bb7a098de4d3ab81651d621781ac3bfeff29d09e711f97 |
 | 6.2 | `/chapter-6/tokenization-science` | Mechanical only | 7ba6775126c477f22a17c635ab98ad31750024efc719d1a719edaa46b4acc746 | 1885f6495fb1c739c2dd034c5ea36d8267e97382c90d1e9e97665cc1589d31f4 |
 | 6.3 | `/chapter-6/large-scale-training-stability` | Inspected 2026-11-25 | 13d79942a8362d2ba33e34a33d8e955ca62dae5cfbb6bf3efa0a6bc53132fa8d | 56952bb6a5ad0a59fead3570c94c1afec2dd3db49715d00e996e78b9cb91abf9 |
 | 6.4 | `/chapter-6/infrastructure` | Mechanical only | b6d232e0decc655e38767ca986e99f77e30350ea24241c4bbf8e74737e3779b1 | b51344d034e91b490957311ea8525b46aa9ff09ae2f602ed8481a44513546c06 |
@@ -298,7 +298,7 @@ This maintained table is in navigation order. Each inspected row binds its own i
 | 6.6 | `/chapter-6/optimization-mechanics` | Inspected 2026-11-17 | 942111c9629675b61e7af38dd1e0bb94a0dbe0aeff5c9d142fd7c7d0cc167b3e | 948f68b51e05f15a67755538714f595ff03ec214fe3c5d518eb6ebbff8000c22 |
 | 7.1 | `/chapter-7/data-parallelism` | Inspected 2026-11-25 | eecaa47ef2fc9ebce452537b2f33bcc85cb1f5e9e5402e344717910448d6db88 | 280bfc7f51b28ddb9fe913917ae9a0497f707ce9c5c9d3f38d5f953709f5f1d8 |
 | 7.2 | `/chapter-7/zero-redundancy-optimizer` | Inspected 2026-11-25 | 1d59bd55d74d312c61666b7a80158d28487d57ca3dbe4677029b7cbc03c85296 | 4992cea430e8dd37ecf27e13aa7158d27b9d43445b6cfe248a89dd9bf44558d1 |
-| 7.3 | `/chapter-7/model-and-pipeline-parallelism` | Inspected 2026-11-15 | 0832cffc306946b61c817850cb07cdbebf0d06aadfe607b6b7dfe75d14d010bf | b645ef818ecb8e33702468b9dcacf90a130b6c229ed8603d055736e2e62f5db4 |
+| 7.3 | `/chapter-7/model-and-pipeline-parallelism` | Inspected 2026-12-04 | 185b5ad9265a25acdc9f74288d4072ec06c8af40848df36e2cad726d4ffcdb30 | 0b1540c12fc8d86708a3a93101f9dd9a384d7312838a703362d1aa8aa4139b0e |
 | 7.4 | `/chapter-7/flash-attention` | Mechanical only | 0087367d51afc79525d915f2ce52f5b6a7a61af166a1df98dc14224e1bf99bc0 | 99be786fef071e4d7cc5307302bac987c71c40ecdac3fdf506861049433e7098 |
 | 7.5 | `/chapter-7/tiny-decoder-lab` | Inspected 2026-11-25 | e855d8e90f0da026ba2b97b342f6b6feee3f264d0f46bf8a985ac077ed4eebfc | 9299aa74b6e4dabec77479c7b7525af56a827f90ba8795c58e4d103bc33093e8 |
 | 8.1 | `/chapter-8/power-law` | Inspected 2026-11-25 | d9ddae9989d61f9dec504a5b8a86c009fe5bb57658d489991f81c1d33d3c66f6 | 482270405ec30af6901da2b5baeffa4f2321c13de63203f3ea1861b0cc526e93 |
@@ -810,3 +810,5 @@ In §§2.2 and 17.4, checked missing inline citations against their primary sour
 For §17.4, recalculated the two review queues at a fixed false-positive rate and recall, checked the Korean terminology and linked the worked example to the bilingual search descriptions.
 
 Checked Google’s December 2 release against the two latency comparisons in §11.2. Both editions use a separate hypothetical playback trace with the same timestamps.
+
+Parsed 188 fenced Python examples across both editions. Compared the §5.4 routing loss and its gradient against the dense assignment reference on CPU, including 8,192 tokens, 128 experts and eight routes. Checked metadata for 247 distinct arXiv IDs and investigated low title matches. Replaced the unrelated polynomial paper in the data engineering lesson with the VLDB Delta Lake paper and checked the GPipe and sequence-parallelism titles against their papers. The pipeline lesson now explains what its schedule counts before converting that count to bytes.

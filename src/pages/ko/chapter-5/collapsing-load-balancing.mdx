@@ -65,18 +65,20 @@ $$
 
 ```python
 import torch
-import torch.nn.functional as F
 
 
 def compute_moe_losses(router_logits, top_k_indices, alpha=1e-2, beta=1e-4):
     # logits: [T, E]; indices: [T, k]; padding already excluded
     tokens, experts = router_logits.shape
-    if tokens == 0 or top_k_indices.size(0) != tokens:
+    if tokens == 0 or top_k_indices.ndim != 2 or top_k_indices.size(0) != tokens:
         raise ValueError("require a non-empty matching token batch")
-    logits = router_logits.float()  # stable probability/normalizer arithmetic
-    assignment_fraction = F.one_hot(
-        top_k_indices, num_classes=experts
-    ).float().mean(dim=(0, 1))  # includes every selected assignment
+    if not 1 <= top_k_indices.size(1) <= experts:
+        raise ValueError("require 1 <= k <= expert count")
+    logits = router_logits.float()
+    selected = top_k_indices.reshape(-1)  # int64 IDs from topk on these logits
+    counts = torch.zeros(experts, device=logits.device, dtype=torch.long)
+    counts.scatter_add_(0, selected, torch.ones_like(selected))
+    assignment_fraction = counts.float() / selected.numel()
     mean_probability = logits.softmax(dim=-1).mean(dim=0)
     aux = alpha * experts * (assignment_fraction * mean_probability).sum()
     z_loss = beta * logits.logsumexp(dim=-1).square().mean()
@@ -84,6 +86,8 @@ def compute_moe_losses(router_logits, top_k_indices, alpha=1e-2, beta=1e-4):
 ```
 
 이 예제의 할당 비율 합은 1입니다. 토큰 수로 정규화하는 구현에서는 합이 $k$ 가 되어 계수의 의미도 달라집니다. 분산 구현은 device/group 내부 또는 전역 중 어느 범위에서 균형을 계산할지, 그래디언트와 유효 토큰 수를 어떻게 일치시킬지 정해야 합니다.
+
+전문가 네 개 중 두 토큰이 각각 `[[0, 2], [2, 1]]`로 배정되면 전문가별 횟수는 `[1, 1, 2, 0]`입니다. 전체 경로 네 개로 나누면 비율은 `[0.25, 0.25, 0.5, 0]`가 됩니다. 원-핫 인코딩으로 세어도 결과는 같지만, 토큰 8,192개가 각각 전문가 128개 중 여덟 개를 고르면 int64 원-핫 텐서 하나만으로 64 MiB를 차지합니다. ID를 직접 세면 int64 카운터 128개(1 KiB)와 경로마다 더할 값 하나(총 512 KiB)를 사용합니다. 라우터 로짓과 확률을 저장할 메모리는 별도로 필요합니다.
 
 ## 6. 학습·복구 계약
 

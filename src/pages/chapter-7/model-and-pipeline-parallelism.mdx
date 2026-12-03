@@ -26,11 +26,11 @@ The naive approach to PP is disastrous for hardware utilization. If GPU 0 proces
 To mitigate this, Google introduced **GPipe** [[1]](#ref-1). GPipe divides a large mini-batch into smaller **micro-batches**. GPU 0 processes Micro-batch 1 ($F_1$) and immediately passes it to GPU 1. While GPU 1 works on $F_1$, GPU 0 can start processing $F_2$. This keeps the pipeline "full" and drastically shrinks the relative size of the bubble.
 
 ### 1F1B (One-Forward-One-Backward)
-While GPipe solves the utilization problem, it creates a severe memory problem. GPipe executes *all* forward micro-batches before executing *any* backward micro-batches. This means GPU 0 must store the activations for every single micro-batch in memory until the backward pass eventually arrives.
+GPipe schedules every microbatch forward before starting the backward sweep. Stage 0 must therefore retain information for every microbatch at the end of the forward sweep. Which tensors it keeps depends on the checkpointing policy. GPipe can save boundary activations and recompute intermediate values during backward [[1]](#ref-1).
 
-Modern frameworks (like Megatron-LM) replace GPipe with the **1F1B (One-Forward-One-Backward)** schedule. In 1F1B, as soon as the last GPU finishes a forward pass for a micro-batch, it immediately executes the backward pass. This backward pass propagates up the pipeline, interleaving with forward passes.
+In a synchronous **1F1B** schedule, a stage alternates forward and backward work after warm-up. Each completed backward lets the stage release the saved activations for that microbatch. The optimizer can still wait for all microbatches in the batch before updating weights.
 
-By running backward passes early, 1F1B frees the activation memory immediately. While the pipeline bubble size remains mathematically identical to GPipe, the **peak memory footprint is drastically reduced**, bounded only by the number of pipeline stages rather than the number of micro-batches.
+Follow stage 0 in the four-stage, eight-microbatch example below. GPipe has eight microbatches waiting for backward at its peak. Here 1F1B peaks at four and takes the same number of time slots. Both schedules assume equal operation times and omit communication and recomputation. To estimate actual bytes, measure the tensors retained per microbatch and account separately for parameters, optimizer state and temporary buffers.
 
 ### Interactive Visualization: GPipe vs 1F1B
 
@@ -78,7 +78,7 @@ Tensor parallelism introduces collectives inside Transformer blocks, so latency,
 
 The term **sequence parallelism** is overloaded. In Megatron-style tensor parallelism, sequence parallelism commonly shards operations such as normalization and dropout along the sequence dimension, reducing replicated activation memory while pairing with TP collectives. It does not by itself make every token attend globally without communication.
 
-Long-context systems also use **context parallelism** or sequence-dimension attention algorithms such as Ring Attention and Ulysses. They partition tokens for attention and exchange key/value or intermediate blocks with different collective and memory patterns. Record which definition the framework uses, which tensors are sharded, whether causal and padding masks remain correct, and the communication volume per layer. Benchmark the exact sequence length and topology rather than treating these methods as interchangeable.
+Li and colleagues use sequence parallelism to distribute long-sequence attention through communication among devices [[3]](#ref-3). Long-context systems also use **context parallelism** or sequence-dimension attention algorithms such as Ring Attention and Ulysses. They partition tokens for attention and exchange key/value or intermediate blocks with different collective and memory patterns. Record which definition the framework uses, which tensors are sharded, whether causal and padding masks remain correct, and the communication volume per layer. Benchmark the exact sequence length and topology rather than treating these methods as interchangeable.
 
 ## 4. 3D Parallelism & Automated Sharding
 
@@ -104,8 +104,8 @@ Manually mapping a neural network to a 3D hardware topology is an agonizing engi
 </details>
 
 <details>
-<summary>Quiz 2: In Pipeline Parallelism, why does the 1F1B (One-Forward-One-Backward) schedule drastically reduce peak memory compared to GPipe, even though both have the exact same pipeline bubble size?</summary>
-*GPipe processes all forward micro-batches before starting any backward passes, forcing the early pipeline stages to store the activations for every single micro-batch in memory simultaneously. 1F1B interleaves the passes. As soon as a micro-batch completes its backward pass, its activations are freed. Therefore, 1F1B's peak memory is bounded by the number of pipeline stages, independent of the total number of micro-batches.*
+<summary>Quiz 2: With four stages and eight microbatches, why does the stage-0 peak fall from eight to four in the example?</summary>
+*GPipe completes all eight forwards before freeing any saved activations. After warm-up, 1F1B can retire a microbatch while other forwards are still pending. Four counts the peak live microbatches on stage 0. Converting that count into bytes requires the tensor shapes, dtype and recomputation policy.*
 </details>
 
 <details>
@@ -127,8 +127,8 @@ Manually mapping a neural network to a 3D hardware topology is an agonizing engi
 
 ## References
 
-1. <a id="ref-1"></a>Huang, Y., et al. (2019). *GPipe: Easy Scaling with Micro-Batch Pipeline Parallelism.* NeurIPS. [arXiv:1811.06965](https://arxiv.org/abs/1811.06965).
+1. <a id="ref-1"></a>Huang, Y., et al. (2019). *GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism.* NeurIPS. [arXiv:1811.06965](https://arxiv.org/abs/1811.06965).
 2. <a id="ref-2"></a>Shoeybi, M., et al. (2019). *Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism.* [arXiv:1909.08053](https://arxiv.org/abs/1909.08053).
-3. <a id="ref-3"></a>Li, S., et al. (2021). *Sequence Parallelism: Making 4D Parallelism Possible.* [arXiv:2105.13120](https://arxiv.org/abs/2105.13120).
+3. <a id="ref-3"></a>Li, S., et al. (2021). *Sequence Parallelism: Long Sequence Training from System Perspective.* [arXiv:2105.13120](https://arxiv.org/abs/2105.13120).
 4. <a id="ref-4"></a>Zheng, L., et al. (2022). *Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning.* OSDI. [arXiv:2201.12023](https://arxiv.org/abs/2201.12023).
 5. <a id="ref-5"></a>PyTorch. *Tensor Parallelism APIs*. [PyTorch documentation](https://docs.pytorch.org/docs/stable/distributed.tensor.parallel.html).
