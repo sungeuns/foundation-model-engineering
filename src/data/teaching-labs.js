@@ -117,6 +117,10 @@ export const teachingLabGroups = [
     id: 'evidence',
     title: localized('Does the evidence support the answer?', '주어진 근거로 답할 수 있을까?'),
     tasks: [
+      task('/chapter-14/vector-indexing-and-db-solutions', 'filtered-recall',
+        'Find how many candidates a search needs to return both eligible documents.',
+        '열람 가능한 문서 두 건을 모두 찾으려면 후보가 몇 개 필요한지 구하세요.',
+        [file('python', '/labs/filtered_recall.py')]),
       task(retrieval.chapter, 'multilingual-retrieval-check',
         'Compare BM25 and multilingual E5 when a Korean query searches English manuals.',
         '한국어 질문으로 영어 안내문을 찾을 때 BM25와 다국어 E5의 검색 결과를 비교하세요.',

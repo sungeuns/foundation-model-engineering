@@ -10,11 +10,11 @@ import CnnVisualizer from '../../components/chapter-2/CnnVisualizer';
 
 A reviewer writes “This movie was not good at all.” A sentence classifier could count the words *not* and *good*, but those counts would stay the same if we swapped them. A TextCNN filter gives each position in a short phrase its own weights. In the [worked example](#textcnn-filter-example), swapping those words changes the pooled feature from 2 to 1. A classifier can use that difference when it predicts a label.
 
-### **Motivation: The Need for Speed**
+## Motivation: The Need for Speed
 
 A conventional RNN needs the previous hidden state to compute the next one. Within a convolutional layer, each position reads its own window from the same input. All the windows can be evaluated in parallel. Actual speed also depends on the number of layers, tensor sizes, kernels and hardware.
 
-### **The Metaphor: The Reading Glass**
+### The Metaphor: The Reading Glass
 
 Imagine moving a three-word reading glass one word at a time. Each stop gives the filter one local score. Max-over-time pooling keeps the strongest response for that filter, so the number reaching the classifier no longer tells it where the response occurred.
 
@@ -38,7 +38,9 @@ Give *not* the embedding $(1,0)$, *good* the embedding $(0,1)$, and every other 
 
 Before swapping the words, the five raw scores are $[-1,-2,1,2,-1]$. ReLU gives $[0,0,1,2,0]$, so 2 survives pooling. Swap the two words and the strongest response falls to 1 at starts 1 and 4. Pooling passes one number even when two windows tie. This filter was chosen to make the arithmetic visible. A class probability would require a trained classifier and an output transformation.
 
-## Breakthrough Architectures
+<a id="breakthrough-architectures"></a>
+
+## Kim’s sentence classifier
 
 Kim’s 2014 sentence classifier used 100 filters at each of widths 3, 4 and 5. One maximum per filter gives $3\times100=300$ features for the classifier. Kim compared randomly initialized, pretrained frozen, and fine-tuned word vectors, among other variants, on sentence classification benchmarks. The learned filters need not correspond to named linguistic rules [[1]](#ref-1).
 

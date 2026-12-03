@@ -272,9 +272,9 @@ This maintained table is in navigation order. Each inspected row binds its own i
 | 1.4 | `/chapter-1/bitter-lesson` | Inspected 2026-11-25 | a9734cd48043475a436dce8ac4bf6dcb9695e12adb0c518f95cc022c5b926370 | 8ef44e8465f5b8d8cb23f7e97b9192f976d086b6aee03d576c860691ca039c0e |
 | 1.5 | `/chapter-1/learning-path-and-mastery` | Inspected 2026-11-17 | 0f8f04bb12ad70521b3c701fae89e83133b936a5d28d74a07b17d6a0f9d55c12 | 7afd35142e5986833e81c484c1c3d7fe0b717d7d728be32693fb4ec93a0ff029 |
 | 2.1 | `/chapter-2/markov-chains-to-rnns` | Inspected 2026-11-25 | e22a9fc9937c5f2484b77344235ddad1ce661a3e5b8dafc23a618959c7612fe2 | 48a1c052e2261bde6058fb0f204ce413ae7e03acddd6b95d6ef1a4628ce96079 |
-| 2.2 | `/chapter-2/vanishing-exploding-gradients` | Inspected 2026-11-15 | f883974659fb302e235151e51e0cffb5a6f9418089342fa6be149d94c207ffac | 7a4baf6b5be2bf9ff72621f15581483e6595c47296cb169d5d1c03395b882385 |
+| 2.2 | `/chapter-2/vanishing-exploding-gradients` | Inspected 2026-12-04 | 02f1af1de5198e4ad8492fc92e3e1e3ce6c63e099e5c1639ca1bc999746f6e3b | babc6bd34a6169ee3e4f25ba5f67bcf3db9bc6a350c5bb923f246ba75274f9fe |
 | 2.3 | `/chapter-2/dawn-of-attention` | Inspected 2026-11-25 | 9d4d10844df85b73e86171a5d6e2fca5ba60492e9c8c588b91cda52c9035b7c3 | 0c1ee582b7fa825c0e51faf268d0b585210bd10aa7a2aa7b75700ecd2b0f9506 |
-| 2.4 | `/chapter-2/cnns-for-nlp` | Inspected 2026-11-25 | 325543b031a0af62c68dc5d50185a3dd4c5dfe74c698f4c5c5039897216837be | 46fed3ed8a21f06a1f93875d4c4fa18e3fe3efdd9cb27d7ac3b7b9432ba05fe8 |
+| 2.4 | `/chapter-2/cnns-for-nlp` | Inspected 2026-12-04 | ba5ef4602c00ef75ff86009fe7d55dd5b8288c9ac49b8dcb05b769a53389d2a7 | f51a51da206c79259615682550fef46aa06c28a1013ac58ca8b7827182188502 |
 | 3.1 | `/chapter-3/self-attention-mathematics` | Inspected 2026-11-25 | 66d78404bf11b7765a62237eb7a1e685ae13c39b5bb2a4cc5e81653ecc0fe783 | 675e58f127fc9e2618f2dbd556d554e72576fbcb8c0a3032398d6839eaf2b6df |
 | 3.2 | `/chapter-3/multi-head-attention` | Inspected 2026-11-25 | bc5026a7ec1b9aa4d5bc4589f7f6011630bc877efcb8d179954ee0560d8a705f | 4316a26ed2c414ccdb0c4f4ad6642d98286b9350748fd362920a1d183cac8b68 |
 | 3.3 | `/chapter-3/position-encoding-strategy` | Inspected 2026-11-25 | 3bf657d00573be4a6ad6b8384b52e2451d7535a8087d12ae4b90478de7f520b7 | b41b53f6f42b514e50bde14247d432181b57acf5f4eb1c6cefd17a57fb819884 |
@@ -335,7 +335,7 @@ This maintained table is in navigation order. Each inspected row binds its own i
 | 13.4 | `/chapter-13/knowledge-distillation` | Mechanical only | 0bd1cd77287c91efbec7971da692b013673de8d9d15b634bb7ef44ad8c008c00 | f10ce58a6a3ffedc0f988f40c782b8b8731b02eaa8eed8739e14b1f9c0c15f98 |
 | 13.5 | `/chapter-13/advanced-quantization` | Inspected 2026-11-15 | 27a364583a8df29cdea48119e65184594a4c27ab9f8f22437778a330596d4a3b | b55fe9860d8cf44911a1bf6508787d6c865bfbdf548adff861878ccdf10fd691 |
 | 14.1 | `/chapter-14/lexical-to-semantic-search` | Mechanical only | 574d2f06bca9f1e9abfb7f9dc24e53fa7663593dc2b2c639166427c55a192525 | 1325e1a8df962341a047b9d4eed6316547d3924ff664f0328d02d2f8166df949 |
-| 14.2 | `/chapter-14/vector-indexing-and-db-solutions` | Mechanical only | b05cb9aae6df7f6e0cd6fe781d78745f295de704e51b507520b787435b2aa576 | 1267760b1088795e8ca2d69ac2cee83ead1a36c748fe2a02d073e9f46019af8e |
+| 14.2 | `/chapter-14/vector-indexing-and-db-solutions` | Inspected 2026-12-04 | db2f12f82ac4ac8b79ac2dcd42c49ebb1f7473250f99fd3fa2f7724e01c5eb18 | 39f383367768da4a02f7ece1193fac0f6b0d23b052dead290375bd59f459bd33 |
 | 14.3 | `/chapter-14/advanced-retrieval` | Inspected 2026-11-25 | 9d36c4745fed765a1bc1d313e25a34dcff6d3a98454117ed3f068b5011014de5 | 3fd737ee0f924360584f111037eb2eea565eb57df15498251914528cae92396a |
 | 14.4 | `/chapter-14/rag-orchestration` | Inspected 2026-11-25 | da01996eb65c39df3866cf23dc3831a4707ed3b9687c025eca9a7d6897b063cb | 4d34716b838c5514941a298fb0e7bce2f8a5babdf2b7cc30cfb718347cc8a2f8 |
 | 14.5 | `/chapter-14/graphrag-and-ontology` | Inspected 2026-11-25 | 1d56da922b530c30f04507318a0384f06ab78fde769574a20d96de1d2777026e | 0a9106cf60adb75afe3e3dd465c6c642b79fe2153b696ad812a7cc9e745cb780 |
@@ -355,7 +355,7 @@ This maintained table is in navigation order. Each inspected row binds its own i
 | 17.1 | `/chapter-17/academic-benchmarks` | Inspected 2026-11-25 | 2bb8eb0b33d4bc24dcae8ae506f5ca0f23f4025551732b56eb2a87c1ea1b776b | 74665b79d10ce15471f22bffafee43cd28ef36d230c23b59c76e37bf4139ee19 |
 | 17.2 | `/chapter-17/llm-as-a-judge` | Inspected 2026-11-25 | c57401335205ae3dc187e512d28443027ed79d13a6858df675662fe7dbe97ce4 | fed0a9a3459a3eb9683eb1576383f225b0943f807dfd1b3564bdb8603f8986d7 |
 | 17.3 | `/chapter-17/elo-rating-and-leaderboards` | Inspected 2026-11-25 | 682ffbd445359a82ff596b99a004dfc2ebea6fe1a166e7a912c6b8c52be21afd | a7882a55e09b6529bd4355425f44b3f8a640dd32c01a1706e39756616a36d22b |
-| 17.4 | `/chapter-17/contamination-issues` | Mechanical only | 38a0cad52c7504804a57a8cc2deed94a3ac2fe68f7648809261abad1cf6b4fa5 | ad7b87426dcdde29f69a6921696a462359e7681d7d3b5ee5c11f3d80ec0a71c7 |
+| 17.4 | `/chapter-17/contamination-issues` | Inspected 2026-12-04 | bc653611b2b843a79f970fe8ad756595d09348d6b82b76c2c32496809e56f4c9 | e9758ec4deecf8fb81879749f7b7b5c2d27f84fe227ba2f9a49387553deaa958 |
 | 17.5 | `/chapter-17/production-evaluation-and-release-gates` | Inspected 2026-11-25 | d2917516ef75c2ede2cd4db285a221090b09f181104e7112bd388f427ecc5298 | cb7d670ce7898fe43516e3cc8a38e295b6e24bba8e3a65c7579c61f3e03b9fb3 |
 | 17.6 | `/chapter-17/commercial-model-benchmarks` | Inspected 2026-11-25 | 15f948d7aeb3f3d5f2be34a53884509ec092a460abb6976579f15a661c5814ec | 0e6ee462d8e9fabb624a3f43cdb7ec916fa159115632cfb5386f4fa984c55069 |
 | 17.7 | `/chapter-17/experimental-design-and-uncertainty` | Inspected 2026-11-25 | a49f4705d53ea21959540b6d9cbaade29cdd63310712a6f8e2d67eb9288746cc | 8040249564bacddeebe7eda07ece30695e580990c258f0393284df9e3d07735f |
@@ -800,3 +800,9 @@ On the first public build, a keyboard press in the expert trace could precede Re
 The GeekNews announcement links directly to the Korean KV cache and continuous batching lessons. Checked that both links open the intended exercises. In §§12.3 and 12.5, the first HTML response now includes the unified timeline. Readers using a browser without JavaScript can also inspect all three schedules and the KV handoff. In both languages, the controls enable when the program can handle input. Checked first paint, keyboard selection, replay, reduced motion and all time labels on narrow screens.
 
 Each of the 20 published chapter groups now has an address in both tables of contents. The chapter breadcrumb returns the reader to its actual lesson list. The last four groups contain seven evaluation lessons, four on safety, four on interpretability and seven on emerging architectures in each edition. Publication counts describe available lessons. The manuscript table above records editorial inspection dates separately.
+
+### December 4, 2026 — Paired manuscript review
+
+Compared heading, quiz, code-fence and reference counts and external URL sets across all 108 language pairs. The CNN lesson had a different heading hierarchy. Section 14.2 now follows one query through candidate selection, access filtering and evaluation against the eligible reference. Both editions include the same distances and empty-reference convention. Other rows retain their prior inspection evidence.
+
+In §§2.2 and 17.4, checked missing inline citations against their primary sources. The RNN comparison now gives the conditions for counting affine blocks, and the contamination example distinguishes recognizing original wording from evidence of training exposure.

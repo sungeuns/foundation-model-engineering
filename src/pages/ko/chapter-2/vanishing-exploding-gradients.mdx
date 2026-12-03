@@ -8,7 +8,7 @@ import { GradientVisualizer } from '../../../components/chapter-2/GradientVisual
 
 # 2.2 기울기 소실 및 폭주 (Vanishing & Exploding Gradients)
 
-순환 신경망(RNN)은 이론적으로 긴 시퀀스를 처리할 수 있는 능력을 갖추고 있지만, **기울기 소실(Vanishing Gradient)** 및 **기울기 폭주(Exploding Gradient)** 문제로 인해 이들을 효과적으로 학습시키는 것은 딥러닝에서 가장 큰 과제 중 하나였습니다.
+50번째 시점의 정답을 알려면 첫 입력을 기억해야 한다고 합시다. 첫 시점까지 학습 신호가 얼마나 전달될까요? 순환 신경망에서는 각 시점의 국소 미분을 차례로 곱한 값이 신호의 크기를 좌우합니다 [[3]](#ref-3).
 
 ---
 
@@ -17,7 +17,7 @@ import { GradientVisualizer } from '../../../components/chapter-2/GradientVisual
 * **기울기 소실 (Vanishing Gradients)** 은 모델이 먼 과거를 잊게 만듭니다. 업데이트를 위한 신호가 너무 작아져서 모델이 시퀀스의 앞부분으로부터 학습하는 것을 멈춥니다.
 * **기울기 폭주 (Exploding Gradients)** 는 모델이 과도하게 반응하게 만듭니다. 먼 과거의 작은 변화가 현재에 거대하고 혼란스러운 변화를 일으켜 학습을 불안정하게 만듭니다.
 
-이 문제는 장기 종속성을 훨씬 더 잘 처리하는 LSTM과 결과적으로 트랜스포머의 탄생을 촉발했습니다.
+게이트가 있는 순환 신경망에서는 이전 시점으로 신호가 전달될 경로가 하나 더 생깁니다.
 
 ---
 
@@ -46,10 +46,9 @@ $$\frac{\partial h_t}{\partial h_0}=J_tJ_{t-1}\cdots J_1$$
 BPTT에서 연쇄 법칙을 모방하여 1보다 작은 가중치 값을 반복적으로 곱함으로써 기울기가 어떻게 사라지는지 시뮬레이션할 수 있습니다.
 
 ```python
-import torch
 
 # 가중치 미분값 시뮬레이션 (활성화 함수 미분값 * 가중치)
-# 이 값이 < 1이면 소실되고, > 1이면 폭주합니다.
+# 절댓값이 1보다 작으면 곱이 줄어들고, 1보다 크면 커집니다.
 w_derivative = 0.9
 
 # 시퀀스 길이
@@ -94,7 +93,7 @@ plt.show()
 
 ### LSTM: 장단기 메모리 (Long Short-Term Memory)
 
-1997년 Sepp Hochreiter와 Jürgen Schmidhuber는 기울기 소실 문제를 해결하기 위해 LSTM을 제안했습니다. Sepp Hochreiter는 이미 1991년 그의 졸업 논문에서 기울기 소실 문제의 원인을 규명한 바 있습니다.
+Hochreiter와 Schmidhuber는 1997년에 LSTM을 제안했습니다 [[1]](#ref-1). 아래 그림은 이후 Gers 등이 도입한 망각 게이트를 포함한 구조입니다 [[4]](#ref-4).
 
 #### 직관적 해석: 컨베이어 벨트로서의 셀 상태
 LSTM의 핵심 혁신은 **셀 상태(Cell State, $c_t$)** 의 도입입니다. 기존 RNN의 은닉 상태($h_t$)가 매 단계마다 복잡한 비선형 변환을 거치며 정보가 손실되거나 왜곡되는 것과 달리, 셀 상태는 일종의 **선형 컨베이어 벨트** 역할을 합니다. 정보는 이 벨트를 타고 큰 변화 없이 미래로 흘러갈 수 있습니다.
@@ -128,12 +127,12 @@ LSTM은 **일기장**과 같습니다.
 
 ### GRU: 게이트 순환 유닛 (Gated Recurrent Unit)
 
-2014년 조경현 교수 등이 제안한 GRU는 LSTM의 복잡한 구조를 단순화한 모델입니다.
+Cho 등은 인코더와 디코더로 이루어진 번역 모델에 리셋 게이트와 업데이트 게이트를 갖춘 순환 유닛을 사용했습니다 [[2]](#ref-2).
 
 #### 특징
 - 망각 게이트와 입력 게이트를 하나의 **업데이트 게이트**로 통합했습니다.
 - 셀 상태와 은닉 상태를 하나로 합쳐 구조가 더 단순합니다.
-- 파라미터 수가 적어 연산량이 적고, 데이터가 적은 상황에서 LSTM보다 우수한 성능을 보이기도 합니다.
+- 입력과 은닉 상태의 차원이 같을 때, 일반적인 GRU는 한 시점에 게이트 두 개와 후보 상태 하나를 계산합니다. LSTM에서는 게이트 세 개와 후보 상태 하나를 계산합니다.
 
 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', margin: '20px 0' }}>
 <div style={{ maxWidth: '600px', width: '100%' }}>
@@ -146,14 +145,13 @@ LSTM은 **일기장**과 같습니다.
 
 ### RNN vs LSTM vs GRU 비교
 
-| 특징 | 표준 RNN | LSTM | GRU |
-| :--- | :--- | :--- | :--- |
-| **구조** | 단순함 (1개의 tanh 레이어) | 복잡함 (4개의 상호작용 레이어) | 중간 (3개의 상호작용 레이어) |
-| **메모리 메커니즘** | 은닉 상태만 존재 | 셀 상태 + 은닉 상태 | 은닉 상태만 존재 (통합됨) |
-| **게이트 수** | 없음 | 3개 (Forget, Input, Output) | 2개 (Reset, Update) |
-| **장기 종속성 해결**| 어려움 (기울기 소실) | 매우 우수 | 우수 |
-| **연산 속도** | 빠름 | 느림 | 중간 |
-| **파라미터 수** | 가장 적음 | 가장 많음 | 중간 |
+| 은닉 차원이 같을 때 | tanh RNN | 망각 게이트가 있는 LSTM | GRU |
+|---|---|---|---|
+| 다음 시점으로 전달하는 상태 | 은닉 상태 | 은닉 상태와 셀 상태 | 은닉 상태 |
+| 학습하는 게이트 | 없음 | 입력, 망각, 출력 | 리셋, 업데이트 |
+| 시점당 아핀 변환 블록 수 | 1 | 4 | 3 |
+
+지연 시간을 비교하려면 배치 크기, 시퀀스 길이, 정밀도, 하드웨어를 고정하고 배포할 구현을 측정하세요. 기억 유지 능력은 같은 과제에서 단서와 예측 사이의 거리만 바꿔 확인할 수 있습니다.
 
 ---
 
@@ -181,7 +179,7 @@ LSTM은 **일기장**과 같습니다.
 
 <details>
 <summary>Quiz 5: LSTM과 GRU의 가장 큰 차이점은 무엇인가요?</summary>
-*LSTM은 세 가지 게이트(망각, 입력, 출력)를 가지며 셀 상태와 은닉 상태를 별도로 유지합니다. GRU는 두 개의 게이트(리셋, 업데이트)만을 가진 더 단순한 구조이며 셀 상태와 은닉 상태를 병합했습니다. GRU는 계산상 더 효율적이면서도 종종 유사한 성능을 달성합니다.*
+*LSTM은 세 가지 게이트(망각, 입력, 출력)를 가지며 셀 상태와 은닉 상태를 별도로 유지합니다. GRU는 두 개의 게이트(리셋, 업데이트)만을 가진 더 단순한 구조이며 셀 상태와 은닉 상태를 병합했습니다.*
 </details>
 
 <details>
@@ -196,3 +194,4 @@ LSTM은 **일기장**과 같습니다.
 1. <a id="ref-1"></a>Hochreiter, S., & Schmidhuber, J. (1997). *Long short-term memory*. Neural computation, 9(8), 1735-1780.
 2. <a id="ref-2"></a>Cho, K., et al. (2014). *Learning phrase representations using RNN encoder-decoder for statistical machine translation*. [arXiv:1406.1078](https://arxiv.org/abs/1406.1078).
 3. <a id="ref-3"></a>Pascanu, R., Mikolov, T., & Bengio, Y. (2013). *On the difficulty of training recurrent neural networks*. [arXiv:1211.5063](https://arxiv.org/abs/1211.5063).
+4. <a id="ref-4"></a>Gers, F. A., Schmidhuber, J., & Cummins, F. (2000). [Learning to Forget: Continual Prediction with LSTM](https://pubmed.ncbi.nlm.nih.gov/11032042/).

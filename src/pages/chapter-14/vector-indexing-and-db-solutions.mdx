@@ -68,9 +68,23 @@ Post-filtering a fixed ANN candidate list can leave too few eligible results. Re
 
 Evaluate recall **within the eligible population**, result completeness, latency and information leakage across low/high-selectivity filters. Test negative permissions, stale ACL caches, tenant isolation, deletion, replicas, and restored snapshots. A correct top-k list with unauthorized evidence is still a failed retrieval system.
 
+<a id="filtered-recall"></a>
+
+### Why did two exact neighbors yield no results?
+
+Six documents, A through F, lie at distances 1 through 6 from a query. A reader on the green team can open only C and E. If we take the nearest two documents globally and then check access, both disappear. If we restrict the exact scan to the green team's documents first, its top two are C and E.
+
+| Global candidates inspected | Eligible IDs returned | Recall against C and E |
+|---|---|---|
+| 2 | None | 0/2 |
+| 3 | C | 1/2 |
+| 5 | C, E | 2/2 |
+
+The distance ordering is exact in all three rows. The candidate cutoff alone changes recall. Try the red team in the [Python exercise](../../labs/filtered_recall.py). Only F is eligible. Recovering F earns 1/1 even though two results were requested. For a team with no eligible documents, report the empty reference separately because the fraction has a zero denominator.
+
 ## 5. From an Index to a Service
 
-**As of 2026-10-25**, the FAISS maintainers' selection guide distinguishes exact, graph, partitioned and compressed choices by constraints such as training, storage and search work [[3]](#ref-3). A library provides algorithms; a managed or self-hosted service must additionally provide durability, concurrent updates, filtering, backup/restore and operational visibility. Product names alone do not establish those guarantees.
+**As of 2026-12-04**, the FAISS maintainers' selection guide distinguishes exact, graph, partitioned and compressed choices by constraints such as training, storage and search work [[3]](#ref-3). A library provides algorithms; a managed or self-hosted service must additionally provide durability, concurrent updates, filtering, backup/restore and operational visibility. Product names alone do not establish those guarantees.
 
 Benchmark the intended corpus, query distribution, dimensions, metric, batch size, concurrent load, hardware, filters and update churn. Record index version, build seed/order, embeddings/tokenizer, distance settings and search parameters. Report recall–latency curves, p50/p95/p99 latency, build time, memory/storage with replicas, ingestion lag, deleted-record exposure and error rates. Include a filtered exact baseline where feasible.
 
@@ -107,6 +121,6 @@ Promote a new index using a shadow route and a versioned cutover. Require paired
 
 1. <a id="ref-1"></a>Malkov, Y. A., & Yashunin, D. A. (2018 revision). *Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs.* [Paper](https://arxiv.org/abs/1603.09320).
 2. <a id="ref-2"></a>Guo, R., et al. (2020). *Accelerating Large-Scale Inference with Anisotropic Vector Quantization.* ICML. [Paper](https://arxiv.org/abs/1908.10396).
-3. <a id="ref-3"></a>FAISS maintainers. *Guidelines to choose an index.* Verified 2026-10-25. [Official wiki](https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index).
-4. <a id="ref-4"></a>Qdrant. *Filterable HNSW Without Recall Loss.* Verified 2026-10-25. Implementation-specific discussion. [Technical article](https://qdrant.tech/articles/filterable-hnsw/).
+3. <a id="ref-3"></a>FAISS maintainers. *Guidelines to choose an index.* Verified 2026-12-04. [Official wiki](https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index).
+4. <a id="ref-4"></a>Qdrant. *Filterable HNSW Without Recall Loss.* Verified 2026-12-04. Implementation-specific discussion. [Technical article](https://qdrant.tech/articles/filterable-hnsw/).
 5. <a id="ref-5"></a>hnswlib maintainers. *Algorithm parameters*, search parameter `ef`. [Implementation notes](https://github.com/nmslib/hnswlib/blob/master/ALGO_PARAMS.md).

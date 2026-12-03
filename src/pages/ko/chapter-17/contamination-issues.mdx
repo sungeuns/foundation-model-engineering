@@ -10,7 +10,7 @@ import NgramContaminationVisualizer from '../../../components/chapter-17/NgramCo
 
 # 17.4 평가 데이터 오염의 탐지와 예방
 
-Evaluation contamination은 training·tuning data에 test item, solution, rubric, 가까운 paraphrase 또는 이들에서 만든 정보가 포함되는 현상입니다. 전이 가능한 capability를 입증하지 않고 측정 성능을 부풀립니다. Exact matching은 방어의 한 층이지 최종 판정이 아닙니다.
+평가 문항은 원문뿐 아니라 해설, 채점 기준, 바꿔 쓴 문장을 통해서도 학습 데이터에 들어갈 수 있습니다. 이렇게 노출된 문항은 점수를 부풀릴 수 있으며, 그 영향은 벤치마크와 중복 유형에 따라 달라집니다 [[2]](#ref-2).
 
 ---
 
@@ -38,6 +38,8 @@ Raw, rendered, tokenized form에 cascade를 적용합니다.
 3. n-gram, MinHash/LSH, suffix/prefix overlap
 4. code AST, identifier-normalized, test-fixture similarity
 5. embedding retrieval과 semantic neighbor cluster review
+
+Lee 등은 언어 모델 말뭉치에서 중복을 조사할 때 완전히 일치하는 부분 문자열과 서로 유사한 문서를 각각 찾았습니다 [[3]](#ref-3).
 
 <NgramContaminationVisualizer client:load locale="ko" />
 
@@ -70,7 +72,7 @@ Fresh private case, timestamped task, perturbation, 동적 user prompt는 일부
 
 Dynamic benchmark와 arena는 유용한 changing sample이지 완전한 방어책이 아닙니다. Item creation·first-exposure date, system/tool access, judge version, public log 재사용 여부를 기록합니다. Trend를 위한 stable anchor와 protected fresh case, product-specific private suite를 함께 사용합니다.
 
-Hidden text의 정확한 continuation, answer-label 순서에 대한 brittleness, known/public case와 fresh variant의 비정상적 차이, meaning-preserving transformation에서의 급락은 의심 신호입니다. 그 자체로 proof는 아닙니다.
+Golchin과 Surdeanu는 원본 문항과 이를 변형한 선택지를 보여 주고 모델에게 원본을 고르게 했습니다 [[1]](#ref-1). 모델이 원문을 자주 골랐다면, 학습 중 노출을 의심하기에 앞서 변형 과정에서 문장이 어색해지거나 의미가 달라지지는 않았는지 확인하세요.
 
 ---
 

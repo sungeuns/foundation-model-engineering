@@ -8,7 +8,7 @@ import { GradientVisualizer } from '../../components/chapter-2/GradientVisualize
 
 # 2.2 Vanishing & Exploding Gradients
 
-While Recurrent Neural Networks (RNNs) theoretically possess the ability to process long sequences, training them effectively proved to be one of the most significant challenges in deep learning due to the **Vanishing and Exploding Gradient** problems.
+Suppose a label at step 50 depends on the first input. How large a training signal reaches step 1? In a recurrent network the answer depends on a product of local derivatives along the sequence [[3]](#ref-3).
 
 ---
 
@@ -17,7 +17,7 @@ Imagine trying to solve a puzzle where the clue you need was given to you two ho
 *   **Vanishing Gradients** make the model forget the distant past. The signal for updates becomes so small that the model stops learning from earlier parts of the sequence.
 *   **Exploding Gradients** make the model overreact. A small change in the distant past causes a massive, chaotic change in the present, making training unstable.
 
-This problem motivated the creation of LSTMs and eventually Transformers, which handle long-term dependencies much better.
+Gated recurrent cells give the signal an additional path through time.
 
 ---
 
@@ -27,7 +27,7 @@ Imagine a line of 50 people playing the **Telephone Game**.
 *   **Vanishing Gradient** is like the message getting quieter and more garbled at each step. By the time it reaches the 50th person, it's just a faint, unintelligible whisper. The last person cannot learn anything useful from the first person's message.
 *   **Exploding Gradient** is like a small rumor starting at the beginning ("It might rain"). As it passes down the line, each person exaggerates it. By the 50th person, it has become "A massive hurricane is destroying the city!" The signal has blown up out of proportion.
 
-In RNNs, multiplying the same weight matrix over and over causes these exact effects on the gradients.
+An RNN reuses its weights. The activation derivative can still change at every step.
 
 ---
 
@@ -51,10 +51,9 @@ Backpropagation applies its transpose to the output gradient. The bound $\|J_t\c
 We can simulate how gradients vanish by repeatedly multiplying a weight value smaller than 1, mimicking the chain rule in BPTT.
 
 ```python
-import torch
 
 # Simulate a weight derivative (activation derivative * weight)
-# If this value is < 1, it will vanish. If > 1, it will explode.
+# Magnitude below one shrinks the product. Magnitude above one amplifies it.
 w_derivative = 0.9
 
 # Sequence length
@@ -99,7 +98,7 @@ To overcome the vanishing gradient problem, researchers needed a way to allow gr
 
 ### LSTM: Long Short-Term Memory
 
-Proposed by Sepp Hochreiter and Jürgen Schmidhuber in 1997, LSTM was specifically designed to solve the vanishing gradient problem. Hochreiter had already identified the root cause of vanishing gradients in his 1991 diploma thesis.
+Hochreiter and Schmidhuber introduced LSTM in 1997 [[1]](#ref-1). The diagram below shows the later variant with an adaptive forget gate introduced by Gers and colleagues [[4]](#ref-4).
 
 #### Intuitive Interpretation: The Cell State as a Conveyor Belt
 The key innovation of LSTM is the **Cell State ($c_t$)**. While the standard RNN's hidden state ($h_t$) undergoes complex non-linear transformations at every step (causing information to decay), the cell state acts like a **linear conveyor belt**. Information can run along it with only minor linear interactions, allowing it to persist far into the future.
@@ -133,12 +132,12 @@ Think of an LSTM as a **diary**:
 
 ### GRU: Gated Recurrent Unit
 
-Proposed by Cho et al. in 2014, the GRU is a streamlined version of the LSTM.
+Cho and colleagues described a recurrent unit with reset and update gates for an encoder–decoder translation model [[2]](#ref-2).
 
 #### Features
 - It combines the forget and input gates into a single **update gate**.
 - It merges the cell state and hidden state, simplifying the architecture.
-- With fewer parameters, it is computationally more efficient and often performs on par with LSTMs, especially on smaller datasets.
+- At equal input and hidden widths, a conventional GRU computes three affine blocks per step (two gates and a candidate), compared with four for an LSTM.
 
 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', margin: '20px 0' }}>
 <div style={{ maxWidth: '600px', width: '100%' }}>
@@ -151,14 +150,13 @@ Proposed by Cho et al. in 2014, the GRU is a streamlined version of the LSTM.
 
 ### RNN vs LSTM vs GRU Comparison
 
-| Feature | Standard RNN | LSTM | GRU |
-| :--- | :--- | :--- | :--- |
-| **Structure** | Simple (1 tanh layer) | Complex (4 interacting layers) | Moderate (3 interacting layers) |
-| **Memory Mechanism** | Hidden state only | Cell state + Hidden state | Hidden state only (merged) |
-| **Gates** | None | 3 (Forget, Input, Output) | 2 (Reset, Update) |
-| **Long-Term Dependencies**| Poor (Vanishing Gradients) | Excellent | Very Good |
-| **Computation Speed** | Fast | Slow | Moderate |
-| **Parameters** | Fewest | Most | Moderate |
+| At equal hidden width | Vanilla tanh RNN | LSTM with forget gate | GRU |
+|---|---|---|---|
+| State passed to the next step | Hidden | Hidden and cell | Hidden |
+| Learned gates | None | Input, forget, output | Reset, update |
+| Affine blocks per step | 1 | 4 | 3 |
+
+To compare latency, fix the batch size, sequence length, precision and hardware. Measure the implementation you intend to deploy. To compare memory retention, vary the distance between a cue and the prediction while keeping the task fixed.
 
 ---
 
@@ -186,7 +184,7 @@ Proposed by Cho et al. in 2014, the GRU is a streamlined version of the LSTM.
 
 <details>
 <summary>Quiz 5: What is the main difference between LSTM and GRU?</summary>
-*LSTM has three gates (forget, input, output) and maintains a separate cell state and hidden state. GRU is a simpler architecture with only two gates (reset, update) and merges the cell state and hidden state. GRU is computationally more efficient while often achieving similar performance.*
+*LSTM has three gates (forget, input, output) and maintains a separate cell state and hidden state. GRU is a simpler architecture with only two gates (reset, update) and merges the cell state and hidden state.*
 </details>
 
 <details>
@@ -201,3 +199,4 @@ Proposed by Cho et al. in 2014, the GRU is a streamlined version of the LSTM.
 1. <a id="ref-1"></a>Hochreiter, S., & Schmidhuber, J. (1997). *Long short-term memory*. Neural computation, 9(8), 1735-1780.
 2. <a id="ref-2"></a>Cho, K., et al. (2014). *Learning phrase representations using RNN encoder-decoder for statistical machine translation*. [arXiv:1406.1078](https://arxiv.org/abs/1406.1078).
 3. <a id="ref-3"></a>Pascanu, R., Mikolov, T., & Bengio, Y. (2013). *On the difficulty of training recurrent neural networks*. [arXiv:1211.5063](https://arxiv.org/abs/1211.5063).
+4. <a id="ref-4"></a>Gers, F. A., Schmidhuber, J., & Cummins, F. (2000). [Learning to Forget: Continual Prediction with LSTM](https://pubmed.ncbi.nlm.nih.gov/11032042/).

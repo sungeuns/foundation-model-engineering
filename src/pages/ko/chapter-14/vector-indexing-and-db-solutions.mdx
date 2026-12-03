@@ -68,9 +68,23 @@ Guo 등의 비등방성 양자화는 큰 내적 점수를 더 잘 보존하도�
 
 낮고 높은 선택성의 필터에서 **적격 집합 안의 재현율**, 결과 충족도·지연·정보 누출을 평가하세요. 권한 거부·오래된 ACL 캐시·테넌트 격리·삭제·복제본·복원 스냅샷을 시험합니다. 정확한 top-k여도 권한 없는 근거를 포함하면 실패한 검색 시스템입니다.
 
+<a id="filtered-recall"></a>
+
+### 정확하게 찾은 이웃 두 개가 왜 모두 사라질까요?
+
+질의와 문서 A부터 F까지의 거리가 차례로 1부터 6이라고 합시다. 초록 팀 독자에게는 C와 E만 열람 권한이 있습니다. 전체에서 가장 가까운 두 문서를 고른 뒤 권한을 확인하면 둘 다 탈락합니다. 처음부터 초록 팀이 볼 수 있는 문서만 전수 검색하면 상위 두 건은 C와 E입니다.
+
+| 전체 순위에서 확인한 후보 수 | 반환된 문서 ID | C와 E를 기준으로 계산한 재현율 |
+|---|---|---|
+| 2 | 없음 | 0/2 |
+| 3 | C | 1/2 |
+| 5 | C, E | 2/2 |
+
+세 경우 모두 거리순으로 정확히 정렬했습니다. 어디까지 후보로 삼느냐에 따라 재현율이 달라집니다. [파이썬 실습](../../../labs/filtered_recall.py)에서 빨강 팀의 결과도 확인해 보세요. 이 팀은 F만 열람할 수 있으므로 두 건을 요청했더라도 F를 찾으면 재현율은 1/1입니다. 열람할 수 있는 문서가 하나도 없는 팀은 분모가 0이므로 따로 집계합니다.
+
 ## 5. 인덱스에서 서비스로
 
-**2026-10-25 기준**, FAISS 유지관리자의 선택 가이드는 학습·저장·검색량 같은 제약으로 정확·그래프·분할·압축 방식을 구분합니다 [[3]](#ref-3). 라이브러리는 알고리즘을 제공하며 관리형/자체 운영 서비스에는 내구성·동시 갱신·필터·백업/복원·관측성이 추가로 필요합니다. 제품명만으로 이런 보장이 성립하지 않습니다.
+**2026-12-04 기준**, FAISS 유지관리자의 선택 가이드는 학습·저장·검색량 같은 제약으로 정확·그래프·분할·압축 방식을 구분합니다 [[3]](#ref-3). 라이브러리는 알고리즘을 제공하며 관리형/자체 운영 서비스에는 내구성·동시 갱신·필터·백업/복원·관측성이 추가로 필요합니다. 제품명만으로 이런 보장이 성립하지 않습니다.
 
 목표 코퍼스·질의 분포·차원·거리·배치·동시 부하·하드웨어·필터·갱신량을 기준으로 벤치마크하세요. 인덱스 버전·구축 시드/순서·임베딩/토크나이저·거리 설정·검색 파라미터를 기록합니다. 재현율–지연 곡선, p50/p95/p99, 구축 시간, 복제본을 포함한 메모리·저장, 수집 지연, 삭제 문서 노출, 오류율을 보고합니다. 가능하면 필터링한 정확 검색도 기준선에 포함하세요.
 
@@ -107,6 +121,6 @@ Guo 등의 비등방성 양자화는 큰 내적 점수를 더 잘 보존하도�
 
 1. <a id="ref-1"></a>Malkov, Y. A., & Yashunin, D. A. (2018 revision). *Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs.* [Paper](https://arxiv.org/abs/1603.09320).
 2. <a id="ref-2"></a>Guo, R., et al. (2020). *Accelerating Large-Scale Inference with Anisotropic Vector Quantization.* ICML. [Paper](https://arxiv.org/abs/1908.10396).
-3. <a id="ref-3"></a>FAISS maintainers. *Guidelines to choose an index.* Verified 2026-10-25. [Official wiki](https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index).
-4. <a id="ref-4"></a>Qdrant. *Filterable HNSW Without Recall Loss.* Verified 2026-10-25. Implementation-specific discussion. [Technical article](https://qdrant.tech/articles/filterable-hnsw/).
+3. <a id="ref-3"></a>FAISS maintainers. *Guidelines to choose an index.* Verified 2026-12-04. [Official wiki](https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index).
+4. <a id="ref-4"></a>Qdrant. *Filterable HNSW Without Recall Loss.* Verified 2026-12-04. Implementation-specific discussion. [Technical article](https://qdrant.tech/articles/filterable-hnsw/).
 5. <a id="ref-5"></a>hnswlib 유지관리자. *Algorithm parameters*, 검색 파라미터 `ef`. [구현 문서](https://github.com/nmslib/hnswlib/blob/master/ALGO_PARAMS.md).

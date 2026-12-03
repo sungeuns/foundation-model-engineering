@@ -8,7 +8,7 @@ import NgramContaminationVisualizer from '../../components/chapter-17/NgramConta
 
 # 17.4 Contamination Issues
 
-Evaluation contamination occurs when training or tuning data contains test items, solutions, rubrics, close paraphrases, or information produced from them. It inflates measured performance without proving transferable capability. Exact matching is one layer of defense, not a verdict.
+A test item can enter training directly or through its solution, rubric or paraphrase. Exposure can inflate a benchmark score. Its effect depends on the benchmark and the kind of overlap [[2]](#ref-2).
 
 ---
 
@@ -36,6 +36,8 @@ Use a cascade on raw, rendered, and tokenized forms:
 3. n-gram, MinHash/LSH, or suffix/prefix overlap;
 4. code AST, identifier-normalized, or test-fixture similarity;
 5. embedding retrieval and cluster review for semantic neighbors.
+
+Lee and colleagues used exact substring matching and approximate document matching to study duplication in language-model corpora [[3]](#ref-3).
 
 <NgramContaminationVisualizer client:load locale="en" />
 
@@ -68,7 +70,7 @@ Fresh private cases, timestamped tasks, perturbations, and dynamic user prompts 
 
 Treat dynamic benchmarks and arenas as useful changing samples, not a complete safeguard. Record item creation and first-exposure dates, system/tool access, judge version, and whether public logs are reusable. Combine stable anchors for trend measurement with protected fresh cases and product-specific private suites.
 
-Suspicious behavior includes exact continuation of hidden text, brittle answer-label dependence, abnormal performance on known/public versus fresh variants, and performance drops under meaning-preserving transformations. These are diagnostic signals, not proof by themselves.
+Golchin and Surdeanu asked models to pick an original dataset item from alternatives that included perturbed versions [[1]](#ref-1). A preference for original wording warrants investigation. Check whether the edits also made a distractor less grammatical or changed its meaning before attributing the result to exposure.
 
 ---
 
