@@ -43,6 +43,14 @@ Lee and colleagues used exact substring matching and approximate document matchi
 
 An overlap score has no universal cutoff. **Calibrate the threshold** on known duplicate, paraphrase, and legitimate-domain-neighbor pairs for each language, tokenizer, document length, and data type. Report precision/recall and send the uncertain band to review. A fixed number such as 13 matching tokens or 0.8 similarity is not a general boundary.
 
+<a id="contamination-review-queue"></a>
+
+### How many of 116 flags are real duplicates?
+
+Suppose reviewers have labeled 20 duplicate pairs and 10,000 unrelated pairs. A detector flags 16 duplicates and 100 unrelated pairs. Its recall is 16/20 (80%). Its false-positive rate is 100/10,000 (1%). Yet only 16 of the 116 pairs in the review queue are duplicates, giving a precision of about 13.8%.
+
+Now construct a balanced evaluation with 100 duplicates and 100 unrelated pairs. At the same recall and false-positive rate, the detector finds 80 duplicates and raises one false alarm. Precision becomes 80/81, about 98.8%. Before estimating the cost of human review from a balanced test set, estimate how common duplicates are among the pairs your pipeline actually screens. These counts are an exercise with assumed labels and rates.
+
 Run the scan on raw documents and again on the **final rendered and tokenized** corpus after filtering, chat templating, packing, and synthetic augmentation. Post-processing can introduce or expose matches that raw-document scans miss.
 
 ---

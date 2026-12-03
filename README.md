@@ -50,6 +50,8 @@ python public/labs/paired_release.py --scenario regression
 
 Then try `uncertain` and `missing`. The [evaluation guide](https://sungeuns.github.io/foundation-model-engineering/chapter-17/experimental-design-and-uncertainty/) explains why a target improvement can still produce Review or Block. This lab uses Python 3.10+ and the standard library. The decoder and release examples generate synthetic data so you can reproduce each result.
 
+Teaching a study group? Use the [15-minute retrieval and evaluation worksheet](docs/teaching/retrieval-review.md). Partners calculate two different denominators before opening the worked answers.
+
 ### Follow and contribute
 
 - For a syllabus or paper, use [the book citation](CITATION.cff) or GitHub’s **Cite this repository** for APA or BibTeX. Each chapter’s **Cite this chapter (RIS)** download records its language, revision date and exact manuscript. When reporting an experiment, also record the code revision and runtime you used.

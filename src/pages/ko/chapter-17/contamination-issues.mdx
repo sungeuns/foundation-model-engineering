@@ -43,9 +43,17 @@ Lee 등은 언어 모델 말뭉치에서 중복을 조사할 때 완전히 일�
 
 <NgramContaminationVisualizer client:load locale="ko" />
 
-Overlap score에 보편 cutoff는 없습니다. Language, tokenizer, document length, data type별 known duplicate, paraphrase, legitimate-domain-neighbor pair로 **threshold를 보정(calibrate)** 합니다. Precision/recall을 보고하고 uncertain band를 review로 보냅니다. 13개 matching token이나 0.8 similarity 같은 고정 수치는 일반 경계가 아닙니다.
+언어, 토크나이저, 문서 길이와 자료 유형에 따라 우연히 겹치는 정도가 달라집니다. 이미 확인한 중복, 바꿔 쓴 문장, 주제만 비슷한 문서 쌍을 모아 탐지 임계값(threshold)을 보정하세요. 정밀도와 재현율을 함께 보고하고 판정이 모호한 구간은 사람이 검토합니다. 일치하는 토큰 13개나 유사도 0.8 같은 기준을 다른 말뭉치에 옮기려면 다시 검증해야 합니다.
 
-Raw document에서 검사하고 filtering, chat templating, packing, synthetic augmentation 뒤의 **최종 rendered·tokenized corpus** 에서 다시 검사합니다. Post-processing은 raw scan이 놓친 match를 만들거나 드러낼 수 있습니다.
+<a id="contamination-review-queue"></a>
+
+### 검토 대기열에 들어온 116쌍 중 실제 중복은 몇 쌍일까요?
+
+검토자가 중복 문서 20쌍과 서로 무관한 문서 10,000쌍에 정답을 달았다고 합시다. 탐지기가 중복 16쌍과 무관한 문서 100쌍을 표시했습니다. 재현율은 16/20으로 80%, 오탐률은 100/10,000으로 1%입니다. 그런데 검토 대기열에 들어온 116쌍 중 실제 중복은 16쌍뿐입니다. 정밀도는 약 13.8%입니다.
+
+이번에는 중복 100쌍과 무관한 문서 100쌍으로 평가셋을 구성해 보세요. 재현율과 오탐률이 같다면 중복 80쌍을 찾고 한 쌍을 잘못 표시합니다. 정밀도는 80/81, 약 98.8%로 바뀝니다. 이런 균형 평가셋으로 사람의 검토 비용을 추산하려면 실제 파이프라인에서 검사하는 문서 쌍 가운데 중복이 차지하는 비율부터 알아야 합니다. 위 수치는 정답과 탐지율을 가정한 계산 예제입니다.
+
+원본 문서를 검사한 뒤, 필터링·채팅 템플릿 적용·패킹·합성 데이터 추가를 마친 **최종 토큰열** 도 검사합니다. 이 과정에서 원문에 떨어져 있던 구절이 나란히 놓여 평가 문항과 일치할 수 있습니다.
 
 ---
 
@@ -62,7 +70,7 @@ Data collection 전에 protected registry를 versioning합니다. Pretraining, c
 5. 결정과 모든 descendant를 기록해 deletion이 전파되게 합니다.
 6. 제거 후 mixture weight를 다시 계산합니다.
 
-Train/dev/test 배정 전에 semantic cluster를 분할합니다. 원하는 benchmark score를 보며 threshold를 조정하면 안 됩니다. Audit trail 없이 protected case를 override하지 못하게 합니다.
+의미가 가까운 사례를 먼저 묶고 각 묶음을 통째로 학습·개발·시험 집합 중 하나에 배정합니다. 목표 벤치마크 점수에 맞춰 탐지 임계값을 바꾸면 평가의 독립성이 깨집니다. 보호 대상 문항을 예외 처리할 때는 누가 어떤 근거로 결정했는지 남깁니다.
 
 ---
 
@@ -70,7 +78,7 @@ Train/dev/test 배정 전에 semantic cluster를 분할합니다. 원하는 benc
 
 Fresh private case, timestamped task, perturbation, 동적 user prompt는 일부 direct leakage를 줄입니다. 그러나 contamination-free evaluation을 **보장하지 않습니다**. Prompt가 나중에 log·공개될 수 있고, teacher가 solution을 transfer할 수 있으며, semantic template이 알려져 있거나 judge가 rubric을 보았을 수 있고, 반복 online evaluation이 training feedback이 될 수 있습니다.
 
-Dynamic benchmark와 arena는 유용한 changing sample이지 완전한 방어책이 아닙니다. Item creation·first-exposure date, system/tool access, judge version, public log 재사용 여부를 기록합니다. Trend를 위한 stable anchor와 protected fresh case, product-specific private suite를 함께 사용합니다.
+수시로 문항이 바뀌는 벤치마크에서는 문항 생성일과 최초 노출일, 사용할 수 있었던 도구, 채점 모델의 버전, 공개 로그의 재사용 여부를 기록하세요. 추세를 볼 때는 고정 문항을, 새로운 문제에 대한 성능을 볼 때는 보호된 신규 문항과 제품별 비공개 평가셋을 함께 사용합니다.
 
 Golchin과 Surdeanu는 원본 문항과 이를 변형한 선택지를 보여 주고 모델에게 원본을 고르게 했습니다 [[1]](#ref-1). 모델이 원문을 자주 골랐다면, 학습 중 노출을 의심하기에 앞서 변형 과정에서 문장이 어색해지거나 의미가 달라지지는 않았는지 확인하세요.
 

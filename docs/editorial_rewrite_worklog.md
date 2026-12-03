@@ -317,7 +317,7 @@ This maintained table is in navigation order. Each inspected row binds its own i
 | 10.4 | `/chapter-10/kto-and-ipo` | Mechanical only | 61ac741df320db7fb3031414fdacaf5770fa28200d3f91f8d69cec83c273c046 | 6a539344952c0246f5777ddf9e6a1be24babe58b085a53cc1752efa3ea2be7c5 |
 | 10.5 | `/chapter-10/alignment-tax` | Inspected 2026-11-15 | e630460ac1b1a8620d753362e400c3bea18d69cff7a6265b3820b6ce7230c6f6 | 5041f746d84764553aecee5b114599a703cc2206889aa57838d5b2719b0bec7e |
 | 11.1 | `/chapter-11/vision-language-bridges` | Inspected 2026-11-25 | 64b5c861208b578b110b1957aed9f50232138e15c49572ec1761f65bdc1b4c2a | f5f317757f0c8657c85718e28a27fb3fa114f9beff0d9ef42258c03f1d583df0 |
-| 11.2 | `/chapter-11/audio-and-speech-integration` | Mechanical only | 14fc692ea26272e4b4b6f1e171e26c355e0ea1d696160c7d8b3d5cb4479d531f | fb72d7f3462a8ea2dec885e8bfbd21927c3d245044ffba0fd70d91c64ca4a677 |
+| 11.2 | `/chapter-11/audio-and-speech-integration` | Inspected 2026-12-04 | dc122b55f38763279508ea31c0cc0d8bfd608a8f28e96880523b44d3de5f4066 | 0a155af1b87c8e71f37cf6a3abc91d90811e9012c00215da1732613a39e06895 |
 | 11.3 | `/chapter-11/unified-multimodal-any-to-any` | Inspected 2026-11-15 | 63b49653980ac69e7662b92d1423aad27976789545651d8f21bb97c04a0993a2 | 05b4775ea2e63d295a8def6928b0a7280187755f1e95669da1a9db2ad9134158 |
 | 11.4 | `/chapter-11/image-diffusion-models` | Inspected 2026-11-24 | 5bb8bc33ff8adf86105e24018b03423e9f19e0d29739f64b843c0cbeadea05e8 | 308de426fdbc7b1c845a4d63be36b83988abe2eb36026affba1dd101194816b7 |
 | 11.5 | `/chapter-11/video-generation-foundations` | Inspected 2026-11-15 | b34544d0352be5feafdfc0d30ac23092d50edf3a3af5f3e4d37cc62531230c20 | 55c0488a07c962041cdbb0cdb945d18c8e136b23dba2aed6f6970f1c33cb4b4b |
@@ -355,7 +355,7 @@ This maintained table is in navigation order. Each inspected row binds its own i
 | 17.1 | `/chapter-17/academic-benchmarks` | Inspected 2026-11-25 | 2bb8eb0b33d4bc24dcae8ae506f5ca0f23f4025551732b56eb2a87c1ea1b776b | 74665b79d10ce15471f22bffafee43cd28ef36d230c23b59c76e37bf4139ee19 |
 | 17.2 | `/chapter-17/llm-as-a-judge` | Inspected 2026-11-25 | c57401335205ae3dc187e512d28443027ed79d13a6858df675662fe7dbe97ce4 | fed0a9a3459a3eb9683eb1576383f225b0943f807dfd1b3564bdb8603f8986d7 |
 | 17.3 | `/chapter-17/elo-rating-and-leaderboards` | Inspected 2026-11-25 | 682ffbd445359a82ff596b99a004dfc2ebea6fe1a166e7a912c6b8c52be21afd | a7882a55e09b6529bd4355425f44b3f8a640dd32c01a1706e39756616a36d22b |
-| 17.4 | `/chapter-17/contamination-issues` | Inspected 2026-12-04 | bc653611b2b843a79f970fe8ad756595d09348d6b82b76c2c32496809e56f4c9 | e9758ec4deecf8fb81879749f7b7b5c2d27f84fe227ba2f9a49387553deaa958 |
+| 17.4 | `/chapter-17/contamination-issues` | Inspected 2026-12-04 | b829c8872808d5e1fb72820b296ac34a3dbb415707aded84bd1b581a04f922fb | f7477780d9745b25d7be6e667c3dbc29a74de3731cf0e5066dc38a02713316ce |
 | 17.5 | `/chapter-17/production-evaluation-and-release-gates` | Inspected 2026-11-25 | d2917516ef75c2ede2cd4db285a221090b09f181104e7112bd388f427ecc5298 | cb7d670ce7898fe43516e3cc8a38e295b6e24bba8e3a65c7579c61f3e03b9fb3 |
 | 17.6 | `/chapter-17/commercial-model-benchmarks` | Inspected 2026-11-25 | 15f948d7aeb3f3d5f2be34a53884509ec092a460abb6976579f15a661c5814ec | 0e6ee462d8e9fabb624a3f43cdb7ec916fa159115632cfb5386f4fa984c55069 |
 | 17.7 | `/chapter-17/experimental-design-and-uncertainty` | Inspected 2026-11-25 | a49f4705d53ea21959540b6d9cbaade29cdd63310712a6f8e2d67eb9288746cc | 8040249564bacddeebe7eda07ece30695e580990c258f0393284df9e3d07735f |
@@ -806,3 +806,7 @@ Each of the 20 published chapter groups now has an address in both tables of con
 Compared heading, quiz, code-fence and reference counts and external URL sets across all 108 language pairs. The CNN lesson had a different heading hierarchy. Section 14.2 now follows one query through candidate selection, access filtering and evaluation against the eligible reference. Both editions include the same distances and empty-reference convention. Other rows retain their prior inspection evidence.
 
 In §§2.2 and 17.4, checked missing inline citations against their primary sources. The RNN comparison now gives the conditions for counting affine blocks, and the contamination example distinguishes recognizing original wording from evidence of training exposure.
+
+For §17.4, recalculated the two review queues at a fixed false-positive rate and recall, checked the Korean terminology and linked the worked example to the bilingual search descriptions.
+
+Checked Google’s December 2 release against the two latency comparisons in §11.2. Both editions use a separate hypothetical playback trace with the same timestamps.

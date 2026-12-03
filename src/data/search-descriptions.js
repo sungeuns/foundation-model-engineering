@@ -67,8 +67,8 @@ export const searchDescriptions = {
     ko: '두 번 이기고 두 번 진 모델의 네 표를 거꾸로 읽어 봅니다. 온라인 Elo 순위가 뒤집히는 이유와 Bradley–Terry에서는 동점이 되는 이유를 직접 계산합니다.',
   },
   '/chapter-17/contamination-issues': {
-    en: 'Detect and prevent benchmark contamination with data lineage, multi-representation matching, decontamination pipelines, and private evaluation sets.',
-    ko: '데이터 계보, 여러 표현 수준의 중복 탐지, 오염 제거 파이프라인과 비공개 평가셋으로 벤치마크 오염을 탐지하고 방지합니다.',
+    en: 'Audit benchmark contamination. Work out why 80% recall and a 1% false-positive rate can leave only 16 real duplicates among 116 flagged document pairs.',
+    ko: '벤치마크 오염을 검사할 때 재현율이 80%, 오탐률이 1%여도 검토 대상으로 표시된 문서 116쌍 중 실제 중복이 16쌍뿐인 이유를 계산합니다.',
   },
   '/chapter-17/commercial-model-benchmarks': {
     en: 'Compare GLM-5.4 access and Ling-3.2-air weights across 45 profiles. Explore November 25 benchmark scores, costs and task times, including GPT-6.2 Astra.',

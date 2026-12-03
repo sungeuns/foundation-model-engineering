@@ -177,6 +177,14 @@ Standby is also different from ending a session or canceling a task. Record infe
 
 ## 6. Streaming Evaluation and Practical Takeaway
 
+<a id="voice-playback-latency"></a>
+
+### When does a faster voice model become audible?
+
+**As of 2026-12-04**, Google reports that Gemini 4 Live and Gemini 4 Live Translate are rolling out as hosted services in AI Studio and the Gemini Live API. Google compares time to first audio for **Live** against Gemini 3.8 Live. For **Live Translate**, it reports how soon translation starts compared with Gemini 3.5 Live Translate. The release post does not disclose the encoder design or training mixture. [[20]](#ref-20)
+
+Consider a hypothetical voice assistant. Its client marks the end of the user's turn at 0 ms, receives the first audio packet at 300 ms and begins playback at 480 ms. Across repeated runs on the same recording, a second configuration delivers the packet at 200 ms but still starts playback at 480 ms. Packet arrival improved by 100 ms. The listener gained 0 ms. Inspect the playback buffer and audio scheduling before changing the model again. For simultaneous translation, the speaker may still be talking when playback starts. Pick a source phrase, mark its onset and measure until its translation becomes audible.
+
 <a id="scribe-speaker-events"></a>
 
 ### When do you know who said it?
@@ -251,3 +259,4 @@ Audio integration is a joint representation and state-management problem. The fo
 17. <a id="ref-17"></a>ElevenLabs. [Realtime transcription event reference, including speaker attribution and merges](https://elevenlabs.io/docs/eleven-api/guides/how-to/speech-to-text/realtime/event-reference).
 18. <a id="ref-18"></a>OpenAI. [English-only Whisper Tiny model card](https://huggingface.co/openai/whisper-tiny.en/blob/87c7102498dcde7456f24cfd30239ca606ed9063/README.md) and [reference audio loader](https://github.com/openai/whisper/blob/31243bad24cc746f07d4c8bfdd2d974872cb1803/whisper/audio.py).
 19. <a id="ref-19"></a>OpenAI. [Whisper transcription regression test and its phrase checks](https://github.com/openai/whisper/blob/31243bad24cc746f07d4c8bfdd2d974872cb1803/tests/test_transcribe.py) and [the upstream JFK recording](https://github.com/openai/whisper/blob/31243bad24cc746f07d4c8bfdd2d974872cb1803/tests/jfk.flac).
+20. <a id="ref-20"></a>Google (2026-12-02). [Introducing Gemini 4 Live and Gemini 4 Live Translate](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/).

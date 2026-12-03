@@ -35,7 +35,7 @@ test('contamination pages quarantine evaluation lineage and calibrate thresholds
     assert.match(page, /hash.*semantic neighbor|해시.*semantic neighbor/is);
     assert.match(page, /teacher prompt.*rubric|교사 prompt.*rubric/is);
     assert.match(page, /calibrat.*threshold|threshold.*보정/is);
-    assert.match(page, /final rendered.*tokenized|최종.*tokenized/is);
+    assert.match(page, /final rendered.*tokenized|최종.*토큰열/is);
     assert.match(page, /dynamic.*not.*guarantee|동적.*보장하지/is);
     assert.doesNotMatch(page, /ultimate defense/i);
     assert.doesNotMatch(page, /historical leakage irrelevant/i);

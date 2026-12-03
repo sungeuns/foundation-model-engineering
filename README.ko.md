@@ -52,6 +52,8 @@ python public/labs/paired_release.py --scenario missing
 
 한국어판과 영문판 모두 [20개 장, 108개 절](https://sungeuns.github.io/foundation-model-engineering/ko/#book-contents)을 읽을 수 있습니다. 마지막 네 장에서 다루는 주제는 [평가(7개 절)](https://sungeuns.github.io/foundation-model-engineering/ko/#chapter-17), [안전성(4개 절)](https://sungeuns.github.io/foundation-model-engineering/ko/#chapter-18), [해석 가능성(4개 절)](https://sungeuns.github.io/foundation-model-engineering/ko/#chapter-19), [상태 공간 모델을 비롯한 새로운 아키텍처(7개 절)](https://sungeuns.github.io/foundation-model-engineering/ko/#chapter-20)입니다. 각 절에는 이해를 확인할 퀴즈와 참고문헌이 있습니다. 시점에 따라 달라지는 비교에는 기준일과 출처를 붙이고, 제공자의 발표와 독립 평가를 구분합니다.
 
+스터디에서는 [15분 검색·평가 활동지](docs/teaching/retrieval-review.ko.md)를 이용할 수 있습니다. 짝과 함께 두 문제의 분모를 먼저 구하고 풀이를 열어 비교해 보세요.
+
 ## 업데이트와 기여
 
 - 강의계획서나 논문에 책 전체를 인용할 때는 [서지 정보](CITATION.cff)를 참고하세요. GitHub의 **Cite this repository** 에서 APA 또는 BibTeX로 복사할 수 있습니다. 각 절의 **이 절 인용하기 (RIS)** 에는 언어와 수정일, 해당 판의 원고 링크가 담겨 있습니다. 실험 결과를 보고할 때는 실행한 코드 버전과 환경도 함께 적어 주세요.
