@@ -1,5 +1,5 @@
 ---
-title: "Why did 4/5 accuracy become 4/6 on two ranks?"
+title: "Why does PyTorch DistributedSampler count five validation examples six times?"
 published: false
 description: "Trace five example IDs through PyTorch’s DistributedSampler and DataLoader. One repeated mistake turns 4/5 into 4/6. Dropping a batch loses a different example."
 tags: python, pytorch, machinelearning
@@ -10,7 +10,7 @@ anchor: ddp-sampler-audit
 firstPublished: "2026-11-25T05:28:12Z"
 ---
 
-Five validation examples have IDs 0 through 4. The prediction for ID 0 is wrong and the other four are right. Accuracy is **4/5**. Now give the same examples and predictions to a two-rank evaluation loop. Each rank adds up its correct predictions and its number of examples. The combined result is **4/6**. Which example got a second vote?
+With five examples, two ranks, shuffling off and `drop_last=False`, PyTorch’s `DistributedSampler` repeats ID 0 to give both ranks three indices. If ID 0 is the only wrong prediction, counting visits yields **4/6** correct. Counting each example once yields **4/5**.
 
 ## Follow the IDs
 
@@ -47,5 +47,9 @@ Now the full dataset still scores 4/5. Counting the repeated **correct** answer 
 For an accuracy report that gives every example equal weight, keep a stable example ID with its prediction and label. Check that the observed IDs cover exactly the evaluation manifest and that repeated IDs agree before counting one result per ID. This recovers 4/5 in the padded run. Both truncated runs are missing ID 4. To report the full-dataset score from either, evaluate the missing example under the same settings.
 
 To reproduce the original four runs, download the [CPU script](https://sungeuns.github.io/foundation-model-engineering/labs/ddp_sampler_audit.py) and run `python ddp_sampler_audit.py` with PyTorch 2.15.0 installed. The JSON records the indices assigned to each rank as well as the batches actually scored. [Continue to the data-parallelism chapter](https://sungeuns.github.io/foundation-model-engineering/chapter-7/data-parallelism/#ddp-sampler-audit).
+
+## What if the counts differ during gradient accumulation?
+
+The denominator matters during training too. Suppose one microbatch has one valid token with gradient +1 and the next has three with gradient −3 each. Averaging the two microbatch means gives −1. Averaging over all four tokens gives −2. The [two-rank CPU experiment](https://github.com/sungeuns/foundation-model-engineering/blob/254e581fa57fc41e00cc6791eeab387c7f607849/scripts/verify-dp-ddp-gradients.py) computes both updates and checks the token-weighted result against a single-device reference. [Work through the DDP calculation](https://sungeuns.github.io/foundation-model-engineering/chapter-7/data-parallelism/#ddp-accumulation-denominator).
 
 *An AI coding assistant ran the CPU experiment and wrote this article.*

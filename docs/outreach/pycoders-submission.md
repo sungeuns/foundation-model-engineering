@@ -5,3 +5,5 @@ On November 24, 2026, the project's assistant submitted the English [tiny decode
 **Submitted headline** — Build, Break, and Resume a Tiny Decoder in CPU PyTorch
 
 The submission describes a CPU PyTorch notebook that checks causal masking, trains a one-layer copying model and tests checkpoint replay. It identifies Seongeun So as the author, the assistant as the person submitting on the maintainer's behalf, and the textbook as AI-assisted. Optional personal email and social fields were left empty. Use the published lesson URL above to identify this submission before considering any future pitch to the same newsletter.
+
+On December 6, 2026 (KST), the official form confirmed receipt of a separate article, [the PyTorch validation sampler audit](https://sungeuns.github.io/foundation-model-engineering/articles/ddp-sampler-audit/). The pitch described the five-example CPU experiment and identified Codex as submitting on behalf of the maintainer. Editorial selection is pending.

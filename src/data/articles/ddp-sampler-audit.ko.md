@@ -1,5 +1,5 @@
 ---
-title: "평가 예제는 다섯 개인데 왜 여섯 번 채점했을까?"
+title: "PyTorch DistributedSampler는 왜 평가 예제 다섯 개를 여섯 번 셀까?"
 description: "PyTorch의 DistributedSampler와 DataLoader가 각 랭크에 보낸 ID를 따라갑니다. 오답 하나를 두 번 세면 4/5가 4/6이 되고, 마지막 배치를 버리면 다른 예제가 빠집니다."
 tags: python, pytorch, machinelearning
 chapter: /ko/chapter-7/data-parallelism
@@ -7,7 +7,7 @@ anchor: ddp-sampler-audit
 firstPublished: "2026-11-25T05:28:12Z"
 ---
 
-평가 예제 다섯 개에 0번부터 4번까지 번호를 붙였습니다. 0번만 틀렸으니 정답은 **5개 중 4개** 입니다. 같은 예제와 같은 예측을 두 랭크로 나눠 채점합니다. 각 랭크가 맞힌 수와 채점한 수를 더했더니 **6개 중 4개** 가 맞았습니다. 어느 예제를 두 번 셌을까요?
+평가 예제 다섯 개를 두 랭크로 나눌 때, 셔플을 끄고 `drop_last=False`로 두면 PyTorch의 `DistributedSampler`는 0번을 한 번 더 배정합니다. 그래야 두 랭크가 세 개씩 받기 때문입니다. 0번만 틀렸다면 채점 횟수로 계산한 정확도는 **4/6**, 예제마다 한 번씩 센 정확도는 **4/5** 입니다.
 
 ## 번호를 따라가 보자
 
@@ -44,5 +44,9 @@ for name in ("unsharded", "padded", "sampler_drop_last", "loader_drop_last"):
 예제마다 같은 비중을 주는 정확도를 계산하려면 예측값과 정답에 예제 ID를 함께 남기세요. 실제로 채점한 ID의 집합이 평가 목록과 정확히 일치하는지, 같은 ID의 예측과 정답이 매번 일치하는지 확인한 뒤 ID당 한 번씩 셉니다. 그러면 0번이 중복됐던 실행에서 4/5를 복원할 수 있습니다. 4번이 빠진 두 실행으로 전체 정확도를 보고하려면 같은 조건에서 4번도 평가해야 합니다.
 
 원래 실험을 재현하려면 [CPU 실행 코드](https://sungeuns.github.io/foundation-model-engineering/labs/ddp_sampler_audit.py)를 받고 PyTorch 2.15.0이 설치된 환경에서 `python ddp_sampler_audit.py`를 실행하세요. 출력 JSON에는 샘플러가 배정한 번호와 로더가 실제로 내보낸 배치가 함께 들어 있습니다. [데이터 병렬화 본문에서 이어 읽기](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-7/data-parallelism/#ddp-sampler-audit).
+
+## 그래디언트를 누적할 때도 분모가 달라질까?
+
+첫 번째 마이크로배치에는 유효 토큰이 하나이고 그래디언트가 +1입니다. 두 번째에는 세 개가 있고 각각 −3입니다. 두 배치의 평균을 다시 평균 내면 −1이지만, 네 토큰에 같은 비중을 주면 −2입니다. [CPU 랭크 두 개로 실행하는 실험 코드](https://github.com/sungeuns/foundation-model-engineering/blob/254e581fa57fc41e00cc6791eeab387c7f607849/scripts/verify-dp-ddp-gradients.py)는 두 방식으로 가중치를 갱신하고, 토큰별로 평균 낸 결과가 단일 장치에서 얻은 값과 일치하는지 검사합니다. [DDP 계산 과정 따라가기](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-7/data-parallelism/#ddp-accumulation-denominator).
 
 *AI 코딩 도우미가 CPU 실험을 실행하고 결과를 바탕으로 이 글을 썼습니다.*
