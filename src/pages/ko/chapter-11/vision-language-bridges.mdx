@@ -241,6 +241,14 @@ C에는 도화지와 연필 수량에 각각 `1`이 남아 있습니다. 이 중
 
 필요한 출력에 따라 인터페이스를 고르고, 그 인터페이스가 추가하는 특징 수를 계산한 뒤 어떤 세부 정보가 보존되는지 검사하세요. 검색 점수, 디코더 위치, 교차 어텐션 메모리 슬롯은 모두 “이미지 임베딩”이라고 불리더라도 서로 다른 역할을 합니다.
 
+<a id="point-and-answer"></a>
+
+### 정답을 말한 모델이 올바른 위치도 짚었을까요?
+
+**2026-12-05 기준**, Ai2의 Molmo 3는 4B와 8B 모두 **가중치 공개(released/open-weight)** 상태입니다. 모델 카드에 따르면 위치를 가리키는 헤드와 영역을 분할하는 헤드가 따로 있습니다. 생성 인터페이스는 텍스트 토큰과 함께 위치 정보를 반환하므로 응답 문장과 예측한 점이나 마스크를 짝지어 보관할 수 있습니다 [[6]](#ref-6).
+
+영수증의 소계와 합계가 모두 12.00이라고 합시다. 모델이 “합계는 어디에 있나요?”라는 질문에 “12.00”이라고 답하면서 소계 줄을 가리키면, 문자열 일치 검사에서는 통과합니다. 위치를 채점하려면 예측한 점과 사람이 표시한 합계 상자를 같은 좌표계에 놓고 점이 상자 안에 있는지 확인하세요. 금액 정답률, 위치 정답률, 둘 다 맞힌 비율을 각각 기록합니다. 이 영수증은 채점 방법을 설명하기 위한 가상 사례입니다.
+
 ## Quizzes
 
 <details>
@@ -275,3 +283,4 @@ C에는 도화지와 연필 수량에 각각 `1`이 남아 있습니다. 이 중
 3. <a id="ref-3"></a>Liu, H., et al. (2023). *Visual Instruction Tuning*. 원래 선형 연결 모듈과 2단계 학습: 4절. [arXiv:2304.08485](https://arxiv.org/abs/2304.08485).
 4. <a id="ref-4"></a>Brown, E., et al. (2026). *Unbundling Multimodal Vision Encoding*, v1. Verified 2026-11-25. [arXiv:2611.17334v1](https://arxiv.org/abs/2611.17334v1).
 5. <a id="ref-5"></a>Hugging Face TB. *SmolVLM-256M-Instruct*, 리비전 `d039ab0`. [모델 카드](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct/blob/d039ab0d4b9311b617e8ffec1d06c8464364aeb3/README.md) · [이미지 전처리 설정](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct/blob/d039ab0d4b9311b617e8ffec1d06c8464364aeb3/preprocessor_config.json).
+6. <a id="ref-6"></a>Ai2 (2026-12-03). [Molmo 3](https://huggingface.co/blog/allenai/molmo3) · [4B](https://huggingface.co/allenai/Molmo3-4B/blob/59552be9728184f8ed4a852100119619032ee864/README.md) · [8B](https://huggingface.co/allenai/Molmo3-8B/tree/c142d44cd6a01715a847701b4e6c6c40a5476590).

@@ -36,4 +36,4 @@
 
 ## 3. 두 분모를 비교해 보세요 (3분)
 
-한 사람씩 “전체 ○○ 중에서”로 시작하는 문장으로 지표 하나를 설명하세요. 검색 재현율에서는 열람 가능한 최근접 문서가, 검토 정밀도에서는 표시된 문서 쌍이 분모입니다. [파이썬 실습](../../public/labs/filtered_recall.py)으로 검색 결과를 재현한 뒤 [권한 필터가 있는 검색](../../src/pages/ko/chapter-14/vector-indexing-and-db-solutions.mdx)과 [평가 데이터 오염 탐지](../../src/pages/ko/chapter-17/contamination-issues.mdx)를 다시 읽어 보세요.
+한 사람씩 “전체 ○○ 중에서”로 시작하는 문장으로 지표 하나를 설명하세요. 검색 재현율에서는 열람 가능한 최근접 문서가, 검토 정밀도에서는 표시된 문서 쌍이 분모입니다. [파이썬 실습](../../public/labs/filtered_recall.py)으로 검색 결과를 재현한 뒤 [권한 필터가 있는 검색](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-14/vector-indexing-and-db-solutions/#filtered-recall)과 [평가 데이터 오염 탐지](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-17/contamination-issues/#contamination-review-queue)를 다시 읽어 보세요.

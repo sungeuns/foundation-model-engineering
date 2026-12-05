@@ -300,7 +300,7 @@ This maintained table is in navigation order. Each inspected row binds its own i
 | 7.2 | `/chapter-7/zero-redundancy-optimizer` | Inspected 2026-11-25 | 1d59bd55d74d312c61666b7a80158d28487d57ca3dbe4677029b7cbc03c85296 | 4992cea430e8dd37ecf27e13aa7158d27b9d43445b6cfe248a89dd9bf44558d1 |
 | 7.3 | `/chapter-7/model-and-pipeline-parallelism` | Inspected 2026-12-04 | 185b5ad9265a25acdc9f74288d4072ec06c8af40848df36e2cad726d4ffcdb30 | 0b1540c12fc8d86708a3a93101f9dd9a384d7312838a703362d1aa8aa4139b0e |
 | 7.4 | `/chapter-7/flash-attention` | Mechanical only | 0087367d51afc79525d915f2ce52f5b6a7a61af166a1df98dc14224e1bf99bc0 | 99be786fef071e4d7cc5307302bac987c71c40ecdac3fdf506861049433e7098 |
-| 7.5 | `/chapter-7/tiny-decoder-lab` | Inspected 2026-11-25 | e855d8e90f0da026ba2b97b342f6b6feee3f264d0f46bf8a985ac077ed4eebfc | 9299aa74b6e4dabec77479c7b7525af56a827f90ba8795c58e4d103bc33093e8 |
+| 7.5 | `/chapter-7/tiny-decoder-lab` | Inspected 2026-12-05 | f0b660b96982e6fd48fa10404d78ead2cc9b5ba3fbc8959bb70cc4a0e9e80465 | 865c6af1405dd95493df35cda3642b416e031a68602aaf4a13e29339b2bd5520 |
 | 8.1 | `/chapter-8/power-law` | Inspected 2026-11-25 | d9ddae9989d61f9dec504a5b8a86c009fe5bb57658d489991f81c1d33d3c66f6 | 482270405ec30af6901da2b5baeffa4f2321c13de63203f3ea1861b0cc526e93 |
 | 8.2 | `/chapter-8/chinchilla-optimality` | Inspected 2026-11-15 | a5c303a07cd048a5700ec4cf86eeb44387cdcc43775eb4a2c5678f4aed6250d1 | 113d3edaa8047c8e5b5455f712a931429e550d22c1d260be5947dab80f4ef2a6 |
 | 8.3 | `/chapter-8/over-training-vs-optimal-training` | Inspected 2026-11-15 | 0cd59dc676f0efe54f93a85775af740fc13bd689502b3ead940bf61212f2d83c | 21d9ca8bfbe9e711f63a75a24d0760d53ffdd87d8f22954f7ac911f7c0a18248 |
@@ -316,7 +316,7 @@ This maintained table is in navigation order. Each inspected row binds its own i
 | 10.3 | `/chapter-10/dpo` | Mechanical only | 61b39b4e59d60952d7a969476024a61f21223d09c62ae9e06e83559eaa04a855 | 5ea81a90b4a14be940d19dde889c28380e3b2198dcf6d9670a6adac402f21d2c |
 | 10.4 | `/chapter-10/kto-and-ipo` | Mechanical only | 61ac741df320db7fb3031414fdacaf5770fa28200d3f91f8d69cec83c273c046 | 6a539344952c0246f5777ddf9e6a1be24babe58b085a53cc1752efa3ea2be7c5 |
 | 10.5 | `/chapter-10/alignment-tax` | Inspected 2026-11-15 | e630460ac1b1a8620d753362e400c3bea18d69cff7a6265b3820b6ce7230c6f6 | 5041f746d84764553aecee5b114599a703cc2206889aa57838d5b2719b0bec7e |
-| 11.1 | `/chapter-11/vision-language-bridges` | Inspected 2026-11-25 | 64b5c861208b578b110b1957aed9f50232138e15c49572ec1761f65bdc1b4c2a | f5f317757f0c8657c85718e28a27fb3fa114f9beff0d9ef42258c03f1d583df0 |
+| 11.1 | `/chapter-11/vision-language-bridges` | Inspected 2026-12-05 | bbcd9ac05ab712d897a1aceb1d45547d7ce597191ff3f38ef83acd5e52a4b9f7 | 247609e8bd9df02adcb7502a5ce505ce0d459d4a5d6732fddb9c3df5c628a3e2 |
 | 11.2 | `/chapter-11/audio-and-speech-integration` | Inspected 2026-12-04 | dc122b55f38763279508ea31c0cc0d8bfd608a8f28e96880523b44d3de5f4066 | 0a155af1b87c8e71f37cf6a3abc91d90811e9012c00215da1732613a39e06895 |
 | 11.3 | `/chapter-11/unified-multimodal-any-to-any` | Inspected 2026-11-15 | 63b49653980ac69e7662b92d1423aad27976789545651d8f21bb97c04a0993a2 | 05b4775ea2e63d295a8def6928b0a7280187755f1e95669da1a9db2ad9134158 |
 | 11.4 | `/chapter-11/image-diffusion-models` | Inspected 2026-11-24 | 5bb8bc33ff8adf86105e24018b03423e9f19e0d29739f64b843c0cbeadea05e8 | 308de426fdbc7b1c845a4d63be36b83988abe2eb36026affba1dd101194816b7 |

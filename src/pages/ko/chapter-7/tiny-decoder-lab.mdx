@@ -128,6 +128,14 @@ for i in (free != expected).any(dim=1).nonzero().flatten().tolist():
 
 Manifest, 코드 해시, trace, 결과, 틀린 가설 하나, 자연어 일반화에 관해 이 실습이 말해주지 못하는 것을 제출하세요. 과제 표본의 불확실성과 학습 seed의 불확실성은 17.7에서 구분합니다.
 
+<a id="compare-training-checkpoints"></a>
+
+### 공개 학습 기록에서 두 시점을 비교하려면
+
+**2026-12-05 기준**, Ai2의 Olmicro-275M 기본 모델은 **가중치 공개(released/open-weight)** 상태입니다. Ai2는 다섯 모델 크기와 세 학습 단계를 통틀어 중간 체크포인트 1,707개를 공개했다고 보고합니다 [[7]](#ref-7). 작은 디코더 실습을 마쳤다면, 실제 학습 도중 어떤 시점에 예측이 달라졌는지 알아볼 수 있습니다.
+
+같은 크기와 같은 학습 단계에서 체크포인트 두 개를 골라 리비전과 누적 학습 토큰 수를 기록하세요. 같은 평가 시퀀스에 같은 토크나이저, 자르기 규칙, 마스크, 토큰별 손실 집계 방식을 적용합니다. 평균 손실이 내려갔다면 시퀀스마다 두 손실을 짝지어 어느 사례가 좋아졌고 어느 사례가 나빠졌는지 살펴보세요. 두 시점의 차이는 한 번의 학습 과정에서 일어난 변화입니다. 데이터 혼합 비율이 그 원인인지 밝히려면 비율을 바꾼 대조 실험이 필요합니다.
+
 ## Quizzes
 
 <details>
@@ -153,3 +161,4 @@ Manifest, 코드 해시, trace, 결과, 틀린 가설 하나, 자연어 일반�
 4. <a id="ref-4"></a>Foundation Model Engineering. *Verify decoder notebooks on Windows*. [CPU 노트북 실행 성공 기록](https://github.com/sungeuns/foundation-model-engineering/actions/runs/45434214223), 2026-11-25 확인.
 5. <a id="ref-5"></a>Project Jupyter. [Starting JupyterLab](https://jupyterlab.readthedocs.io/en/stable/getting_started/starting.html).
 6. <a id="ref-6"></a>Project Jupyter. [Binder usage guidelines](https://mybinder.readthedocs.io/en/latest/about/user-guidelines.html).
+7. <a id="ref-7"></a>Ai2 (2026-11-30). [Introducing Olmicro](https://huggingface.co/blog/allenai/olmicro) · [Olmicro-275M](https://huggingface.co/allenai/olmicro-275m-base/tree/04437a6ce781aa9fbd3063f74d372cf7e1999c06).

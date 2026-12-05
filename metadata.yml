@@ -526,3 +526,53 @@
     - type: [LearningResource]
       id: https://sungeuns.github.io/foundation-model-engineering/ko/
       name: 파운데이션 모델 엔지니어링
+
+- "@context": https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://sungeuns.github.io/foundation-model-engineering/labs/#retrieval-study-group
+  image: https://sungeuns.github.io/foundation-model-engineering/social/cover-en.png
+  name: "Which records count? A 15-minute reading group"
+  description: Calculate filtered retrieval recall and duplicate-detection precision in pairs. Open the answers after each person has written down a denominator.
+  inLanguage: [en]
+  creator:
+    - type: Person
+      givenName: Seongeun
+      familyName: So
+  license: https://opensource.org/license/mit
+  educationalLevel: [https://w3id.org/kim/educationalLevel/level_A]
+  learningResourceType: [https://w3id.org/kim/hcrt/worksheet]
+  about: [https://w3id.org/kim/hochschulfaechersystematik/n079]
+  encoding:
+    - type: MediaObject
+      encodingFormat: text/markdown
+      contentUrl: https://raw.githubusercontent.com/sungeuns/foundation-model-engineering/main/docs/teaching/retrieval-review.md
+  isPartOf:
+    - type: [LearningResource]
+      id: https://sungeuns.github.io/foundation-model-engineering/
+      name: Foundation Model Engineering
+
+- "@context": https://schema.org/
+  type: LearningResource
+  creativeWorkStatus: Published
+  id: https://sungeuns.github.io/foundation-model-engineering/ko/labs/#retrieval-study-group
+  image: https://sungeuns.github.io/foundation-model-engineering/social/cover-ko.png
+  name: "분모에 무엇을 넣을까? 15분 스터디"
+  description: 짝과 함께 권한 필터를 적용한 검색의 재현율과 중복 탐지의 정밀도를 계산합니다. 각자 분모를 적은 뒤 풀이를 열어 비교하세요.
+  inLanguage: [ko]
+  creator:
+    - type: Person
+      givenName: Seongeun
+      familyName: So
+  license: https://opensource.org/license/mit
+  educationalLevel: [https://w3id.org/kim/educationalLevel/level_A]
+  learningResourceType: [https://w3id.org/kim/hcrt/worksheet]
+  about: [https://w3id.org/kim/hochschulfaechersystematik/n079]
+  encoding:
+    - type: MediaObject
+      encodingFormat: text/markdown
+      contentUrl: https://raw.githubusercontent.com/sungeuns/foundation-model-engineering/main/docs/teaching/retrieval-review.ko.md
+  isPartOf:
+    - type: [LearningResource]
+      id: https://sungeuns.github.io/foundation-model-engineering/ko/
+      name: 파운데이션 모델 엔지니어링

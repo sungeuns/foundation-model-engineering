@@ -239,6 +239,14 @@ To investigate the result, compare a pretrained encoder, a same-size jointly tra
 
 Choose the interface by the required output, then count the features it introduces and test the details it preserves. A retrieval score, a decoder position, and a cross-attention memory slot serve different purposes even when all three are called “image embeddings.”
 
+<a id="point-and-answer"></a>
+
+### Does the answer point to the right object?
+
+**As of 2026-12-05**, Ai2's Molmo 3 is **released/open-weight** in 4B and 8B versions. The model card describes dedicated pointing and segmentation heads. Its generation interface returns grounding results alongside the text tokens, so an application can keep a predicted point or mask paired with its answer [[6]](#ref-6).
+
+Suppose a receipt shows 12.00 twice, once on the subtotal line and once on the total line. A model answers “12.00” to “Where is the total?” but points to the subtotal. Exact text match would pass. To score the point, map it into the same coordinate system as the annotated total box and check whether it lies inside. Report text accuracy, point accuracy and the fraction of examples that pass both. This constructed case tests the evaluation rule. It does not measure Molmo 3's accuracy.
+
 ## Quizzes
 
 <details>
@@ -273,3 +281,4 @@ Choose the interface by the required output, then count the features it introduc
 3. <a id="ref-3"></a>Liu, H., et al. (2023). *Visual Instruction Tuning*. Original linear connector and two-stage training: Section 4. [arXiv:2304.08485](https://arxiv.org/abs/2304.08485).
 4. <a id="ref-4"></a>Brown, E., et al. (2026). *Unbundling Multimodal Vision Encoding*, v1. Verified 2026-11-25. [arXiv:2611.17334v1](https://arxiv.org/abs/2611.17334v1).
 5. <a id="ref-5"></a>Hugging Face TB. *SmolVLM-256M-Instruct*, revision `d039ab0`. [Model card](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct/blob/d039ab0d4b9311b617e8ffec1d06c8464364aeb3/README.md) and [image processor configuration](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct/blob/d039ab0d4b9311b617e8ffec1d06c8464364aeb3/preprocessor_config.json).
+6. <a id="ref-6"></a>Ai2 (2026-12-03). [Molmo 3](https://huggingface.co/blog/allenai/molmo3) · [4B](https://huggingface.co/allenai/Molmo3-4B/blob/59552be9728184f8ed4a852100119619032ee864/README.md) · [8B](https://huggingface.co/allenai/Molmo3-8B/tree/c142d44cd6a01715a847701b4e6c6c40a5476590).

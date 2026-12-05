@@ -128,6 +128,14 @@ Abort on a nonfinite loss/gradient, failed invariance, corrupt checkpoint, or re
 
 Submit the manifest, script hash, trace, results, one failed hypothesis, and a paragraph explaining what this task cannot tell you about natural-language generalization. Use 17.7 to distinguish task uncertainty from training-seed uncertainty.
 
+<a id="compare-training-checkpoints"></a>
+
+### Compare two points in a public training run
+
+**As of 2026-12-05**, Ai2's Olmicro-275M base model is **released/open-weight**. Across the five Olmicro sizes and three training stages, Ai2 reports publishing 1,707 intermediate checkpoints [[7]](#ref-7). That gives you a way to ask when a behavior emerged after finishing the synthetic decoder exercise.
+
+Pick two checkpoints from the same size and training stage. Record their revisions and processed-token counts. Score the same held-out sequences with the same tokenizer, truncation, mask and token-level loss reduction. If mean loss falls, inspect paired sequence losses to see which examples improved or regressed. This comparison measures change between two points on one trajectory. To test whether a particular data mixture caused the change, you would need a controlled run that varied the mixture.
+
 ## Quizzes
 
 <details>
@@ -153,3 +161,4 @@ Submit the manifest, script hash, trace, results, one failed hypothesis, and a p
 4. <a id="ref-4"></a>Foundation Model Engineering. *Verify decoder notebooks on Windows*. [Successful CPU notebook run](https://github.com/sungeuns/foundation-model-engineering/actions/runs/45434214223), checked 2026-11-25.
 5. <a id="ref-5"></a>Project Jupyter. [Starting JupyterLab](https://jupyterlab.readthedocs.io/en/stable/getting_started/starting.html).
 6. <a id="ref-6"></a>Project Jupyter. [Binder usage guidelines](https://mybinder.readthedocs.io/en/latest/about/user-guidelines.html).
+7. <a id="ref-7"></a>Ai2 (2026-11-30). [Introducing Olmicro](https://huggingface.co/blog/allenai/olmicro) · [Olmicro-275M](https://huggingface.co/allenai/olmicro-275m-base/tree/04437a6ce781aa9fbd3063f74d372cf7e1999c06).

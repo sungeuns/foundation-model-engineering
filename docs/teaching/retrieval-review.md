@@ -36,4 +36,4 @@ The original queue contains 116 pairs. Its precision is 16/116, about 13.8%. In 
 
 ## 3. Compare your denominators (3 minutes)
 
-Each partner explains one metric in a sentence beginning “Out of all …”. In the retrieval case, start with the eligible nearest documents. In the queue case, start with the flagged pairs. Check the retrieval arithmetic with the [Python exercise](../../public/labs/filtered_recall.py), then revisit [filtered search](../../src/pages/chapter-14/vector-indexing-and-db-solutions.mdx) and [contamination detection](../../src/pages/chapter-17/contamination-issues.mdx).
+Each partner explains one metric in a sentence beginning “Out of all …”. In the retrieval case, start with the eligible nearest documents. In the queue case, start with the flagged pairs. Check the retrieval arithmetic with the [Python exercise](../../public/labs/filtered_recall.py), then revisit [filtered search](https://sungeuns.github.io/foundation-model-engineering/chapter-14/vector-indexing-and-db-solutions/#filtered-recall) and [contamination detection](https://sungeuns.github.io/foundation-model-engineering/chapter-17/contamination-issues/#contamination-review-queue).

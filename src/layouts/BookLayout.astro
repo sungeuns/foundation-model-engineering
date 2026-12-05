@@ -43,7 +43,7 @@ const currentChapter = chapters.find(chapter => chapter.subs.some(sub => sub.pat
 const currentSub = currentChapter?.subs.find(sub => sub.path === enPath);
 const localeFragments = isHomePage
   ? ['short-reads', 'serving-guide', 'book-contents', ...chapters.map(chapter => `chapter-${chapter.id}`)]
-  : isLabsPage ? teachingLabGroups.flatMap(group => [group.id, ...group.tasks.map(task => task.id)])
+  : isLabsPage ? ['retrieval-study-group', ...teachingLabGroups.flatMap(group => [group.id, ...group.tasks.map(task => task.id)])]
   : enPath === whisperArticlePath ? ['sample-rate-listen']
   : sharedLocaleFragments(currentSub?.path, modelSnapshot.models.map(model => model.id));
 type Section = { label: string; href: string };
