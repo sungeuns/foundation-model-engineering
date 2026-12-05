@@ -8,6 +8,7 @@ English: https://sungeuns.github.io/foundation-model-engineering/chapter-7/data-
 한국어: https://sungeuns.github.io/foundation-model-engineering/ko/chapter-7/data-parallelism/#ddp-valid-targets
 """
 
+from contextlib import nullcontext
 import tempfile
 from pathlib import Path
 
@@ -65,6 +66,42 @@ def ddp_step(net, targets, valid, total, *, rank_mean):
     return weight.grad.item(), weight.item()
 
 
+def check_accumulation(net, rank):
+    # Two microbatches per rank, padded to three positions each.
+    targets = torch.tensor([[0., 0., 0.], [4., 4., 4.]], dtype=torch.float64)
+    local = targets[rank].view(-1, 1)
+    counts_by_rank = ((1, 0), (0, 3))
+    counts = torch.tensor(counts_by_rank[rank])
+    global_counts = counts.clone()
+    dist.all_reduce(global_counts)
+    window_tokens = global_counts.sum().item()
+    combined_valid = torch.arange(3) < torch.tensor(counts_by_rank).sum(dim=1)[:, None]
+    reference = unsharded_step(targets, combined_valid)
+
+    for per_microbatch in (True, False):
+        with torch.no_grad():
+            net.module.weight.fill_(1.0)
+        optimizer = torch.optim.SGD(net.parameters(), lr=0.5)
+        optimizer.zero_grad(set_to_none=True)
+        for step, count in enumerate(counts):
+            # Include the forward in no_sync. The last backward synchronizes.
+            context = net.no_sync() if step == 0 else nullcontext()
+            with context:
+                predictions = net(torch.ones_like(local))
+                losses = (predictions - local).square() / 2
+                local_sum = losses[:count.item()].sum()
+                denominator = (len(counts) * global_counts[step].item()
+                               if per_microbatch else window_tokens)
+                (local_sum * dist.get_world_size() / denominator).backward()
+        optimizer.step()
+        result = (net.module.weight.grad.item(), net.module.weight.item())
+        expected = (-1., 1.5) if per_microbatch else reference
+        assert result == expected, (rank, per_microbatch, result, expected)
+        if rank == 0:
+            label = "mean of microbatch means" if per_microbatch else "window token mean"
+            print(f"One accumulated step: {label}={result}", flush=True)
+
+
 def check_rank(rank, rendezvous_file):
     dist.init_process_group("gloo", init_method=rendezvous_file, rank=rank, world_size=2)
     try:
@@ -87,6 +124,7 @@ def check_rank(rank, rendezvous_file):
             if rank == 0:
                 print(f"Valid targets {counts}, (gradient, weight): "
                       f"rank mean={local}, token mean={token}, unsharded={reference}", flush=True)
+        check_accumulation(net, rank)
     finally:
         dist.destroy_process_group()
 

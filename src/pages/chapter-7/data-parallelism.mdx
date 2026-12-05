@@ -55,6 +55,14 @@ The mean of an empty rank is undefined. In the third row, the rank-mean baseline
 
 An empty rank still runs forward and backward if its peer has data. In the script, `losses[valid].sum()` remains connected to the model even when the mask selects nothing. When both masks are empty, the shared count is zero and both ranks skip the forward pass and optimizer step. <a href={gradientCheck} download="verify-dp-ddp-gradients.py">Download the two-rank check</a> and run `python verify-dp-ddp-gradients.py` to reproduce all four rows.
 
+<a id="ddp-accumulation-denominator"></a>
+
+### What if one optimizer step spans two microbatches?
+
+Take the same four valid targets and change only when their losses arrive. In the first microbatch, rank 0 has the single gradient +1 and rank 1 has no valid targets. In the second, rank 0 has none and rank 1 has three gradients of −3. Both ranks run both microbatches. If we compute a global token mean for each microbatch and divide by two, the accumulated gradient is $(1-3)/2=-1$. The one token in the first microbatch gets as much weight as all three in the second.
+
+The <a href={gradientCheck} download="verify-dp-ddp-gradients.py">two-process CPU experiment</a> counts valid targets for the whole update before backward. Each rank scales its local loss sum by $2/4$, with two ranks and four targets. It puts the first forward and backward inside `no_sync()`, synchronizes on the second backward, then takes one SGD step [[4]](#ref-4). The measured gradient is −2 and the weight moves from 1 to 2, matching a single-device run over all four targets. Averaging the two microbatch means moves the weight to 1.5. When valid counts differ, choose the denominator for the objective you want across the entire accumulation window.
+
 <a id="ddp-sampler-audit"></a>
 
 ### Did every validation example get one vote?
