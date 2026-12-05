@@ -463,7 +463,7 @@
   creativeWorkStatus: Published
   id: https://sungeuns.github.io/foundation-model-engineering/articles/ddp-sampler-audit/
   image: https://sungeuns.github.io/foundation-model-engineering/social/ddp-sampler-audit-en.png
-  name: Why did 4/5 accuracy become 4/6 on two ranks?
+  name: Why does PyTorch DistributedSampler count five validation examples six times?
   description: >-
     Follow five validation IDs through PyTorch’s DistributedSampler and DataLoader.
     Run both ranks in one CPU process to see which ID is counted twice and which
@@ -497,7 +497,7 @@
   creativeWorkStatus: Published
   id: https://sungeuns.github.io/foundation-model-engineering/ko/articles/ddp-sampler-audit/
   image: https://sungeuns.github.io/foundation-model-engineering/social/ddp-sampler-audit-ko.png
-  name: 평가 예제는 다섯 개인데 왜 여섯 번 채점했을까?
+  name: PyTorch DistributedSampler는 왜 평가 예제 다섯 개를 여섯 번 셀까?
   description: >-
     평가 예제 다섯 개를 PyTorch의 DistributedSampler와 DataLoader가 어떻게
     나눠 주는지 번호로 추적합니다. CPU 프로세스 하나에서 두 랭크의 배치를 확인해
