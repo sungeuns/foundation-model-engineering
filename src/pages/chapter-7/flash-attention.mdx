@@ -1,12 +1,14 @@
 ---
 layout: ../../layouts/BookLayout.astro
-title: "7.4 Flash Attention 1, 2, 3"
+title: "7.4 FlashAttention 1–4: From Memory Traffic to Kernel Scheduling"
 lang: "en"
 ---
 
 import FlashTilingVisualizer from '../../components/chapter-7/FlashTilingVisualizer';
 
-# 7.4 Flash Attention 1, 2, 3
+<a id="74-flash-attention-1-2-3"></a>
+
+# 7.4 FlashAttention 1–4: From Memory Traffic to Kernel Scheduling
 
 A 4,096-token attention head produces $4,096^2$ pairwise scores. Stored in FP32, that single matrix occupies **64 MiB**. With a batch of two and eight heads, the score matrices alone occupy **1 GiB**. Computing the scores is useful work; repeatedly writing and reading a full matrix that will soon be discarded is a separate cost.
 
@@ -113,6 +115,14 @@ FlashAttention-3 uses Hopper's asynchronous data movement and matrix operations 
 
 Its FP8 path also uses block quantization and incoherent processing to control numerical error. Lower error than a baseline FP8 attention implementation is not proof that all downstream model capabilities are unchanged. Validate numerical agreement and task quality separately from throughput.
 
+<a id="flashattention-4"></a>
+
+## 5. FlashAttention-4 on Blackwell
+
+What happens to online softmax when matrix multiplication gets faster? On Blackwell, tensor-core throughput grew faster than the hardware available to compute exponentials or move data through shared memory. FlashAttention-4 uses some general-purpose arithmetic units to approximate exponentials and conditionally skips rescaling the accumulated output. Its backward pass uses tensor memory and shares work between two thread blocks to reduce shared-memory traffic. Each change targets a different part of the tile calculation above. [[6]](#ref-6)
+
+The authors report **up to 1.3×** the speed of cuDNN 9.13 for their B200 BF16 attention benchmark. To apply a kernel result to a request, start with a trace. Suppose a hypothetical 100 ms request spends 30 ms in attention and 70 ms in other, non-overlapping work. Even if this shape achieves 1.3×, the request takes $70+30/1.3\approx93.1$ ms, about **1.07×** overall. To reach 80 ms with the other work fixed, attention would have to finish in 10 ms, a **3×** kernel speedup. On a server, repeat the measurement with the same prompt lengths, batch sizes and concurrency, and include queueing in user-visible latency.
+
 The following table summarizes the papers' mechanisms; it is not a current hardware-support matrix or a cross-hardware benchmark.
 
 | Paper | Main change | What it does not establish |
@@ -120,8 +130,11 @@ The following table summarizes the papers' mechanisms; it is not a current hardw
 | FlashAttention-1 (2022) [[1]](#ref-1) | Tile attention and recompute intermediates. | Linear arithmetic complexity or guaranteed freedom from OOM. |
 | FlashAttention-2 (2023) [[2]](#ref-2) | Improve parallel work division and reduce non-matmul work. | The same speedup for every shape and application. |
 | FlashAttention-3 (2024) [[3]](#ref-3) | Overlap Hopper operations; add a carefully scaled FP8 path. | Zero low-precision error or universal task-quality preservation. |
+| FlashAttention-4 (2026) [[6]](#ref-6) | Relieve exponential and shared-memory bottlenecks on Blackwell. | A service speedup without a request trace. |
 
-## 5. PyTorch SDPA: Verify That Flash Is Actually Selected
+<a id="5-pytorch-sdpa-verify-that-flash-is-actually-selected"></a>
+
+## 6. PyTorch SDPA: Verify That Flash Is Actually Selected
 
 As of **2026-11-18**, the PyTorch 2.15 documentation describes backend selection through `sdpa_kernel` [[4]](#ref-4). Selection depends on the installed stack, GPU, dtype, shapes and attention options. Enabling Flash globally does not prove that a particular operation used it.
 
@@ -195,3 +208,4 @@ For timing, warm up, synchronize correctly, and compare the same input/mask and 
 3. <a id="ref-3"></a>Shah, J., Bikshandi, G., Zhang, Y., Thakkar, V., Ramani, P., & Dao, T. (2024). *FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision*. [arXiv:2407.08608](https://arxiv.org/abs/2407.08608).
 4. <a id="ref-4"></a>PyTorch. *Scaled Dot Product Attention*. [PyTorch 2.15 documentation](https://docs.pytorch.org/docs/2.15/generated/torch.nn.functional.scaled_dot_product_attention.html).
 5. <a id="ref-5"></a>Milakov, M., & Gimelshein, N. (2018). *Online Normalizer Calculation for Softmax*. [arXiv:1805.02867](https://arxiv.org/abs/1805.02867).
+6. <a id="ref-6"></a>Zadouri, T., et al. (2026). *FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling*. [arXiv:2603.05451](https://arxiv.org/abs/2603.05451).

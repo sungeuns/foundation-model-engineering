@@ -284,7 +284,7 @@ The announcement identifies three supporting mechanisms [[37]](#ref-37):
 
 The reported controlled ablation uses a **30B model**, with about **10% more training compute**, after **200K-context SFT** with thinking enabled. It is not a flagship benchmark result. Adaptive iteration counts remain future work [[37]](#ref-37). For a private evaluation, hold tool access, effort, context and stopping rules fixed; measure task success, total generated tokens, tail latency and budget exhaustion. Fewer output tokens need not mean less internal computation.
 
-**Access boundary:** Coding Plan, ZCode and Z.ai Chat are live; the standard pay-as-you-go API and weights remain planned [[37]](#ref-37). Coding Plan integration documents **1M context**, image input and low/high/max effort; disabling thinking maps to low [[38]](#ref-38). This is a hosted serving contract, not a downloadable configuration. [Section 17.6](/chapter-17/commercial-model-benchmarks) tracks release and evaluation evidence separately.
+**Hosted access as of 2026-12-09.** The standard API accepts `glm-5.4`. Z.ai documents a 1M-token context window and 128K maximum output. Its launch announcement describes weight publication as a separate milestone. [Section 17.6](/chapter-17/commercial-model-benchmarks/#model-glm-54) checks the checkpoint catalog and works through a request at the published token rates. [[37]](#ref-37) [[43]](#ref-43)
 
 <a id="glm-54-cache-positions"></a>
 

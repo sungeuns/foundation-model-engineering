@@ -1,6 +1,11 @@
 export const chapters = [
   {
     id: 1,
+    example: {
+      lesson: "/chapter-1/bitter-lesson", fragment: "#chinchilla-budget-example",
+      en: "How did Chinchilla spend Gopher’s training budget?",
+      ko: "Chinchilla는 Gopher와 같은 연산 예산을 어떻게 나눠 썼을까요?",
+    },
     title: { en: "1. The Evolution of Intelligence", ko: "1. 지능의 진화" },
     subs: [
       { id: "1-1", title: { en: "1.1 Symbolism vs. Connectionism", ko: "1.1 기호주의와 연결주의" }, path: "/chapter-1/symbolism-vs-connectionism" },
@@ -12,6 +17,11 @@ export const chapters = [
   },
   {
     id: 2,
+    example: {
+      lesson: "/chapter-2/dawn-of-attention", fragment: "#translation-alignment-example",
+      en: "When translating “red fox,” which source word gets more attention?",
+      ko: "‘red fox’를 번역할 때 어느 원문 단어에 더 큰 가중치가 붙을까요?",
+    },
     title: { en: "2. The Sequence Modeling Era", ko: "2. 시퀀스 모델링 시대" },
     subs: [
       { id: "2-1", title: { en: "2.1 Markov Chains to RNNs", ko: "2.1 마르코프 체인에서 RNN까지" }, path: "/chapter-2/markov-chains-to-rnns" },
@@ -22,6 +32,11 @@ export const chapters = [
   },
   {
     id: 3,
+    example: {
+      lesson: "/chapter-3/complexity-analysis", fragment: "#attention-scores-vs-kv-cache",
+      en: "Why does doubling a prompt quadruple the score tensor but only double the KV cache?",
+      ko: "프롬프트가 두 배 길어질 때 점수 텐서는 네 배, KV 캐시는 두 배가 되는 이유는 뭘까요?",
+    },
     title: { en: "3. The Transformer Deep Dive", ko: "3. 트랜스포머 심층 분석" },
     subs: [
       { id: "3-1", title: { en: "3.1 Self-Attention Mathematics", ko: "3.1 셀프 어텐션 수학" }, path: "/chapter-3/self-attention-mathematics" },
@@ -33,6 +48,11 @@ export const chapters = [
   },
   {
     id: 4,
+    example: {
+      lesson: "/chapter-4/encoder-only", fragment: "#mlm-target-example",
+      en: "Which tokens does BERT score when a selected word stays visible?",
+      ko: "BERT가 학습 대상으로 고른 단어를 원문에 그대로 두면 그 단어도 채점할까요?",
+    },
     title: { en: "4. LLM Architectures & Paradigms", ko: "4. LLM 아키텍처 및 패러다임" },
     subs: [
       { id: "4-1", title: { en: "4.1 Encoder-only (BERT-style)", ko: "4.1 BERT와 인코더 전용 트랜스포머" }, path: "/chapter-4/encoder-only" },
@@ -44,6 +64,11 @@ export const chapters = [
   },
   {
     id: 5,
+    example: {
+      lesson: "/chapter-5/expert-parallelism", fragment: "#expert-dispatch-lab",
+      en: "Where do six tokens go when two processes share the experts?",
+      ko: "프로세스 두 개가 전문가를 나눠 맡으면 토큰 여섯 개는 어디로 이동할까요?",
+    },
     title: { en: "5. Scaling Mixture of Experts (MoE)", ko: "5. 전문가 혼합(MoE) 스케일링" },
     subs: [
       { id: "5-1", title: { en: "5.1 Sparse vs Dense Models", ko: "5.1 희소 모델과 밀집 모델" }, path: "/chapter-5/sparse-vs-dense-models" },
@@ -55,6 +80,11 @@ export const chapters = [
   },
   {
     id: 6,
+    example: {
+      lesson: "/chapter-6/large-scale-training-stability", fragment: "#loss-spike-replay",
+      en: "Can two different faults produce the same training loss spike?",
+      ko: "서로 다른 두 문제가 같은 모양의 손실 급등을 일으킬 수 있을까요?",
+    },
     title: { en: "6. Foundation Model Pre-training", ko: "6. 파운데이션 모델 사전 학습" },
     subs: [
       { id: "6-1", title: { en: "6.1 Data Engineering at Scale", ko: "6.1 대규모 데이터 엔지니어링" }, path: "/chapter-6/data-engineering-at-scale" },
@@ -67,17 +97,27 @@ export const chapters = [
   },
   {
     id: 7,
+    example: {
+      lesson: "/chapter-7/flash-attention", fragment: "#flashattention-4",
+      en: "Can a 1.3× faster attention kernel cut a 100 ms request to 80 ms?",
+      ko: "어텐션 커널이 1.3배 빨라지면 100 ms 걸리던 요청을 80 ms에 끝낼 수 있을까요?",
+    },
     title: { en: "7. Training Optimization & Systems", ko: "7. 학습 최적화 및 시스템" },
     subs: [
       { id: "7-1", title: { en: "7.1 Data Parallelism (DP/DDP)", ko: "7.1 데이터 병렬 학습(DP와 DDP)" }, path: "/chapter-7/data-parallelism" },
       { id: "7-2", title: { en: "7.2 ZeRO (Zero Redundancy Optimizer)", ko: "7.2 ZeRO로 학습 상태 분할하기" }, path: "/chapter-7/zero-redundancy-optimizer" },
       { id: "7-3", title: { en: "7.3 Model & Pipeline Parallelism", ko: "7.3 모델 및 파이프라인 병렬화" }, path: "/chapter-7/model-and-pipeline-parallelism" },
-      { id: "7-4", title: { en: "7.4 Flash Attention 1, 2, 3", ko: "7.4 FlashAttention 1·2·3의 메모리 접근과 병렬화" }, path: "/chapter-7/flash-attention" },
+      { id: "7-4", title: { en: "7.4 FlashAttention 1–4: From Memory Traffic to Kernel Scheduling", ko: "7.4 FlashAttention 1~4의 메모리 접근과 병렬화" }, path: "/chapter-7/flash-attention" },
       { id: "7-5", title: { en: "7.5 Build, Break, and Resume a Tiny Decoder", ko: "7.5 작은 디코더 실습과 재개 검증" }, path: "/chapter-7/tiny-decoder-lab" },
     ]
   },
   {
     id: 8,
+    example: {
+      lesson: "/chapter-8/power-law", fragment: "#scaling-loss-floor",
+      en: "How does a loss floor change the forecast for a larger model?",
+      ko: "손실의 하한을 고려하면 더 큰 모델의 성능 예측이 어떻게 달라질까요?",
+    },
     title: { en: "8. Scaling Laws & Compute Optimality", ko: "8. 스케일링 법칙 및 컴퓨팅 최적성" },
     subs: [
       { id: "8-1", title: { en: "8.1 Neural Scaling Laws and Loss Forecasts", ko: "8.1 신경망 스케일링 법칙과 손실 예측" }, path: "/chapter-8/power-law" },
@@ -89,6 +129,11 @@ export const chapters = [
   },
   {
     id: 9,
+    example: {
+      lesson: "/chapter-9/parameter-efficient-fine-tuning-peft", fragment: "#lora-projection-count",
+      en: "How many weights does a LoRA adapter add to a rectangular projection?",
+      ko: "직사각형 투영 행렬에 LoRA를 붙이면 가중치가 몇 개 늘어날까요?",
+    },
     title: { en: "9. Post-training: SFT & Instruction Tuning", ko: "9. 사후 학습: SFT 및 인스트럭션 튜닝" },
     subs: [
       { id: "9-1", title: { en: "9.1 SFT Fundamentals", ko: "9.1 지도 미세 조정(SFT)의 기본 원리" }, path: "/chapter-9/sft-fundamentals" },
@@ -100,6 +145,11 @@ export const chapters = [
   },
   {
     id: 10,
+    example: {
+      lesson: "/chapter-10/dpo", fragment: "#reference-relative-example",
+      en: "Which change in the odds of two answers does DPO reward?",
+      ko: "두 답변의 상대 확률이 어떻게 달라져야 DPO 손실이 줄어들까요?",
+    },
     title: { en: "10. Alignment: RLHF & Direct Preference", ko: "10. 정렬: RLHF 및 직접 선호도 최적화" },
     subs: [
       { id: "10-1", title: { en: "10.1 Human Feedback Loop", ko: "10.1 사람의 피드백을 학습에 반영하는 과정" }, path: "/chapter-10/human-feedback-loop" },
@@ -111,6 +161,11 @@ export const chapters = [
   },
   {
     id: 11,
+    example: {
+      lesson: "/chapter-11/vision-language-bridges", fragment: "#receipt-grounding",
+      en: "Where does a vision model find a total on a receipt with no prices?",
+      ko: "가격을 지운 영수증에서 비전 모델은 어떤 숫자를 합계로 읽을까요?",
+    },
     title: { en: "11. Multimodal Learning", ko: "11. 멀티모달 학습" },
     subs: [
       { id: "11-1", title: { en: "11.1 Vision-Language Models: CLIP, Projectors, and Cross-Attention", ko: "11.1 비전–언어 모델: CLIP·프로젝터·교차 어텐션" }, path: "/chapter-11/vision-language-bridges" },
@@ -123,6 +178,11 @@ export const chapters = [
   },
   {
     id: 12,
+    example: {
+      lesson: "/chapter-12/length-bucketing-lab", fragment: "#prefill-measurements",
+      en: "Why did sorting prompts by length cut padding but leave peak KV memory unchanged?",
+      ko: "길이순으로 묶어 패딩을 줄였는데 최대 KV 메모리는 왜 그대로일까요?",
+    },
     title: { en: "12. LLM Inference Optimization", ko: "12. LLM 추론 최적화" },
     subs: [
       { id: "12-1", title: { en: "12.1 KV Cache: How It Works and Memory Use", ko: "12.1 KV 캐시 원리와 메모리 계산" }, path: "/chapter-12/kv-cache-management" },
@@ -136,6 +196,11 @@ export const chapters = [
   },
   {
     id: 13,
+    example: {
+      lesson: "/chapter-13/quantization-methods", fragment: "#weighted-rounding-example",
+      en: "When does a small weight-rounding error cause a large output error?",
+      ko: "가중치를 반올림하면서 생긴 작은 오차가 언제 큰 출력 오차로 이어질까요?",
+    },
     title: { en: "13. Model Compression & Quantization", ko: "13. 모델 압축 및 양자화" },
     subs: [
       { id: "13-1", title: { en: "13.1 PTQ vs QAT", ko: "13.1 학습 후 양자화(PTQ)와 양자화 인식 학습(QAT)" }, path: "/chapter-13/ptq-vs-qat" },
@@ -147,6 +212,11 @@ export const chapters = [
   },
   {
     id: 14,
+    example: {
+      lesson: "/chapter-14/vector-indexing-and-db-solutions", fragment: "#filtered-recall",
+      en: "How can exact vector search return zero documents that a user can read?",
+      ko: "읽을 수 있는 문서가 있는데도 정확 벡터 검색 결과가 비는 이유는 뭘까요?",
+    },
     title: { en: "14. RAG (Retrieval Augmented Generation)", ko: "14. RAG (검색 증강 생성)" },
     subs: [
       { id: "14-1", title: { en: "14.1 From Lexical to Semantic Search", ko: "14.1 어휘 검색에서 시맨틱 검색으로" }, path: "/chapter-14/lexical-to-semantic-search" },
@@ -159,6 +229,11 @@ export const chapters = [
   },
   {
     id: 15,
+    example: {
+      lesson: "/chapter-15/search-time-compute",
+      en: "Under a fixed budget, when should you sample another answer and when should you verify one?",
+      ko: "예산이 한정돼 있다면 답을 하나 더 생성할 때와 기존 답을 검증할 때를 어떻게 정할까요?",
+    },
     title: { en: "15. Reasoning & Search-time Scaling", ko: "15. 추론 및 탐색 시간 스케일링" },
     subs: [
       { id: "15-1", title: { en: "15.1 Chain of Thought (CoT)", ko: "15.1 사고의 사슬 (CoT)" }, path: "/chapter-15/chain-of-thought" },
@@ -170,6 +245,11 @@ export const chapters = [
   },
   {
     id: 16,
+    example: {
+      lesson: "/chapter-16/agent-reliability-recovery-and-guardrails", fragment: "#lost-ticket-receipt",
+      en: "The tool call timed out. Was the ticket already created?",
+      ko: "도구 호출 시간이 초과됐습니다. 티켓은 이미 만들어졌을까요?",
+    },
     title: { en: "16. Agentic AI & Tools", ko: "16. 에이전트 AI 및 도구" },
     subs: [
       { id: "16-1", title: { en: "16.1 Function Calling & Tool Use", ko: "16.1 함수 호출 및 도구 사용" }, path: "/chapter-16/function-calling-and-tool-use" },
@@ -183,6 +263,11 @@ export const chapters = [
   },
   {
     id: 17,
+    example: {
+      lesson: "/chapter-17/experimental-design-and-uncertainty", fragment: "#release-lab",
+      en: "Two candidates each gain 15 percentage points. Which would you release?",
+      ko: "후보 둘 다 목표 과제에서 15%포인트 올랐습니다. 어느 쪽을 배포할까요?",
+    },
     title: { en: "17. AI Evaluation & Benchmarking", ko: "17. AI 평가 및 벤치마킹" },
     subs: [
       { id: "17-1", title: { en: "17.1 Academic Benchmarks", ko: "17.1 학술 벤치마크" }, path: "/chapter-17/academic-benchmarks" },
@@ -196,6 +281,11 @@ export const chapters = [
   },
   {
     id: 18,
+    example: {
+      lesson: "/chapter-18/hallucination-detection",
+      en: "Can a summary repeat its source faithfully and still be false?",
+      ko: "요약문이 출처의 내용을 충실히 옮겼는데도 사실과 다를 수 있을까요?",
+    },
     title: { en: "18. AI Safety & Alignment Research", ko: "18. AI 안전 및 정렬 연구" },
     subs: [
       { id: "18-1", title: { en: "18.1 Red Teaming", ko: "18.1 언어 모델 레드 티밍" }, path: "/chapter-18/red-teaming" },
@@ -206,6 +296,11 @@ export const chapters = [
   },
   {
     id: 19,
+    example: {
+      lesson: "/chapter-19/mechanistic-interpretability", fragment: "#induction-probe",
+      en: "What happens to a repeated-token prediction when you switch off one attention head?",
+      ko: "어텐션 헤드 하나를 끄면 반복되는 토큰의 예측이 어떻게 달라질까요?",
+    },
     title: { en: "19. Interpretability & Science of LLMs", ko: "19. 해석 가능성 및 LLM의 과학" },
     subs: [
       { id: "19-1", title: { en: "19.1 Mechanistic Interpretability", ko: "19.1 기계론적 해석 가능성" }, path: "/chapter-19/mechanistic-interpretability" },
@@ -216,6 +311,11 @@ export const chapters = [
   },
   {
     id: 20,
+    example: {
+      lesson: "/chapter-20/mamba-and-s6", fragment: "#chunk-boundary-state",
+      en: "Why does the third output change from 2.25 to 1 at a chunk boundary?",
+      ko: "청크 경계에서 세 번째 출력이 왜 2.25에서 1로 바뀔까요?",
+    },
     title: { en: "20. Next Generation: SSM & Beyond", ko: "20. 차세대: SSM 및 그 이후" },
     subs: [
       { id: "20-1", title: { en: "20.1 State Space Models (SSM)", ko: "20.1 상태 공간 모델 (SSM)" }, path: "/chapter-20/state-space-models-ssm" },

@@ -13,6 +13,8 @@ import { withBasePath, withPagePath } from '../utils/paths.js';
   <h1>Foundation Model Engineering</h1>
   <p>A free English and Korean textbook on training, serving, and evaluating foundation models, with browser experiments and CPU PyTorch labs.</p>
 
+  <p><a href={withPagePath('/chapter-1/learning-path-and-mastery') + '#first-study-session'}>Diagnose a serving incident on paper.</a> Work out when a faster attention kernel can help a server that runs out of memory.</p>
+
   <section aria-labelledby="short-reads">
     <h2 id="short-reads">Short reads</h2>
     <ul>
@@ -37,7 +39,7 @@ import { withBasePath, withPagePath } from '../utils/paths.js';
   <h2>About the book</h2>
   <p id="serving-guide"><a href={servingGuide.downloads.en} type="application/epub+zip">Download <em>LLM Serving in Practice</em> (EPUB)</a> to read three lessons offline. Revision 3 follows a measured KV cache from 990 to 1,350 KiB, shows when each request gets a turn, and traces the pause between streamed tokens. All 16 quizzes include answers.</p>
   <p>Seongeun So maintains the book. The first Korean edition was translated from English with help from Gemini. Recent labs include code and measurements produced with Codex. Each lesson is revised in English first, with its code and worked examples updated in Korean in the same change. Browse <a href="#book-contents">all {chapters.reduce((n, chapter) => n + chapter.subs.length, 0)} lessons</a> or <a href="https://github.com/sungeuns/foundation-model-engineering">bookmark the repository on GitHub</a>. If an example behaves differently from the explanation, <a href="https://github.com/sungeuns/foundation-model-engineering/issues/new/choose">report the chapter and the inputs that reproduce it</a>.</p>
-  <p class="last-update">Last update <time datetime="2026-12-06">2026-12-06</time></p>
+  <p class="last-update">Last update <time datetime="2026-12-09">2026-12-09</time></p>
 
   <h2 id="book-contents">Table of Contents</h2>
   <div class="toc">
@@ -47,6 +49,7 @@ import { withBasePath, withPagePath } from '../utils/paths.js';
           <a href={`#chapter-${ch.id}`}>{ch.title.en}</a>
           <small>({ch.subs.length} {ch.subs.length === 1 ? 'lesson' : 'lessons'})</small>
         </h3>
+        <p class="chapter-question"><a href={withPagePath(ch.example.lesson) + (ch.example.fragment ?? '')}>{ch.example.en}</a></p>
         <ul>
           {ch.subs.map(sub => (
             <li><a href={withPagePath(sub.path)}>{sub.title.en}</a></li>
@@ -74,6 +77,7 @@ import { withBasePath, withPagePath } from '../utils/paths.js';
   }
   .toc h3 a { color: inherit; }
   .toc h3 small { font-size: .88rem; font-weight: normal; color: var(--secondary-color); }
+  .chapter-question { margin: 0 0 .45rem; }
   .toc ul {
     list-style: none;
     padding-left: 1rem;

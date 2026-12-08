@@ -270,7 +270,7 @@ This maintained table is in navigation order. Each inspected row binds its own i
 | 1.2 | `/chapter-1/power-of-representation` | Inspected 2026-11-25 | 594cb7c0c43d5e5ed15a129a3d067bb6076a8a51c9a325fba642f5b85fcbb9d0 | 1d914327b1d0f84d6af190450901d013b3dee6ecc439156f61209203c220c6da |
 | 1.3 | `/chapter-1/deep-learning-paradigms` | Inspected 2026-11-25 | 1aa8d28c79625d3e4be36b6e46ce2b2c86b63c9c53dd0db9ac608a41c59975cb | c4a90dc9fd17d0663a430eb4e665bbe961cfe618a1e17b74d6bf2b463aee5d67 |
 | 1.4 | `/chapter-1/bitter-lesson` | Inspected 2026-11-25 | a9734cd48043475a436dce8ac4bf6dcb9695e12adb0c518f95cc022c5b926370 | 8ef44e8465f5b8d8cb23f7e97b9192f976d086b6aee03d576c860691ca039c0e |
-| 1.5 | `/chapter-1/learning-path-and-mastery` | Inspected 2026-11-17 | 0f8f04bb12ad70521b3c701fae89e83133b936a5d28d74a07b17d6a0f9d55c12 | 7afd35142e5986833e81c484c1c3d7fe0b717d7d728be32693fb4ec93a0ff029 |
+| 1.5 | `/chapter-1/learning-path-and-mastery` | Inspected 2026-12-09 | 1370be821b0e9223c07dc9ca8594689709d03715ab00ce840f59a87180f8c84e | 92a14fd535351b055f3395e824f3011627327415219a562d8ab2709b410d6a6d |
 | 2.1 | `/chapter-2/markov-chains-to-rnns` | Inspected 2026-11-25 | e22a9fc9937c5f2484b77344235ddad1ce661a3e5b8dafc23a618959c7612fe2 | 48a1c052e2261bde6058fb0f204ce413ae7e03acddd6b95d6ef1a4628ce96079 |
 | 2.2 | `/chapter-2/vanishing-exploding-gradients` | Inspected 2026-12-04 | 02f1af1de5198e4ad8492fc92e3e1e3ce6c63e099e5c1639ca1bc999746f6e3b | babc6bd34a6169ee3e4f25ba5f67bcf3db9bc6a350c5bb923f246ba75274f9fe |
 | 2.3 | `/chapter-2/dawn-of-attention` | Inspected 2026-11-25 | 9d4d10844df85b73e86171a5d6e2fca5ba60492e9c8c588b91cda52c9035b7c3 | 0c1ee582b7fa825c0e51faf268d0b585210bd10aa7a2aa7b75700ecd2b0f9506 |
@@ -284,7 +284,7 @@ This maintained table is in navigation order. Each inspected row binds its own i
 | 4.2 | `/chapter-4/decoder-only` | Inspected 2026-11-25 | 566f11bdb11a6760f26ac9639bd0922af4ad46077497b6332ca7d4647a090e8b | 7a42e67720a62c01c9801e20b6ef5523aa9f6fb0fe3b60cdb074afb20dc23897 |
 | 4.3 | `/chapter-4/encoder-decoder` | Inspected 2026-11-25 | a81d35a1f33c94b446e07b1a1c911d1288c7936c2231803a570350bdf7ff76ae | 124605867b0725c421d411857fa79b4d56f1a39a0f1c02d401f7c82686e5128a |
 | 4.4 | `/chapter-4/hybrid-prefix-lm` | Inspected 2026-11-25 | 6edb93ff3d69526c5abd2108193b487cc82eb60c9c9887033237a77e72052127 | 59715e846873b8af91b74291aa803ff3047a646a79042af60da4b04a3dccef60 |
-| 4.5 | `/chapter-4/various-llm-architectures` | Mechanical only | cc9574ca5e217ffdcaaa7fd1c280e1c543bec2b763e6499fc85f98f060977828 | 291078dc40eab877d4947bc710a6aa95df76f1dba704e10aabe5df1911c34dd7 |
+| 4.5 | `/chapter-4/various-llm-architectures` | Inspected 2026-12-09 | 05e0ba1a172d5f7c9aba148b28d30d35deb935156f85eec31af01bbba7bcc528 | 3dcc5a4beae5f8399a56e0cf9c72af943aaa9ea91c2df0f8af03f1f0b89c5f20 |
 | 5.1 | `/chapter-5/sparse-vs-dense-models` | Inspected 2026-11-25 | 01f8735ffcc52bb919dfea3402cb6fbdb0313849c20a83c447820f04e5bb6c08 | 7908d7d81bd30342d4223623ac332bf1d17f91a47e55e1deb8ba8d3ee2b88c37 |
 | 5.2 | `/chapter-5/routing-algorithms` | Inspected 2026-11-15 | 3b83671dec53a4a69ee8c357d810ac48b3b2b069f1b54fdb76a8e567ae6ed3e7 | 436d75fa19297b28084c3bf55cb2e92e341e86d33370e1843de1c263a8f9d356 |
 | 5.3 | `/chapter-5/expert-parallelism` | Inspected 2026-11-25 | df54ccd0e27298c0c41c0cd3ff6104c3a5577f92bef8de72f50201f3e41e050a | 20913a153b99ed266ca7853becfac6cd36e8cda7c1450eda46a451932ec2486b |
@@ -299,7 +299,7 @@ This maintained table is in navigation order. Each inspected row binds its own i
 | 7.1 | `/chapter-7/data-parallelism` | Inspected 2026-12-05 | 954bd08ac741b26ee80974602daa0192a6c65268eaef9aed997af935bb1c5fd5 | a4e23fafd7c3ecbc339e5363e712744297c1010384ffc5b88240727d8a80f5d6 |
 | 7.2 | `/chapter-7/zero-redundancy-optimizer` | Inspected 2026-11-25 | 1d59bd55d74d312c61666b7a80158d28487d57ca3dbe4677029b7cbc03c85296 | 4992cea430e8dd37ecf27e13aa7158d27b9d43445b6cfe248a89dd9bf44558d1 |
 | 7.3 | `/chapter-7/model-and-pipeline-parallelism` | Inspected 2026-12-04 | 185b5ad9265a25acdc9f74288d4072ec06c8af40848df36e2cad726d4ffcdb30 | 0b1540c12fc8d86708a3a93101f9dd9a384d7312838a703362d1aa8aa4139b0e |
-| 7.4 | `/chapter-7/flash-attention` | Mechanical only | 0087367d51afc79525d915f2ce52f5b6a7a61af166a1df98dc14224e1bf99bc0 | 99be786fef071e4d7cc5307302bac987c71c40ecdac3fdf506861049433e7098 |
+| 7.4 | `/chapter-7/flash-attention` | Inspected 2026-12-09 | d50abfbde0c72204189e5c7368681682e142c8b0cbd149492108ad0ad382039f | e0c9eb94cd289c33ee82064c15ce7bf6a0e7305670da2fbcfb0e7f891516937e |
 | 7.5 | `/chapter-7/tiny-decoder-lab` | Inspected 2026-12-05 | f0b660b96982e6fd48fa10404d78ead2cc9b5ba3fbc8959bb70cc4a0e9e80465 | 865c6af1405dd95493df35cda3642b416e031a68602aaf4a13e29339b2bd5520 |
 | 8.1 | `/chapter-8/power-law` | Inspected 2026-11-25 | d9ddae9989d61f9dec504a5b8a86c009fe5bb57658d489991f81c1d33d3c66f6 | 482270405ec30af6901da2b5baeffa4f2321c13de63203f3ea1861b0cc526e93 |
 | 8.2 | `/chapter-8/chinchilla-optimality` | Inspected 2026-11-15 | a5c303a07cd048a5700ec4cf86eeb44387cdcc43775eb4a2c5678f4aed6250d1 | 113d3edaa8047c8e5b5455f712a931429e550d22c1d260be5947dab80f4ef2a6 |
@@ -357,7 +357,7 @@ This maintained table is in navigation order. Each inspected row binds its own i
 | 17.3 | `/chapter-17/elo-rating-and-leaderboards` | Inspected 2026-11-25 | 682ffbd445359a82ff596b99a004dfc2ebea6fe1a166e7a912c6b8c52be21afd | a7882a55e09b6529bd4355425f44b3f8a640dd32c01a1706e39756616a36d22b |
 | 17.4 | `/chapter-17/contamination-issues` | Inspected 2026-12-04 | b829c8872808d5e1fb72820b296ac34a3dbb415707aded84bd1b581a04f922fb | f7477780d9745b25d7be6e667c3dbc29a74de3731cf0e5066dc38a02713316ce |
 | 17.5 | `/chapter-17/production-evaluation-and-release-gates` | Inspected 2026-11-25 | d2917516ef75c2ede2cd4db285a221090b09f181104e7112bd388f427ecc5298 | cb7d670ce7898fe43516e3cc8a38e295b6e24bba8e3a65c7579c61f3e03b9fb3 |
-| 17.6 | `/chapter-17/commercial-model-benchmarks` | Inspected 2026-11-25 | 15f948d7aeb3f3d5f2be34a53884509ec092a460abb6976579f15a661c5814ec | 0e6ee462d8e9fabb624a3f43cdb7ec916fa159115632cfb5386f4fa984c55069 |
+| 17.6 | `/chapter-17/commercial-model-benchmarks` | Inspected 2026-12-09 | 1b2ee17c9af2b35298bc217f83e753021cb5fd63e87ea51bcabc9735bed04bad | 4d38beb35d6239d37c0292c703eae800daf3f1c6b1ae5ac583292dd5af821119 |
 | 17.7 | `/chapter-17/experimental-design-and-uncertainty` | Inspected 2026-11-25 | a49f4705d53ea21959540b6d9cbaade29cdd63310712a6f8e2d67eb9288746cc | 8040249564bacddeebe7eda07ece30695e580990c258f0393284df9e3d07735f |
 | 18.1 | `/chapter-18/red-teaming` | Mechanical only | fa815b07490b4a1039a2e91d2c98e9f1f212d6479f534afa5f09020cc8f93598 | 5aa628372d20829e842ce6b3fad0133fee7c40e63c345e76f0b823b351df6f59 |
 | 18.2 | `/chapter-18/jailbreaking-and-defense` | Mechanical only | caff93966e1d1a925120d696bf37a09fa46cc63cd9378c818ac9f1d489348afd | 165303014a71dfa4ec8e28c0ac7f38712f5d97fbcd551510aa5539cb33c33ac1 |
@@ -368,7 +368,7 @@ This maintained table is in navigation order. Each inspected row binds its own i
 | 19.3 | `/chapter-19/probing-classifiers` | Inspected 2026-11-25 | 6d7d4b08cae758a1f6f870ea72a84bad1349d927760d019854ccddfd4d192236 | 5b7ae21b8b7bf3ee95074cedf1d249fce089aeaf0aff5f288d649b0875fedff7 |
 | 19.4 | `/chapter-19/sparse-autoencoders-sae` | Mechanical only | 1c9eeb21d547629108ec41532289a1de144a79897f4e85d20b421ac6603187fd | 223a4aa84b4b0a99a418e04aae959b76c0b804a2ca4a1eb0fe600388a503b075 |
 | 20.1 | `/chapter-20/state-space-models-ssm` | Inspected 2026-11-15 | 62c29a98f3b7b0a6ec6474bcb6d941c649a324cb4c28be9a9f6c7938f0a939a5 | 21d0a1a63ca16d7a1777695359d7abc310d56a9d594b70b0097af63e11def139 |
-| 20.2 | `/chapter-20/mamba-and-s6` | Inspected 2026-11-18 | a89134b1f0ca60b397d0fd46c4bcfa0a1ce045cd294ff4895af664f745a59255 | f4805c489887aa69e2c78a4c55b8d10219d9a37aecdcf070a4b5f7d1b10ec988 |
+| 20.2 | `/chapter-20/mamba-and-s6` | Inspected 2026-12-09 | 0c1e9fb5e08b6ef0ac3c0b8ebfc13b12b5e37684cfc68e040559fa7415207247 | 03c148be261ea03dcc7798875cb2dac190ee7e4e9e6fae2ead2b6c5215a0f3e4 |
 | 20.3 | `/chapter-20/linear-attention` | Inspected 2026-11-25 | 38832a45ce660bd657c5bfd1a1509543665b0f7511fe675911d212c7a1e5c478 | 7eb725bc6b9e797fd51c71ab939d650fa49b424f7902fbad671d52273d0b7432 |
 | 20.4 | `/chapter-20/neural-networks-as-programs` | Inspected 2026-11-15 | 55b5f77c413bfd3de7fa682467ff500d07887f4dabafbb79903beccf9b5c4759 | e88b792d77ef04624e0dee7e78480fadde710c80d0f3c1cdc729c60f56e765bf |
 | 20.5 | `/chapter-20/multi-token-prediction` | Inspected 2026-11-18 | e6f6d2d7bcefe3b290e7c0d81c7612e000d2bcfe5dc3593a29a285e27416f560 | d407bab93f7b3b6e03c5ec9d36bced5d4df7e538fe6083aadd5d636b14fe80a9 |

@@ -57,6 +57,15 @@ The Mamba-2 paper’s 2–8× result concerns the measured **SSM core**, not an 
 
 ## 3. Implementing the Duality in PyTorch
 
+<a id="chunk-boundary-state"></a>
+
+### What disappears at a chunk boundary?
+
+Split the three-step example into chunks of length two. The first chunk ends at $h_2=5$. The last chunk contains just $x_3=1$. Its local contribution is 1, and its incoming state contributes $0.25 \times 5=1.25$. Together they give $h_3=2.25$. If the implementation silently resets state at the boundary, it returns 1. With one chunk covering the whole input, both implementations return 2.25. A test using only that partition would miss the bug.
+
+[Run the exact-fraction trace (Python 3.10+, standard library)](../../labs/chunk_state.py). The script prints all three outputs for chunk sizes 1, 2 and 3, first carrying the boundary state and then clearing it. For each chunk it tracks the output from local inputs and the multiplier on the incoming state. This scalar calculation also covers a short final chunk. The PyTorch example below isolates the local contribution. [[2]](#ref-2)
+
+
 To understand exactly how Mamba-2 transforms a recurrent loop into a matrix multiplication, examine the educational PyTorch implementation below. It demonstrates the chunkwise intra-block attention mechanism derived from the SSD framework.
 
 > **Incomplete educational intra-chunk calculation.** Inter-chunk state propagation is omitted, so this is neither a full Mamba-2 block nor equivalent to recurrence over the whole sequence. Memory resets at each chunk. Parallel scan, caching, variable-length padding/packing semantics, numerical stabilization and distributed execution are omitted; the code does apply a causal mask inside each chunk. Inspect only the intra-chunk matrix operation on small FP32 tensors.

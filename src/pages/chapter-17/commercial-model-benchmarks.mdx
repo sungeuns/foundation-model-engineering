@@ -11,7 +11,7 @@ import RequestCostExample from '../../components/chapter-17/RequestCostExample.a
 
 Suppose a model is cheaper per token but takes twice as many tool turns to finish your task. Has your system become cheaper? A leaderboard cannot answer that by itself. You need the evaluated configuration, the billing rules and a definition of a successful task.
 
-This static snapshot covers 45 profiles, including GLM-5.4, Ling-3.2-air, GPT-6.2 Astra/Sol and Gemini 4 Neon/Carbon. **Provider access as of 2026-11-24.** Each release date identifies an API launch, publication of weights or checkpoint revision. **Artificial Analysis (AA) evaluations as of 2026-11-25.** We matched 34 profiles to an index score. For 32 of those, AA also published a cost and a time per task. Before budgeting a deployment, use the linked sources in each row to reverify access and pricing.
+This static snapshot covers 45 profiles, including GLM-5.4, Ling-3.2-air, GPT-6.2 Astra/Sol and Gemini 4 Neon/Carbon. Provider information is as of 2026-11-24, with GLM-5.4, Gemini 4 Argon and Carbon updated **as of 2026-12-09**. Each release date identifies an API launch, publication of weights or checkpoint revision. **Artificial Analysis (AA) evaluations as of 2026-11-25.** We matched 34 profiles to an index score. For 32 of those, AA also published a cost and a time per task. Before budgeting a deployment, use the linked sources in each row to reverify access and pricing.
 
 ## 1. Know What the Number Measures
 
@@ -27,9 +27,9 @@ Each point represents a model **plus** an effort setting and evaluation system. 
 
 Each model name links directly to its row. **Minutes per AA task** estimates inference time on the index workload. AA divides each evaluation’s output tokens per task by output speed, then weights the estimates using the index weights. [[137]](#ref-137)
 
-| Model | Release / revision milestone | Access as of 2026-11-24 | AA reasoning configuration | Index | $/AA task | Minutes/AA task | Sources |
+| Model | Release / revision milestone | Provider access | AA reasoning configuration | Index | $/AA task | Minutes/AA task | Sources |
 |---|---|---|---|---:|---:|---:|---|
-| <a id="model-glm-54" href="#model-glm-54">GLM-5.4</a> | 2026-11-23 | released/hosted plans; pay-as-you-go API and weights planned | not reported | not reported | not reported | not reported | [[5]](#ref-5) [[6]](#ref-6) [[7]](#ref-7) |
+| <a id="model-glm-54" href="#model-glm-54">GLM-5.4</a> | 2026-11-23 | Hosted API and Coding Plan | not reported | not reported | not reported | not reported | [[5]](#ref-5) [[7]](#ref-7) [[139]](#ref-139) |
 | <a id="model-ling-32-air" href="#model-ling-32-air">Ling-3.2-air</a> | 2026-11-23 | released/open-weight | reasoning; effort not reported | 23 | not reported | not reported | [[112]](#ref-112) [[113]](#ref-113) [[114]](#ref-114) |
 | <a id="model-inkling-2-mini" href="#model-inkling-2-mini">Inkling 2 Mini</a> | 2026-11-20 | released/open-weight | reasoning; effort not reported | 20 | 0.59 | 13.6 | [[108]](#ref-108) [[109]](#ref-109) |
 | <a id="model-tencent-hy4" href="#model-tencent-hy4">Tencent Hy4</a> | 2026-11-20 | released/open-weight + API | reasoning; effort not reported | 35 | 1.03 | 13.5 | [[118]](#ref-118) [[119]](#ref-119) [[120]](#ref-120) [[121]](#ref-121) [[122]](#ref-122) |
@@ -40,7 +40,7 @@ Each model name links directly to its row. **Minutes per AA task** estimates inf
 | <a id="model-agnes-25-pro-theta" href="#model-agnes-25-pro-theta">Agnes 2.5 Pro Theta</a> | 2026-11-15 | released/open-weight | reasoning; effort not reported | not reported | not reported | not reported | [[17]](#ref-17) [[106]](#ref-106) [[107]](#ref-107) |
 | <a id="model-inkling-2-small" href="#model-inkling-2-small">Inkling 2 Small</a> | 2026-11-12 | released/open-weight | reasoning; effort not reported | 31 | 1.18 | 24.5 | [[84]](#ref-84) [[85]](#ref-85) [[86]](#ref-86) [[87]](#ref-87) |
 | <a id="model-gemini-4-hydrogen" href="#model-gemini-4-hydrogen">Gemini 4 Hydrogen</a> | 2026-11-12 | Gemini API, Gemini app and Google Search | xhigh | 54 | 3.16 | 15.9 | [[101]](#ref-101) [[12]](#ref-12) [[102]](#ref-102) [[103]](#ref-103) [[13]](#ref-13) |
-| <a id="model-gemini-4-carbon" href="#model-gemini-4-carbon">Gemini 4 Carbon</a> | 2026-11-10 | Gemini API and Gemini app (Ultra) | high | 60 | 7.76 | 38.1 | [[97]](#ref-97) [[12]](#ref-12) [[98]](#ref-98) [[4]](#ref-4) [[129]](#ref-129) |
+| <a id="model-gemini-4-carbon" href="#model-gemini-4-carbon">Gemini 4 Carbon</a> | 2026-11-10 | Hosted Gemini API | high | 60 | 7.76 | 38.1 | [[97]](#ref-97) [[12]](#ref-12) [[98]](#ref-98) [[4]](#ref-4) [[129]](#ref-129) |
 | <a id="model-longcat-25" href="#model-longcat-25">LongCat-2.5</a> | 2026-11-10 | released/open-weight | reasoning; effort not reported | not reported | not reported | not reported | [[105]](#ref-105) [[16]](#ref-16) |
 | <a id="model-claude-fable-52" href="#model-claude-fable-52">Claude Fable 5.2</a> | 2026-11-09 | API access | max with fallback | 65 | 26.54 | 40.6 | [[82]](#ref-82) [[29]](#ref-29) [[83]](#ref-83) |
 | <a id="model-claude-mythos-52" href="#model-claude-mythos-52">Claude Mythos 5.2</a> | 2026-11-09 | restricted to verified programs | not reported | not reported | not reported | not reported | [[82]](#ref-82) [[29]](#ref-29) |
@@ -62,7 +62,7 @@ Each model name links directly to its row. **Minutes per AA task** estimates inf
 | <a id="model-nemotron-35-bolt" href="#model-nemotron-35-bolt">Nemotron 3.5 Bolt 74B-A9B 24GB</a> | 2026-10-15 | released/open-weight | reasoning; effort not reported | not reported | not reported | not reported | [[54]](#ref-54) [[55]](#ref-55) |
 | <a id="model-step-5-preview" href="#model-step-5-preview">Step 5 Preview</a> | 2026-10-15 | released/open-weight | reasoning; effort not reported | 29 | 2.35 | 24.2 | [[56]](#ref-56) [[57]](#ref-57) |
 | <a id="model-glm-53-flash" href="#model-glm-53-flash">GLM-5.3 Flash</a> | 2026-10-15 | released/open-weight | max | 28 | 0.58 | 37.0 | [[91]](#ref-91) [[92]](#ref-92) [[93]](#ref-93) |
-| <a id="model-gemini-4-argon" href="#model-gemini-4-argon">Gemini 4 Argon</a> | 2026-10-13 | Gemini API, Gemini app and AI Mode in Search (Pro and Ultra for app and Search) | high | 51 | 9.95 | 23.8 | [[34]](#ref-34) [[3]](#ref-3) [[35]](#ref-35) [[2]](#ref-2) |
+| <a id="model-gemini-4-argon" href="#model-gemini-4-argon">Gemini 4 Argon</a> | 2026-10-13 | Deprecated API; Carbon redirect scheduled for Dec 15 | high | 51 | 9.95 | 23.8 | [[34]](#ref-34) [[3]](#ref-3) [[35]](#ref-35) [[2]](#ref-2) |
 | <a id="model-muse-wonder" href="#model-muse-wonder">Muse Wonder</a> | 2026-10-12 | Meta Model API and Muse Code | max | 44 | 6.95 | 16.0 | [[46]](#ref-46) [[47]](#ref-47) |
 | <a id="model-muse-wonder-full" href="#model-muse-wonder-full">Muse Wonder Full</a> | 2026-10-12 | released/subscription-only | max | 50 | not reported | not reported | [[46]](#ref-46) [[48]](#ref-48) |
 | <a id="model-claude-haiku-55" href="#model-claude-haiku-55">Claude Haiku 5.5</a> | 2026-10-07 | API access | max | 37 | 0.41 | 14.5 | [[32]](#ref-32) [[33]](#ref-33) [[29]](#ref-29) |
@@ -75,7 +75,7 @@ Each model name links directly to its row. **Minutes per AA task** estimates inf
 | <a id="model-gpt-6-astra" href="#model-gpt-6-astra">GPT-6 Astra</a> | 2026-09-03 | API access | max | 57 | 6.24 | 19.0 | [[25]](#ref-25) [[26]](#ref-26) |
 | <a id="model-glm-53" href="#model-glm-53">GLM-5.3</a> | 2026-08-14 | released/open-weight | max | 32 | 5.01 | 28.1 | [[38]](#ref-38) [[39]](#ref-39) |
 
-**Read the cost column carefully.** AA computes a weighted cost per task using its workload, provider prices and typical cache-hit assumptions. It is not a captured invoice for your deployment. Prices can change without changing the model's score. On this snapshot, AA's Argon and Carbon profiles use \$4/\$20 per million input/output tokens, while Google's official introductory rates are \$2/\$10 through November 30, with \$4/\$20 scheduled from December 1. The table preserves AA's published calculation; the token-price explorer uses the dated provider rates. Do not silently mix them [[2]](#ref-2) [[3]](#ref-3) [[4]](#ref-4).
+**Cost per task and token rates have separate dates.** AA’s November cost estimates use benchmark token counts, prices and assumed cache hits. As of 2026-12-09, Google lists USD 4 per million input tokens and USD 20 per million output tokens at Standard rates for both Argon and Carbon. Google schedules Argon API requests to route to Carbon on December 15. If you replay an Argon evaluation after the redirect, record which model served the request and evaluate the outputs again. The old score belongs to Argon. [[2]](#ref-2) [[3]](#ref-3) [[35]](#ref-35) [[98]](#ref-98)
 
 Several gaps are deliberate. The September DeepSeek entry and Bolt 74B lack a verified current index here. Ling 3.1 Flash's evaluated 1019 variant is not established as the listed checkpoint. Agnes's public configuration specifies 262,144 tokens, while the hosted AA profile advertises a different context contract; that score is not transferred to the local artifact. GLM-5.4 has no verified matching AA measurement in this snapshot. Wonder Full has an index but no verified public API task cost.
 
@@ -83,11 +83,11 @@ Several gaps are deliberate. The September DeepSeek entry and Bolt 74B lack a ve
 
 ### GLM-5.4: usable service, pending weights
 
-Z.ai's November 23 release makes **GLM-5.4** available through Coding Plan, ZCode and Z.ai Chat. Its standard pay-as-you-go API is still marked coming soon; downloadable weights are planned after further safety work. Coding Plan already has subscription API access, so “no API” would also be wrong. Do not inherit GLM-5.3 Flash's MIT license or translate subscription-credit multipliers into USD token prices [[5]](#ref-5) [[6]](#ref-6) [[7]](#ref-7).
+**As of 2026-12-09**, Z.ai documents the hosted model ID `glm-5.4` for its standard API. The model guide specifies a 1M-token context window and a 128K-token maximum output. Coding Plan has its own subscription quota. Z.ai announced a future weight release. Its public Hugging Face catalog had no matching checkpoint on the check date. [[5]](#ref-5) [[6]](#ref-6) [[139]](#ref-139) [[140]](#ref-140)
 
 The disclosed design reuses a 28-layer block twice in a 750B-scale model, with gated updates and a combination of shared global KV and local attention. [Section 4.5](/chapter-4/various-llm-architectures#glm-54-reusing-layers-separates-depth-from-capacity) works through what gets stored once and what runs twice. Exact total/active counts, the full training mixture and the eventual weight license remain undisclosed. Its 30B architecture ablation is not a controlled evaluation of the full deployed model [[5]](#ref-5).
 
-**Pricing follow-up, as of 2026-11-25.** Suppose one text request uses 10,000 uncached input tokens and 2,000 billed output tokens, with no tools. Z.ai lists GLM-5.3 at USD 1.40 per million input tokens and 4.40 per million output tokens. That request costs USD 0.0228. GLM-5.3 Flash lists 0.15 and 0.50 respectively, giving USD 0.0025. The same public price sheet has no token rate for GLM-5.4. Budget a 5.4 Coding Plan workload against the plan's quota until a pay-as-you-go rate is published. [[7]](#ref-7)
+**A request at the 2026-12-09 API rates.** For GLM-5.4, 10,000 uncached input tokens at USD 1.40 per million cost USD 0.014. Generating 2,000 billed output tokens at USD 4.40 per million adds USD 0.0088. The total is **USD 0.0228** before any tool charges. If all 10,000 input tokens qualify for the cached input rate of USD 0.26 per million, the same output brings the total to **USD 0.0114**. Use observed cache hits to budget a real workload. [[7]](#ref-7)
 
 Suppose you run the same 20 coding tickets twice on GLM Coding Plan, first at `medium` effort and then at `high`. As of 2026-11-25, Z.ai maps both values to **high** on GLM-5.4. The effort field depends on the client. For example, the request-body fragment for the first run is `{"output_config":{"effort":"medium"}}` with Claude Code’s Anthropic-compatible endpoint and `{"reasoning":{"effort":"medium"}}` with Codex. The 40 responses sample a single effort level. To measure the effect of effort, compare `low` with `high` and record the client, requested value and mapped level. With no explicit effort, turning thinking off selects `low`, which still performs lightweight reasoning. [[6]](#ref-6)
 
@@ -233,8 +233,8 @@ Keep weights or API revision, tokenizer/template, quantization, runtime, generat
 </details>
 
 <details>
-<summary>Quiz 2: Why is GLM-5.4 neither “fully open-weight” nor “unavailable” here?</summary>
-*Its hosted subscription services are usable, including subscription API access, but standard pay-as-you-go access and weight publication are separate pending milestones. A license from an earlier model cannot establish the eventual weight license.*
+<summary>Quiz 2: Which parts of a GLM-5.4 request change cost when all input tokens hit the cache?</summary>
+*In the worked example, input falls from USD 0.014 to USD 0.0026. Output stays at USD 0.0088. Replaying the request under a Coding Plan subscription would require checking the plan quota separately.*
 </details>
 
 <details>
@@ -243,8 +243,8 @@ Keep weights or API revision, tokenizer/template, quantization, runtime, generat
 </details>
 
 <details>
-<summary>Quiz 4: Why can the Google token-price axis and AA task-cost column use different rates?</summary>
-*The provider has a dated introductory rate, while the captured evaluator profile uses another stated rate. Preserve both source conventions and explain the mismatch instead of claiming either is the reader's invoice.*
+<summary>Quiz 4: Can you reproduce the November Argon evaluation by sending the same model ID after the scheduled December 15 redirect?</summary>
+*Google says the ID will route to Carbon. Keep the original outputs and grader for historical comparisons. Label fresh outputs with the served model and compare both systems on the same tasks.*
 </details>
 
 <details>
@@ -397,3 +397,5 @@ Keep weights or API revision, tokenizer/template, quantization, runtime, generat
 136. <a id="ref-136"></a>[OpenAI, prompt-cache boundaries, usage fields and write lifetimes](https://developers.openai.com/api/docs/guides/prompt-caching).
 137. <a id="ref-137"></a>[Artificial Analysis, Intelligence Index evaluations and time-per-task calculation](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index).
 138. <a id="ref-138"></a>[OpenAI, GPT-6.2 migration guide, API and model parameters](https://developers.openai.com/api/docs/guides/latest-model#gpt-6.2-astra-update-api-and-model-parameters).
+139. <a id="ref-139"></a>Z.ai. [GLM-5.4 model API](https://docs.z.ai/guides/llm/glm-5.4).
+140. <a id="ref-140"></a>Z.ai. [Public checkpoint catalog](https://huggingface.co/zai-org/models?search=GLM-5.4).

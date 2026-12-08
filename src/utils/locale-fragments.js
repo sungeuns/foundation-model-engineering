@@ -6,7 +6,9 @@ import { readReleaseScenario } from '../components/chapter-17/release-scenario.j
 // These IDs name the same authored exercise in both translations. Do not infer
 // counterparts from heading order, translated slugs, or reference numbers.
 const lessonFragments = {
+  '/chapter-20/mamba-and-s6': ['chunk-boundary-state'],
   '/chapter-20/linear-attention': ['causal-linear-scan', 'context-state-memory'],
+  '/chapter-1/learning-path-and-mastery': ['first-study-session'],
   '/chapter-1/deep-learning-paradigms': ['next-token-loss-example'],
   '/chapter-1/bitter-lesson': ['chinchilla-budget-example'],
   '/chapter-1/symbolism-vs-connectionism': ['logic-gate-lab'],
@@ -30,7 +32,7 @@ const lessonFragments = {
   '/chapter-6/large-scale-training-stability': ['loss-spike-replay'],
   '/chapter-7/data-parallelism': ['dp-ddp-gradient-trace', 'ddp-valid-targets', 'ddp-accumulation-denominator', 'ddp-sampler-audit'],
   '/chapter-7/zero-redundancy-optimizer': ['zero-shard-ownership'],
-  '/chapter-7/flash-attention': ['online-softmax-tiles'],
+  '/chapter-7/flash-attention': ['online-softmax-tiles', 'flashattention-4'],
   '/chapter-7/tiny-decoder-lab': ['decoder-copy-trace', 'local-decoder-setup', 'compare-training-checkpoints'],
   '/chapter-8/power-law': ['scaling-loss-floor'],
   '/chapter-8/continued-pretraining-and-domain-adaptation': ['token-mixture-example', 'tokenizer-perplexity-example'],

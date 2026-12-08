@@ -50,7 +50,8 @@ test('each localized chapter fragment leads to the lessons listed in the README 
       assert.equal(heading.tagName, 'h3');
       const list = descendants(heading.parentNode).filter(node => node.tagName === 'a');
       assert.deepEqual(list.map(node => attr(node, 'href')), [
-        '#' + id, ...chapter.subs.map(sub => new URL(base + prefix + sub.path + '/').pathname),
+        '#' + id, new URL(base + prefix + chapter.example.lesson + '/').pathname + (chapter.example.fragment ?? ''),
+        ...chapter.subs.map(sub => new URL(base + prefix + sub.path + '/').pathname),
       ]);
       const label = descendants(heading).find(node => node.tagName === 'small');
       assert.match(label.childNodes.map(node => node.value).join(''), new RegExp(`\\b${chapter.subs.length}\\b`));

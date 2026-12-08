@@ -57,7 +57,7 @@ const labels = {
     title: 'Commercial Model Benchmark Map',
     subtitle:
       'Compare the time and cost of an Artificial Analysis (AA) task at each model’s published reasoning setting. Select a point to see its source and conditions.',
-    dates: `Provider snapshot as of ${snapshot.asOf} · AA evaluations as of ${snapshot.evaluationAsOf}`,
+    dates: `Provider records as of ${snapshot.asOf}, selected updates as of ${snapshot.providerUpdateAsOf} · AA evaluations as of ${snapshot.evaluationAsOf}`,
     staticHint: 'The chart shows the AA Index against cost per task. Enable JavaScript to change the chart or select another model.',
     benchmark: 'Benchmark',
     controlAria: 'Benchmark plot controls',
@@ -82,13 +82,13 @@ const labels = {
     detailContext: 'context',
     priceAxis: 'Lower is cheaper',
     source:
-      'AA estimates minutes per task from output token counts and endpoint speeds, weighted by evaluation. Measure end-to-end latency on your own requests. AA estimates cost from benchmark token usage, prices and cache-hit assumptions. For Argon and Carbon, AA uses different rates from the provider’s introductory offer. Points require a reported value on both axes.',
+      'AA estimates minutes per task from output token counts and endpoint speeds, weighted by evaluation. Measure end-to-end latency on your own requests. AA estimates cost from benchmark token usage, prices and cache-hit assumptions. Points require a reported value on both axes.',
   },
   ko: {
     title: '상용 모델 비교 지도',
     subtitle:
       '각 모델의 공개된 추론 설정에서 Artificial Analysis(AA) 과업 하나에 걸린 시간과 비용을 비교해 보세요. 점을 선택하면 해당 평가의 출처와 조건을 볼 수 있습니다.',
-    dates: `제공사 정보 기준일 ${snapshot.asOf} · AA 평가 기준일 ${snapshot.evaluationAsOf}`,
+    dates: `제공사 정보 ${snapshot.asOf} 기준, 일부 모델 갱신일 ${snapshot.providerUpdateAsOf} · AA 평가 기준일 ${snapshot.evaluationAsOf}`,
     staticHint: '현재 그래프에는 과업당 비용과 AA 지능 지수가 표시됩니다. 축을 바꾸거나 다른 모델을 선택하려면 자바스크립트를 켜세요.',
     benchmark: '지표',
     controlAria: '모델 비교 그래프 설정',
@@ -113,7 +113,7 @@ const labels = {
     detailContext: '문맥 길이',
     priceAxis: '왼쪽일수록 저렴',
     source:
-      'AA는 하위 평가별 출력 토큰 수와 엔드포인트 출력 속도로 과업당 추론 시간을 추정하고, 평가별 비중을 반영합니다. 서비스의 요청 처리 시간은 실제 입력과 추론 설정에서 따로 재야 합니다. AA는 평가에 쓴 토큰 수와 단가, 캐시 적중률 가정으로 과업 비용을 추정합니다. Argon과 Carbon의 경우 AA가 적용한 단가와 제공사의 출시 할인가가 다릅니다. 두 축의 값을 모두 확인한 모델만 점으로 표시합니다.',
+      'AA는 하위 평가별 출력 토큰 수와 엔드포인트 출력 속도로 과업당 추론 시간을 추정하고, 평가별 비중을 반영합니다. 서비스의 요청 처리 시간은 실제 입력과 추론 설정에서 따로 재야 합니다. AA는 평가에 쓴 토큰 수와 단가, 캐시 적중률 가정으로 과업 비용을 추정합니다. 두 축의 값을 모두 확인한 모델만 점으로 표시합니다.',
   },
 };
 

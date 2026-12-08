@@ -387,8 +387,8 @@ export const searchDescriptions = {
     ko: '가중치 여덟 개를 네 랭크에 나눠 ZeRO 1·2·3단계의 GPU당 메모리를 계산합니다. CPU에서 PyTorch로 그래디언트를 분할하고 갱신한 가중치를 다시 모아 보세요.',
   },
   '/chapter-7/flash-attention': {
-    en: 'Work through a FlashAttention row where averaging tile outputs gives 6 and the correct result is 8. Trace online softmax, memory traffic, and PyTorch kernel selection.',
-    ko: 'FlashAttention에서 두 타일의 출력을 단순 평균하면 6인데 전체 출력은 왜 8일까요? 네 개의 키로 온라인 소프트맥스를 계산하고 메모리 접근과 PyTorch 커널 선택을 살펴봅니다.',
+    en: 'Compute online softmax across two tiles. Follow FlashAttention through Blackwell and check how a 1.3× faster kernel changes a 100 ms request.',
+    ko: '두 타일의 값으로 온라인 소프트맥스를 계산하고 Blackwell까지 이어진 FlashAttention의 설계를 살펴봅니다. 커널이 1.3배 빨라질 때 100 ms 요청이 얼마나 짧아지는지 검산해 보세요.',
   },
   '/chapter-9/sft-fundamentals': {
     en: 'Build a mental model of supervised fine-tuning: assistant loss masks, native chat templates, packing, truncation, and evaluation gates.',

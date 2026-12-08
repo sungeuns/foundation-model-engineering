@@ -11,7 +11,7 @@ import RequestCostExample from '../../../components/chapter-17/RequestCostExampl
 
 토큰 단가가 낮은 모델로 바꿨는데, 같은 작업을 끝내기까지 도구를 두 배 더 호출한다면 비용이 줄었다고 할 수 있을까? 순위표만으로는 답할 수 없다. 평가에 쓴 설정, 과금 규칙, 과업 성공의 기준을 함께 알아야 한다.
 
-아래 45개 프로필에는 GLM-5.4, Ling-3.2-air, GPT-6.2 Astra/Sol, Gemini 4 Neon/Carbon 등이 포함된다. **모델 이용 조건은 2026-11-24 기준이다.** 모델별 날짜는 API 출시일, 가중치 공개일 또는 체크포인트 갱신일을 가리킨다. **Artificial Analysis(AA) 평가는 2026-11-25 기준이다.** 34개 프로필에서 해당 설정의 지수를 확인했고, 그중 32개는 과업당 비용과 시간도 공개돼 있다. 배포 예산을 잡을 때는 각 행에 연결된 출처에서 이용 조건과 단가를 다시 확인한다.
+아래 45개 프로필에는 GLM-5.4, Ling-3.2-air, GPT-6.2 Astra/Sol, Gemini 4 Neon/Carbon 등이 포함된다. 제공사 정보는 2026-11-24 기준이며, GLM-5.4와 Gemini 4 Argon·Carbon은 **2026-12-09 기준** 으로 갱신했다. 모델별 날짜는 API 출시일, 가중치 공개일 또는 체크포인트 갱신일을 가리킨다. **Artificial Analysis(AA) 평가는 2026-11-25 기준이다.** 34개 프로필에서 해당 설정의 지수를 확인했고, 그중 32개는 과업당 비용과 시간도 공개돼 있다. 배포 예산을 잡을 때는 각 행에 연결된 출처에서 이용 조건과 단가를 다시 확인한다.
 
 ## 1. 숫자가 무엇을 측정하는지 먼저 확인하기
 
@@ -27,9 +27,9 @@ Artificial Analysis(AA)는 2026년 11월 24일 **v5.0.2** 를 발표했다. Term
 
 모델 이름을 누르면 해당 행으로 바로 연결된다. **AA 과업당 시간** 은 벤치마크 과업 하나에 드는 추론 시간 추정치다. AA는 하위 평가별로 과업당 출력 토큰 수를 출력 속도로 나누고, 지수에서 그 평가가 차지하는 비중을 반영해 가중 평균을 구한다. [[137]](#ref-137)
 
-| 모델 | 출시 / 리비전 기준일 | 2026-11-24 공개 상태 | AA 추론 설정 | 지수 | $/AA 과업 | 분/AA 과업 | 출처 |
+| 모델 | 출시 / 리비전 기준일 | 제공사 공개 상태 | AA 추론 설정 | 지수 | $/AA 과업 | 분/AA 과업 | 출처 |
 |---|---|---|---|---:|---:|---:|---|
-| <a id="model-glm-54" href="#model-glm-54">GLM-5.4</a> | 2026-11-23 | 호스팅 플랜 공개·종량제 API와 가중치 예정 | 미공개 | 미공개 | 미공개 | 미공개 | [[5]](#ref-5) [[6]](#ref-6) [[7]](#ref-7) |
+| <a id="model-glm-54" href="#model-glm-54">GLM-5.4</a> | 2026-11-23 | 호스팅 종량제 API·Coding Plan | 미공개 | 미공개 | 미공개 | 미공개 | [[5]](#ref-5) [[7]](#ref-7) [[139]](#ref-139) |
 | <a id="model-ling-32-air" href="#model-ling-32-air">Ling-3.2-air</a> | 2026-11-23 | 가중치 공개 | 추론형·강도 미공개 | 23 | 미공개 | 미공개 | [[112]](#ref-112) [[113]](#ref-113) [[114]](#ref-114) |
 | <a id="model-inkling-2-mini" href="#model-inkling-2-mini">Inkling 2 Mini</a> | 2026-11-20 | 가중치 공개 | 추론형·강도 미공개 | 20 | 0.59 | 13.6 | [[108]](#ref-108) [[109]](#ref-109) |
 | <a id="model-tencent-hy4" href="#model-tencent-hy4">Tencent Hy4</a> | 2026-11-20 | 가중치·API 공개 | 추론형·강도 미공개 | 35 | 1.03 | 13.5 | [[118]](#ref-118) [[119]](#ref-119) [[120]](#ref-120) [[121]](#ref-121) [[122]](#ref-122) |
@@ -40,7 +40,7 @@ Artificial Analysis(AA)는 2026년 11월 24일 **v5.0.2** 를 발표했다. Term
 | <a id="model-agnes-25-pro-theta" href="#model-agnes-25-pro-theta">Agnes 2.5 Pro Theta</a> | 2026-11-15 | 가중치 공개 | 추론형·강도 미공개 | 미공개 | 미공개 | 미공개 | [[17]](#ref-17) [[106]](#ref-106) [[107]](#ref-107) |
 | <a id="model-inkling-2-small" href="#model-inkling-2-small">Inkling 2 Small</a> | 2026-11-12 | 가중치 공개 | 추론형·강도 미공개 | 31 | 1.18 | 24.5 | [[84]](#ref-84) [[85]](#ref-85) [[86]](#ref-86) [[87]](#ref-87) |
 | <a id="model-gemini-4-hydrogen" href="#model-gemini-4-hydrogen">Gemini 4 Hydrogen</a> | 2026-11-12 | Gemini API·Gemini 앱·Google 검색 | xhigh | 54 | 3.16 | 15.9 | [[101]](#ref-101) [[12]](#ref-12) [[102]](#ref-102) [[103]](#ref-103) [[13]](#ref-13) |
-| <a id="model-gemini-4-carbon" href="#model-gemini-4-carbon">Gemini 4 Carbon</a> | 2026-11-10 | Gemini API·Gemini 앱(Ultra) | high | 60 | 7.76 | 38.1 | [[97]](#ref-97) [[12]](#ref-12) [[98]](#ref-98) [[4]](#ref-4) [[129]](#ref-129) |
+| <a id="model-gemini-4-carbon" href="#model-gemini-4-carbon">Gemini 4 Carbon</a> | 2026-11-10 | 호스팅 Gemini API | high | 60 | 7.76 | 38.1 | [[97]](#ref-97) [[12]](#ref-12) [[98]](#ref-98) [[4]](#ref-4) [[129]](#ref-129) |
 | <a id="model-longcat-25" href="#model-longcat-25">LongCat-2.5</a> | 2026-11-10 | 가중치 공개 | 추론형·강도 미공개 | 미공개 | 미공개 | 미공개 | [[105]](#ref-105) [[16]](#ref-16) |
 | <a id="model-claude-fable-52" href="#model-claude-fable-52">Claude Fable 5.2</a> | 2026-11-09 | API 공개 | max·fallback 포함 | 65 | 26.54 | 40.6 | [[82]](#ref-82) [[29]](#ref-29) [[83]](#ref-83) |
 | <a id="model-claude-mythos-52" href="#model-claude-mythos-52">Claude Mythos 5.2</a> | 2026-11-09 | 검증 프로그램 제한 공개 | 미공개 | 미공개 | 미공개 | 미공개 | [[82]](#ref-82) [[29]](#ref-29) |
@@ -62,7 +62,7 @@ Artificial Analysis(AA)는 2026년 11월 24일 **v5.0.2** 를 발표했다. Term
 | <a id="model-nemotron-35-bolt" href="#model-nemotron-35-bolt">Nemotron 3.5 Bolt 74B-A9B 24GB</a> | 2026-10-15 | 가중치 공개 | 추론형·강도 미공개 | 미공개 | 미공개 | 미공개 | [[54]](#ref-54) [[55]](#ref-55) |
 | <a id="model-step-5-preview" href="#model-step-5-preview">Step 5 Preview</a> | 2026-10-15 | 가중치 공개 | 추론형·강도 미공개 | 29 | 2.35 | 24.2 | [[56]](#ref-56) [[57]](#ref-57) |
 | <a id="model-glm-53-flash" href="#model-glm-53-flash">GLM-5.3 Flash</a> | 2026-10-15 | 가중치 공개 | max | 28 | 0.58 | 37.0 | [[91]](#ref-91) [[92]](#ref-92) [[93]](#ref-93) |
-| <a id="model-gemini-4-argon" href="#model-gemini-4-argon">Gemini 4 Argon</a> | 2026-10-13 | Gemini API, Gemini 앱·검색 AI 모드(Pro·Ultra) | high | 51 | 9.95 | 23.8 | [[34]](#ref-34) [[3]](#ref-3) [[35]](#ref-35) [[2]](#ref-2) |
+| <a id="model-gemini-4-argon" href="#model-gemini-4-argon">Gemini 4 Argon</a> | 2026-10-13 | API 지원 종료 예고·12월 15일 Carbon으로 전환 예정 | high | 51 | 9.95 | 23.8 | [[34]](#ref-34) [[3]](#ref-3) [[35]](#ref-35) [[2]](#ref-2) |
 | <a id="model-muse-wonder" href="#model-muse-wonder">Muse Wonder</a> | 2026-10-12 | Meta Model API·Muse Code | max | 44 | 6.95 | 16.0 | [[46]](#ref-46) [[47]](#ref-47) |
 | <a id="model-muse-wonder-full" href="#model-muse-wonder-full">Muse Wonder Full</a> | 2026-10-12 | 구독 제품 공개 | max | 50 | 미공개 | 미공개 | [[46]](#ref-46) [[48]](#ref-48) |
 | <a id="model-claude-haiku-55" href="#model-claude-haiku-55">Claude Haiku 5.5</a> | 2026-10-07 | API 공개 | max | 37 | 0.41 | 14.5 | [[32]](#ref-32) [[33]](#ref-33) [[29]](#ref-29) |
@@ -75,7 +75,7 @@ Artificial Analysis(AA)는 2026년 11월 24일 **v5.0.2** 를 발표했다. Term
 | <a id="model-gpt-6-astra" href="#model-gpt-6-astra">GPT-6 Astra</a> | 2026-09-03 | API 공개 | max | 57 | 6.24 | 19.0 | [[25]](#ref-25) [[26]](#ref-26) |
 | <a id="model-glm-53" href="#model-glm-53">GLM-5.3</a> | 2026-08-14 | 가중치 공개 | max | 32 | 5.01 | 28.1 | [[38]](#ref-38) [[39]](#ref-39) |
 
-**비용 열의 계산 기준에 주의하자.** AA는 평가 작업량, 제공사 가격, 일반적인 캐시 적중 가정을 이용해 과업당 가중 비용을 계산한다. 독자의 배포 환경에서 수집한 청구서가 아니다. 모델 점수가 그대로여도 가격에 따라 값이 달라질 수 있다. 이 스냅샷의 AA Argon·Carbon 프로필은 입력·출력 백만 토큰당 \$4/\$20을 사용한다. 반면 Google 공식 요금은 11월 30일까지 \$2/\$10이며, 12월 1일부터 \$4/\$20으로 바뀔 예정이다. 표에는 AA의 계산을 보존하고, 토큰 단가 탐색기에는 기준일의 제공사 요금을 사용한다. 두 기준을 설명 없이 섞어서는 안 된다 [[2]](#ref-2) [[3]](#ref-3) [[4]](#ref-4).
+**과업당 비용과 토큰 단가는 확인 날짜가 다르다.** AA의 11월 비용 추정치는 평가에 쓴 토큰 수와 당시 단가, 캐시 적중률 가정으로 계산한 값이다. 2026-12-09 기준 Google의 Argon·Carbon Standard 요금은 모두 100만 토큰당 입력 4달러, 출력 20달러다. Google은 12월 15일부터 Argon API 요청을 Carbon으로 보낼 예정이다. 전환 후 같은 ID로 평가를 반복할 때는 실제 응답 모델을 기록하고 결과를 다시 채점한다. 이전 점수는 Argon에서 측정한 값이다. [[2]](#ref-2) [[3]](#ref-3) [[35]](#ref-35) [[98]](#ref-98)
 
 빈값 중에는 의도적으로 남긴 항목이 있다. 9월 DeepSeek 항목과 Bolt 74B에는 현재 지수의 대응 관계를 확인하지 못했다. Ling 3.1 Flash의 평가 대상인 1019 변형도 표의 체크포인트와 같다고 확인되지 않았다. Agnes 공개 설정은 262,144 토큰이지만 AA의 호스팅 프로필은 다른 문맥 조건을 제시하므로, 그 점수를 로컬 아티팩트에 옮기지 않았다. GLM-5.4에는 이 스냅샷에서 확인한 AA 측정값이 없다. Wonder Full은 지수는 있지만 검증된 공개 API 과업 비용은 없다.
 
@@ -83,11 +83,11 @@ Artificial Analysis(AA)는 2026년 11월 24일 **v5.0.2** 를 발표했다. Term
 
 ### GLM-5.4: 서비스는 사용 가능하지만 가중치는 공개 예정
 
-Z.ai가 11월 23일 공개한 **GLM-5.4** 는 Coding Plan, ZCode, Z.ai Chat에서 사용할 수 있다. 일반 종량제 API는 아직 공개 예정이며, 가중치는 추가 안전성 작업 후 공개할 계획이다. Coding Plan에는 이미 구독형 API 접근이 있으므로 “API가 전혀 없다”는 설명도 틀리다. GLM-5.3 Flash의 MIT 라이선스를 그대로 적용하거나, 구독 크레딧 배수를 달러 토큰 단가로 바꿔 적어서는 안 된다 [[5]](#ref-5) [[6]](#ref-6) [[7]](#ref-7).
+**2026-12-09 기준** Z.ai의 일반 종량제 API에서 쓰는 모델 ID는 `glm-5.4`다. 모델 문서에는 문맥 한도 100만 토큰과 최대 출력 128K토큰이 명시돼 있다. Coding Plan에는 별도 구독 한도가 적용된다. Z.ai는 가중치를 공개할 계획이라고 밝혔으며, 확인일 기준 공식 Hugging Face 목록에서 해당 체크포인트는 찾을 수 없었다. [[5]](#ref-5) [[6]](#ref-6) [[139]](#ref-139) [[140]](#ref-140)
 
 공개된 설계는 750B급 모델에서 28층 블록을 두 번 실행하며, 게이트를 이용한 상태 갱신과 공유 전역 KV·지역 어텐션을 결합한다. 한 번만 저장하는 가중치와 두 번 수행하는 연산의 차이는 [4.5절](/ko/chapter-4/various-llm-architectures#glm-54-레이어-재사용으로-깊이와-용량을-구분하기)에서 살펴볼 수 있다. 정확한 전체·활성 파라미터 수, 학습 데이터의 전체 혼합 비율, 향후 가중치 라이선스는 미공개다. 구조를 바꿔 가며 비교한 실험은 30B 모델에서 수행했다 [[5]](#ref-5).
 
-**종량제 요금 확인일은 2026-11-25이다.** 도구를 사용하지 않는 텍스트 요청 하나에 캐시되지 않은 입력 10,000토큰과 과금 대상 출력 2,000토큰이 필요하다고 하자. Z.ai의 GLM-5.3은 백만 토큰당 입력 1.40달러, 출력 4.40달러이므로 이 요청에 0.0228달러가 든다. GLM-5.3 Flash는 각각 0.15달러와 0.50달러로 같은 요청에 0.0025달러가 든다. 같은 공식 요금표에서 GLM-5.4의 토큰 단가는 아직 확인할 수 없다. 종량제 단가가 공개될 때까지 5.4로 처리할 수 있는 작업량은 Coding Plan의 사용 한도를 기준으로 추산한다. [[7]](#ref-7)
+**2026-12-09 종량제 단가로 요청 한 건을 계산해 보자.** GLM-5.4에 캐시되지 않은 입력 10,000토큰을 보내면 백만 토큰당 1.40달러이므로 0.014달러다. 과금 대상 출력 2,000토큰은 백만 토큰당 4.40달러이므로 0.0088달러다. 도구 요금을 제외한 합계는 **0.0228달러** 다. 입력 10,000토큰 전부에 캐시 적중 단가인 백만 토큰당 0.26달러가 적용된다면 같은 출력까지 합해 **0.0114달러** 다. 실제 예산을 잡을 때는 관측한 캐시 적중량을 대입한다. [[7]](#ref-7)
 
 같은 코딩 과제 20개를 GLM Coding Plan에서 두 번 실행한다고 하자. 첫 번째에는 추론 강도 `medium`을, 두 번째에는 `high`를 요청한다. 2026-11-25 기준 GLM-5.4는 두 값을 모두 **high** 로 처리한다. 추론 강도를 전달하는 필드는 도구에 따라 다르다. 첫 실행에서 Claude Code의 Anthropic 호환 엔드포인트로 보내는 요청 본문에는 `{"output_config":{"effort":"medium"}}`이, Codex의 요청 본문에는 `{"reasoning":{"effort":"medium"}}`이 들어간다. 응답이 40개여도 실제 추론 강도는 한 가지다. 강도의 효과를 보려면 같은 과제로 `low`와 `high`를 비교하고 도구 이름, 요청한 값, 실제로 적용되는 단계를 함께 기록하자. 강도를 별도로 지정하지 않고 사고 모드만 끄면 가벼운 추론을 수행하는 `low`가 적용된다. [[6]](#ref-6)
 
@@ -233,8 +233,8 @@ Sol 요청 두 건에 입력 544,000토큰과 과금 대상 출력 20,000토큰�
 </details>
 
 <details>
-<summary>Quiz 2: GLM-5.4를 “가중치 공개 완료”나 “사용 불가”로 적지 않은 이유는?</summary>
-*구독형 API를 포함한 호스팅 서비스를 사용할 수 있지만, 일반 종량제 API와 가중치 공개는 별도의 예정 단계다. 이전 모델의 라이선스로 향후 가중치 라이선스를 확정할 수 없다.*
+<summary>Quiz 2: GLM-5.4 예제에서 입력 전체가 캐시에 적중하면 어떤 비용이 달라지나요?</summary>
+*입력 비용은 0.014달러에서 0.0026달러로 줄고 출력 비용은 0.0088달러로 같습니다. Coding Plan 구독으로 요청을 실행할 경우 해당 플랜의 한도를 따로 확인해야 합니다.*
 </details>
 
 <details>
@@ -243,8 +243,8 @@ Sol 요청 두 건에 입력 544,000토큰과 과금 대상 출력 20,000토큰�
 </details>
 
 <details>
-<summary>Quiz 4: Google 토큰 단가 축과 AA 과업 비용 열의 요율이 다를 수 있는 이유는?</summary>
-*제공사는 기간이 정해진 할인 요금을 적용하지만 수집한 평가 프로필은 다른 명시 요율을 사용한다. 두 출처의 기준을 보존하고 차이를 설명해야 하며, 어느 쪽도 독자의 실제 청구서라고 주장해서는 안 된다.*
+<summary>Quiz 4: 예정대로 12월 15일에 전환된 뒤 같은 모델 ID를 쓰면 11월 Argon 평가를 재현할 수 있을까요?</summary>
+*Google의 공지에 따르면 해당 ID의 요청은 Carbon으로 전달됩니다. 이전 결과를 재검토하려면 당시 출력과 채점기를 보관해야 합니다. 새 출력에는 실제 응답 모델을 표시하고 두 시스템을 같은 과제로 비교합니다.*
 </details>
 
 <details>
@@ -397,3 +397,5 @@ Sol 요청 두 건에 입력 544,000토큰과 과금 대상 출력 20,000토큰�
 136. <a id="ref-136"></a>[OpenAI, 프롬프트 캐시 경계, 사용량 필드와 쓰기 유지 시간](https://developers.openai.com/api/docs/guides/prompt-caching).
 137. <a id="ref-137"></a>[Artificial Analysis의 지수 구성과 과업당 시간 계산 방식](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index).
 138. <a id="ref-138"></a>[OpenAI, GPT-6.2 이관 안내의 API 요청 필드와 모델 매개변수](https://developers.openai.com/api/docs/guides/latest-model#gpt-6.2-astra-update-api-and-model-parameters).
+139. <a id="ref-139"></a>Z.ai. [GLM-5.4 model API](https://docs.z.ai/guides/llm/glm-5.4).
+140. <a id="ref-140"></a>Z.ai. [Public checkpoint catalog](https://huggingface.co/zai-org/models?search=GLM-5.4).

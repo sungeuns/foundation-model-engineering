@@ -8,6 +8,25 @@ lang: en
 
 Reading an explanation and independently diagnosing a failed experiment are different achievements. Use this book as a sequence of increasingly demanding demonstrations: **derive, implement, measure, challenge, decide**. A useful portfolio contains reproducible evidence and failed hypotheses, not just completed pages.
 
+<a id="first-study-session"></a>
+
+## A first study session with no setup
+
+A teammate proposes a faster attention kernel to fix a server that runs out of memory. Take three measurements on paper before deciding what to try. Each link opens the worked example.
+
+1. **Count what grows.** Double the prompt from 4,096 to 8,192 tokens. Predict the size of one layer's score tensor and its KV cache. [Check the two shapes in §3.5](../../chapter-3/complexity-analysis/#attention-scores-vs-kv-cache).
+2. **Budget the time.** Of a request's 100 ms, attention accounts for 30 ms. Can a 1.3× faster kernel meet an 80 ms target? [Check the request trace in §7.4](../../chapter-7/flash-attention/#flashattention-4).
+3. **Budget the space.** Nine requests fit before generation starts. Each prompt has 8,192 tokens and each reply may add 2,048. How many complete caches fit in a 24 GiB pool? [Try the serving calculation in §12.1](../../chapter-12/kv-cache-management/?kv=1&batch=9&sequence=8192&generated=2048&layers=80&heads=8&dimension=128&precision=2&budget=24#kv-calculator).
+
+<details>
+<summary>Compare your diagnosis</summary>
+
+In §3.5 the score tensor grows fourfold and the cache doubles. In §7.4 the request still takes about 93.1 ms. In §12.1 each full-length request needs 3.125 GiB of KV, so seven fit and eight would need 25 GiB. First locate the allocation at the point of failure. If a full score matrix causes the prefill peak, tiling can help. If the KV pool fills as replies grow, a faster kernel alone leaves those cached bytes in place.
+
+</details>
+
+For a study group, have one person explain which allocation the kernel removes. Ask another which allocation survives into the next decoding step. A sizing recommendation should give both a token limit and the number of concurrent requests it allows.
+
 ## Diagnose Your Starting Point
 
 Try these without a model assistant first. Then use an assistant to critique your reasoning, and record what you changed.

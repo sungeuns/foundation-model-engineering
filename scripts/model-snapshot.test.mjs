@@ -29,16 +29,19 @@ test('model profiles preserve dates, provenance, and finite optional measurement
   assert.match(snapshot.asOf, /^\d{4}-\d{2}-\d{2}$/);
   assert.match(snapshot.evaluationAsOf, /^\d{4}-\d{2}-\d{2}$/);
   assert.equal(new Set(snapshot.models.map(row => row.id)).size, snapshot.models.length);
+  assert.equal(snapshot.providerUpdateAsOf, snapshot.models.map(row => row.verifiedAt).sort().at(-1));
   for (const row of snapshot.models) {
-    assert.ok(row.release <= snapshot.asOf, `${row.model}: future milestone`);
+    assert.ok(row.release <= row.verifiedAt, `${row.model}: future milestone`);
     assert.ok(Number.isFinite(Date.parse(row.release)), row.model);
     for (const key of ['company', 'model', 'access', 'accessKo', 'note', 'noteKo', 'setting']) {
       assert.ok(typeof row[key] === 'string' && row[key].length > 0, `${row.model}: missing ${key}`);
     }
     assert.ok(new URL(row.source).protocol === 'https:');
-    assert.equal(row.verifiedAt, snapshot.asOf, `${row.model}: primary facts not checked for this snapshot`);
+    assert.match(row.verifiedAt, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(row.verifiedAt >= snapshot.asOf && row.verifiedAt <= snapshot.providerUpdateAsOf,
+      `${row.model}: provider check outside the published date range`);
     if (row.priceValidThrough) {
-      assert.ok(row.priceValidThrough >= snapshot.asOf, `${row.model}: expired token-price assumption`);
+      assert.ok(row.priceValidThrough >= row.verifiedAt, `${row.model}: expired token-price assumption`);
     }
     for (const key of ['aaIndex', 'benchmarkCost', 'benchmarkMinutes', 'contextK', 'inputPrice', 'outputPrice']) {
       if (row[key] !== undefined) assert.ok(Number.isFinite(row[key]) && row[key] >= 0, `${row.model}: invalid ${key}`);

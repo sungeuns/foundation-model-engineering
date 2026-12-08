@@ -59,7 +59,7 @@
 * **7.1 Data Parallelism (DP/DDP):** 가장 기본적인 병렬화와 통신 오버헤드.
 * **7.2 ZeRO (Zero Redundancy Optimizer):** 메모리 최적화의 혁명 (Stage 1, 2, 3).
 * **7.3 Model & Pipeline Parallelism:** 거대 모델을 쪼개어 학습하는 텐서 병렬화와 파이프라인 스케줄링.
-* **7.4 Flash Attention 1, 2, 3:** IO-Awareness를 통한 메모리 대역폭 한계 돌파.
+* **7.4 FlashAttention 1–4: From Memory Traffic to Kernel Scheduling:** 타일 단위 소프트맥스와 세대별 GPU 병목을 살펴보고, B200 커널의 속도 향상이 요청 전체의 지연을 얼마나 줄일지 계산합니다.
 * **7.5 Build, Break, and Resume a Tiny Decoder:** 작은 디코더 실습과 재개 검증.
 * **Summary:** 한 대의 GPU에 담을 수 없는 모델을 학습시키기 위한 최신 분산 학습 소프트웨어 기술을 다룹니다.
 
@@ -157,7 +157,7 @@
 * **17.3 Elo Rating & Leaderboards:** LMSYS Chatbot Arena와 같은 인간 선호도 기반 평가.
 * **17.4 Contamination Issues:** 학습 데이터에 평가셋이 포함되는 문제와 검증법.
 * **17.5 Production Evaluation and Release Gates:** 오프라인 평가와 평가자 보정, 점진 배포, 롤백을 연결하고 목표 점수가 올랐어도 배포를 막아야 하는 사례를 검산.
-* **17.6 Commercial and Open-weight Model Benchmarks:** 2026-11-24에 확인한 GLM-5.4·GPT-6.2 Astra/Sol·Gemini 4 Neon/Carbon 등을 포함한 45개 프로필. 공개 상태·평가 설정·가격 가정을 구분하고 Python 예제로 긴 문맥 비용을 계산.
+* **17.6 Commercial and Open-weight Model Benchmarks:** 2026-12-09에 종량제 단가를 확인한 GLM-5.4·GPT-6.2 Astra/Sol·Gemini 4 Neon/Carbon 등을 포함한 45개 프로필. 공개 상태·평가 설정·가격 가정을 구분하고 Python 예제로 긴 문맥 비용을 계산.
 * **17.7 Experimental Design and Uncertainty:** 실험 설계와 불확실성.
 * **Summary:** 모델의 '진짜 실력'을 객관적이고 공정하게 측정하기 위한 평가 방법론과 지표를 다룹니다.
 
@@ -180,7 +180,7 @@
 ### **Chapter 20: Next Generation: SSM & Beyond**
 
 * **20.1 State Space Models (SSM):** 시퀀스 길이에 선형적으로 대응하는 $O(n)$ 모델링.
-* **20.2 Mamba & S6:** Transformer의 대항마로 꼽히는 최신 SSM 구조 분석.
+* **20.2 Mamba & S6:** Mamba의 선택적 상태 전이와 SSD를 살펴보고, 길이 2인 청크의 경계에서 상태를 지우면 세 번째 출력이 어떻게 달라지는지 분수로 검산.
 * **20.3 Linear Attention:** Softmax를 제거하여 연산량을 줄인 어텐션 변형 모델들.
 * **20.4 Neural Networks as Programs:** AI가 논리적 프로그램을 직접 생성하고 실행하는 미래.
 * **20.5 Multi-Token Prediction:** 시퀀스 생성 속도와 표현력을 높이기 위한 병렬 예측 기법.
