@@ -169,6 +169,14 @@ Try $v=(1,0)^\top$. For a neighbor $x=(\rho,-1)^\top$, the margin goes from $\rh
 
 At $\rho=1.5$ and $\alpha=1$, protection restores the neighbor's margin from $-0.5$ to $2.5$. The control still chooses B, yet its margin moves from $-1$ to $-4$. Checking only the winning token would miss this. The edit's Frobenius norm, $\|\Delta W\|_F=\alpha\|d\|_2\|v\|_2$, grows from 1.414 to 2.550. If the neighbor were an exact nonzero multiple of the target, no linear edit could protect it while moving the target.
 
+### Did the model learn math or stop repeating itself?
+
+In a November 2026 research report by Takehi and colleagues, **GPT-6 Astra** edited **Qwen3.5-0.8B**. With a budget of 50 forward passes, the editor removed a direction associated with repetition from 64 MLP output columns in each of layers 15 and 19. On MATH-500, with thinking enabled and four samples per problem under the same sampling settings, the authors report that the share hitting the 32,768-token limit fell from 93% to 33% while mean accuracy rose from 7.9% to 48.1%. A separate attempt on Gemma 3 270M, which rarely looped to begin with, found no clear gain. [[13]](#ref-13)
+
+In a follow-up preprint, Hennara and colleagues edited the same Qwen model for visual math. Frequent truncation at 256 tokens during practice rewarded shorter answers. On 246 private MATH-Vision questions, accuracy was 24.8% for the original and 19.9% and 17.1% for edits with budgets of ten and thirty forward passes. The authors suggest that brevity suppressed useful reasoning too. The tasks and generation conditions differ across studies, so their effect sizes are not directly comparable. [[14]](#ref-14)
+
+Suppose a correct answer must be gradable. Let $F$ mean a gradable answer appeared and $C$ mean it scored as correct. For $P(F)>0$, we have $P(C)=P(F)P(C\mid F)$. Report completion and accuracy among completions before and after editing. The set of completed problems can change, so also count wins and losses on problems completed by both systems. Finally, raise only the original model's generation limit to see how much performance can be recovered without changing any weights.
+
 ### How much did the editor learn from selection?
 
 In the November 2026 SELFWRITE preprint, eight sessions per generation propose edits to Qwen3.8-27B. Each changed matrix has a rank cap of 64 on its update and a relative Frobenius norm cap of 0.1. The authors select the largest strictly positive paired gain on 500 gate problems, merge in BF16 and let the winner propose more edits. Four merges occurred in five generations. The authors used eight GPUs. Forward sampling and scoring still cost compute. [[11]](#ref-11)
@@ -237,3 +245,5 @@ There are three results worth writing down separately: the behavior changes when
 10. <a id="ref-10"></a>Li et al. (2026). [WeightCode](https://arxiv.org/abs/2611.25476).
 11. <a id="ref-11"></a>Zhang & Li (2026). [Recursive Self-Editing, Algorithm 1 and Table 2](https://arxiv.org/html/2611.29513v1).
 12. <a id="ref-12"></a>Meng et al. (2022). [Locating and Editing Factual Associations in GPT](https://arxiv.org/abs/2202.05262).
+13. <a id="ref-13"></a>Takehi et al. (2026). [Sparks of Weight-Space Programming, Experiment 8](https://rikiyat.github.io/blog/weight-space-programming/).
+14. <a id="ref-14"></a>Hennara et al. (2026). [Edits Without Abilities, Table 3 and Section 5.3](https://arxiv.org/html/2611.39858v1).
