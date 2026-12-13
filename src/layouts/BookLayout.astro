@@ -1,6 +1,8 @@
 ---
 import type { MarkdownHeading } from 'astro';
 import { chapterHeadingLabel } from '../utils/chapter-heading-label.js';
+import { readingParts } from '../data/reading-parts.js';
+import { lessonGuides } from '../data/lesson-guides.js';
 import { chapters } from '../data/chapters.js';
 import { authorName, labsTitle, servingGuide, site, whisperArticlePath } from '../data/site.js';
 import { teachingLabGroups } from '../data/teaching-labs.js';
@@ -41,8 +43,10 @@ const koTarget = hasRoute(koPath) ? normalizePathname(koPath) : normalizePathnam
 const homePath = getLocalePath('/', lang);
 const currentChapter = chapters.find(chapter => chapter.subs.some(sub => sub.path === enPath));
 const currentSub = currentChapter?.subs.find(sub => sub.path === enPath);
+const guide = currentSub && lessonGuides[currentSub.id];
+const related = guide && chapters.flatMap(ch => ch.subs).find(sub => sub.id === guide.related);
 const localeFragments = isHomePage
-  ? ['short-reads', 'serving-guide', 'book-contents', ...chapters.map(chapter => `chapter-${chapter.id}`)]
+  ? ['topics', ...readingParts.map(part => part.id), 'learning-routes-title', 'featured-lessons-title', 'short-reads', 'serving-guide', 'book-contents', ...chapters.map(chapter => `chapter-${chapter.id}`)]
   : isLabsPage ? ['retrieval-study-group', ...teachingLabGroups.flatMap(group => [group.id, ...group.tasks.map(task => task.id)])]
   : enPath === whisperArticlePath ? ['sample-rate-listen']
   : sharedLocaleFragments(currentSub?.path, modelSnapshot.models.map(model => model.id));
@@ -125,6 +129,13 @@ const structuredData = {
     name: site.author,
     url: 'https://www.linkedin.com/in/sungeuns2',
   },
+  ...(guide && {
+    abstract: guide[lang],
+    articleSection: currentChapter.title[lang],
+    hasPart: outline.map(section => ({
+      '@type': 'WebPageElement', name: section.label, url: canonicalUrl + section.href,
+    })),
+  }),
   ...(!isHomePage && {
     mainEntityOfPage: canonicalUrl,
     datePublished: firstPublished,
@@ -237,39 +248,44 @@ if (currentIndex !== -1) {
       <div class="sidebar-title"><a href={toHref(homePath)} style="text-decoration: none; color: inherit;">{isKo ? '목차' : 'Table of Contents'}</a></div>
       <a id="labsLink" class:list={['sidebar-labs', {active: isLabsPage}]} href={toHref(getLocalePath('/labs', lang))} aria-current={isLabsPage ? 'page' : undefined}>{labsTitle[lang]}</a>
       <div id="contentsSearch" hidden>
-        <label class="chapter-search-label" for="chapterSearch">{isKo ? '교재 검색' : 'Search the book'}</label>
+        <label class="chapter-search-label" for="chapterSearch">{isKo ? '교재 검색' : 'Search the book'} <kbd>/</kbd></label>
         <input id="chapterSearch" data-index-url={withBasePath(`/search/${lang}.json`, basePath)}
           data-article-paths={JSON.stringify(shortReadRoutes.map(toHref))}
-          type="search" placeholder={isKo ? '예: GLM-5.4, 첫 토큰 지연' : 'e.g. GLM-5.4, first token'} autocomplete="off" />
+          type="search" aria-keyshortcuts="/" placeholder={isKo ? '예: GLM-5.4, 첫 토큰 지연' : 'e.g. GLM-5.4, first token'} autocomplete="off" />
       </div>
       <div id="contentsLinks">
         <p id="searchStatus" class="contents-search-status" role="status" hidden></p>
         <div id="sectionResults" hidden>
-          <h2>{isKo ? '관련 절과 짧은 글' : 'Matching sections and articles'}</h2>
+          <h2>{isKo ? '소제목과 짧은 글' : 'Matching sections and articles'}</h2>
           <ul></ul>
+          <button type="button" id="showMore" hidden>{isKo ? '결과 더 보기' : 'Show more results'}</button>
         </div>
-      {chapters.map(ch => (
-        <div class="chapter-group">
-          <h2>{ch.title[lang]}</h2>
-          <ul>
-            {ch.subs.map(sub => (
-              <li>
-                {(() => {
+      {readingParts.map(part => (
+        <div class="chapter-part">
+          <h2>{part[lang]}</h2>
+          {part.chapters.map(ch => (
+            <details class="chapter-group" open={ch === currentChapter}>
+              <summary>{ch.title[lang]}</summary>
+              <ul>
+                {ch.subs.map(sub => {
                   const pagePath = getLocalePath(sub.path, lang);
                   return (
-                <a
-                  href={toHref(pagePath)}
-                  class={isActive(pagePath) ? 'active' : ''}
-                  aria-current={isActive(pagePath) ? 'page' : undefined}
-                  data-search={`${ch.title.en} ${ch.title.ko} ${sub.title.en} ${sub.title.ko} ${searchDescriptions[sub.path]?.[lang] || ''}`}
-                >
-                  {sub.title[lang]}
-                </a>
+                    <li>
+                      <a
+                        href={toHref(pagePath)}
+                        class={isActive(pagePath) ? 'active' : ''}
+                        aria-current={isActive(pagePath) ? 'page' : undefined}
+                        data-summary={lessonGuides[sub.id][lang]}
+                        data-search={`${ch.title.en} ${ch.title.ko} ${sub.title.en} ${sub.title.ko} ${searchDescriptions[sub.path]?.[lang] || ''}`}
+                      >
+                        {sub.title[lang]}
+                      </a>
+                    </li>
                   );
-                })()}
-              </li>
-            ))}
-          </ul>
+                })}
+              </ul>
+            </details>
+          ))}
         </div>
       ))}
       </div>
@@ -279,12 +295,13 @@ if (currentIndex !== -1) {
     <div class="content-wrapper">
       <div class="container">
         <header>
-          <p class="book-title"><a href={toHref(homePath)} style="text-decoration: none; color: inherit;">{siteTitle}</a></p>
+          <p class="book-title"><a href={toHref(homePath)} style="text-decoration: none; color: inherit;">{isHomePage ? (isKo ? '한영 공개 교재' : 'English / Korean textbook') : siteTitle}</a></p>
           <div class="header-actions" data-nosnippet>
             <a class="github-link" href={githubUrl} target="_blank" rel="noopener" referrerpolicy="origin" aria-label={isKo ? 'GitHub 저장소 열기' : 'Open GitHub repository'}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.19-1.11-1.51-1.11-1.51-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.85.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.71 0 0 .84-.28 2.75 1.05A9.34 9.34 0 0 1 12 6.97c.85 0 1.7.12 2.5.35 1.9-1.33 2.74-1.05 2.74-1.05.55 1.4.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.15 10.15 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"></path>
               </svg>
+              <span>GitHub</span>
             </a>
             <a id="localeLink" class="locale-link" href={toHref(isKo ? enTarget : koTarget)}
               lang={isKo ? 'en' : 'ko'} hreflang={isKo ? 'en' : 'ko'} rel="alternate"
@@ -300,16 +317,6 @@ if (currentIndex !== -1) {
             </ol>
           </nav>
         )}
-        {revision && (
-          <p class="manuscript-revision">
-            {isKo ? '원고 수정일' : 'Manuscript updated'}{' '}
-            <time datetime={manuscriptTimestamp}>{manuscriptDate}</time> (UTC)
-            {' · '}<a href={manuscriptUrl}>{isKo ? 'GitHub 원고' : 'Chapter source on GitHub'}</a>
-            {' · '}<a href={citation} download={`foundation-model-engineering-${currentSub.id}-${lang}-${revision.commit.slice(0, 12)}.ris`}>
-              {isKo ? '이 절 인용하기 (RIS)' : 'Cite this chapter (RIS)'}
-            </a>
-          </p>
-        )}
         {servingGuide.lessons.includes(enTarget) && (
           <p class="serving-guide" data-nosnippet>
             <a href={servingGuide.downloads[lang]} type="application/epub+zip">
@@ -321,6 +328,20 @@ if (currentIndex !== -1) {
           <p class="print-source" data-nosnippet>
             {isKo ? '온라인 원문' : 'Online lesson'}{' '}<a href={canonicalUrl}>{canonicalUrl}</a>
           </p>
+        )}
+        {guide && related && (
+          <aside id="overview" tabindex="-1" class="lesson-guide" aria-label={isKo ? '이 절의 핵심' : 'Key idea'}>
+            <p>{guide[lang]}</p>
+            <div>
+              <span>{isKo ? '함께 읽기' : 'Related'}</span>
+              <a href={toHref(getLocalePath(related.path, lang))}>{related.title[lang]}</a>
+              {outline.some(item => item.href === '#quizzes') && <a href="#quizzes">{isKo ? '퀴즈 풀기' : 'Test yourself'}</a>}
+            </div>
+          </aside>
+          <nav id="sectionActions" data-nosnippet hidden aria-label={isKo ? '절 탐색과 공유' : 'Lesson and sharing'}>
+            <a href="#overview">↑ {contentTitle}</a>
+            <button type="button" aria-live="polite">{isKo ? '링크 복사' : 'Copy link'}</button>
+          </nav>
         )}
         {outline.length > 0 && (
           <details class="page-outline" id="pageOutline">
@@ -353,6 +374,16 @@ if (currentIndex !== -1) {
           )}
           <slot />
         </main>
+        {revision && (
+          <p class="manuscript-revision">
+            {isKo ? '원고 수정일' : 'Manuscript updated'}{' '}
+            <time datetime={manuscriptTimestamp}>{manuscriptDate}</time> (UTC)
+            {' · '}<a href={manuscriptUrl}>{isKo ? 'GitHub 원고' : 'Chapter source on GitHub'}</a>
+            {' · '}<a href={citation} download={`foundation-model-engineering-${currentSub.id}-${lang}-${revision.commit.slice(0, 12)}.ris`}>
+              {isKo ? '이 절 인용하기 (RIS)' : 'Cite this chapter (RIS)'}
+            </a>
+          </p>
+        )}
         <div class="navigation-links" data-nosnippet>
           {prevPage && (
             <a href={toHref(prevPage.path)} class="nav-link prev">
@@ -429,7 +460,7 @@ if (currentIndex !== -1) {
         content.inert = overlayOpen;
         skipLink.inert = overlayOpen;
         toggle.setAttribute('aria-expanded', String(open));
-        toggle.textContent = isKo ? (open ? '목차 닫기' : '목차') : (open ? 'Close contents' : 'Contents');
+        toggle.textContent = isKo ? (open ? '목차 닫기' : '목차 및 검색') : (open ? 'Close contents' : 'Contents and search');
         backdrop.hidden = !overlayOpen;
         document.body.classList.toggle('menu-open', overlayOpen);
         if (overlayOpen) document.getElementById('chapterSearch')?.focus();
@@ -449,9 +480,24 @@ if (currentIndex !== -1) {
         if (!mobile.matches && focusOnMobileControl) document.getElementById('chapterSearch')?.focus();
       });
       document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && sidebar?.classList.contains('open')) setMenu(false, true);
+        if (event.isComposing || event.defaultPrevented) return;
+        const search = document.querySelector<HTMLInputElement>('#chapterSearch')!;
+        if (event.key === '/' && !event.altKey && !event.ctrlKey && !event.metaKey &&
+            !(event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable], [role="textbox"]'))) {
+          event.preventDefault();
+          if (mobile.matches) setMenu(true);
+          search.focus();
+          search.select();
+        }
+        if (event.key === 'Escape') {
+          if (event.target === search && search.value) {
+            event.preventDefault();
+            search.value = '';
+            search.dispatchEvent(new Event('input'));
+          } else if (sidebar?.classList.contains('open')) setMenu(false, true);
+        }
         if (event.key === 'Tab' && mobile.matches && sidebar?.classList.contains('open')) {
-          const focusable = [toggle, ...sidebar.querySelectorAll<HTMLElement>('a[href], input')].filter((el): el is HTMLElement => !!el && el.getClientRects().length > 0);
+          const focusable = [toggle, ...sidebar.querySelectorAll<HTMLElement>('a[href], input, summary, button')].filter((el): el is HTMLElement => !!el && el.getClientRects().length > 0);
           const first = focusable[0], last = focusable[focusable.length - 1];
           if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
           else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
@@ -472,6 +518,41 @@ if (currentIndex !== -1) {
         permalink.title = isKo ? '이 절의 링크' : 'Link to this section';
         heading.append(' ', permalink);
       });
+
+      // Keep a single set of controls next to the selected passage, including
+      // when a reader lands on the translation-independent anchor above it.
+      const actions = document.querySelector<HTMLElement>('#sectionActions');
+      if (actions) {
+        const copy = actions.querySelector('button')!;
+        const label = copy.textContent;
+        let activeLink: HTMLAnchorElement | null = null;
+        function showActions() {
+          const target = document.querySelector(':target');
+          let heading = target;
+          while (heading?.matches('a[id]:empty:not([href])')) heading = heading.nextElementSibling;
+          activeLink = heading?.querySelector<HTMLAnchorElement>(':scope > .section-permalink') ?? null;
+          actions!.hidden = !activeLink;
+          copy.textContent = label;
+          copy.hidden = !navigator.clipboard?.writeText;
+          if (activeLink) heading!.after(actions!);
+        }
+        copy.addEventListener('click', async () => {
+          if (!activeLink) return;
+          const link = activeLink;
+          const url = new URL(link.href);
+          // Only carry validated calculator settings into shared links.
+          url.search = new URL(localeHref(location.pathname, '', fragments, location.search), location.origin).search;
+          try {
+            await navigator.clipboard.writeText(url.href);
+            if (activeLink === link) copy.textContent = isKo ? '복사 완료' : 'Copied';
+          } catch {
+            if (activeLink === link) copy.textContent = isKo ? '주소창에서 복사하세요' : 'Copy from address bar';
+          }
+        });
+        showActions();
+        window.addEventListener('hashchange', showActions);
+        window.addEventListener('pageshow', showActions);
+      }
 
       // Scroll regions keep wide equations and tables usable without shrinking type.
       document.querySelectorAll<HTMLElement>('main > table, main .katex-display, main pre').forEach(element => {

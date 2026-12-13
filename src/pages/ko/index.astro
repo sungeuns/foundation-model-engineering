@@ -1,4 +1,6 @@
 ---
+import BookStart from '../../components/BookStart.astro';
+import BookDirectory from '../../components/BookDirectory.astro';
 import FeaturedLessons from '../../components/FeaturedLessons.astro';
 import LearningRoutes from '../../components/LearningRoutes.astro';
 import BookLayout from '../../layouts/BookLayout.astro';
@@ -15,7 +17,13 @@ const getPath = (p) => `/ko${p}`;
   <h1>파운데이션 모델 엔지니어링</h1>
   <p>CPU에서 실행하는 PyTorch 예제와 브라우저 실습으로 모델의 학습·서빙·평가를 익히는 무료 한영 교재입니다.</p>
 
+  <BookStart lang="ko" />
+
+  <LearningRoutes lang="ko" />
+
   <p><a href={withPagePath('/ko/chapter-1/learning-path-and-mastery') + '#first-study-session'}>서빙 장애를 종이 한 장으로 진단해 보세요.</a> 메모리가 부족한 서버에서 더 빠른 어텐션 커널이 언제 도움이 될지 계산합니다.</p>
+
+  <FeaturedLessons lang="ko" />
 
   <p><a href={withPagePath('/ko/chapter-19/mechanistic-interpretability') + '#selfwrite'}>언어 모델이 자기 가중치를 직접 고칠 수 있을까요?</a> SELFWRITE 연구를 읽고 <a href={withPagePath('/ko/chapter-19/mechanistic-interpretability') + '#weight-edit-lab'}>답 하나를 바꾸는 실험</a>에서 다른 입력의 점수도 확인해 보세요.</p>
 
@@ -30,13 +38,9 @@ const getPath = (p) => `/ko${p}`;
     </ul>
   </section>
 
-  <FeaturedLessons lang="ko" />
-
   <h2>모델 선택과 비용</h2>
   <p><a href={withPagePath('/ko/chapter-17/commercial-model-benchmarks') + '#december-evaluations'}>12월 13일에 확인한 평가 설정 8개</a>에서 GPT-6.3 Astra의 지속 추론을 살펴보고, <a href={withPagePath('/ko/chapter-4/various-llm-architectures') + '#qwen4-storage'}>Qwen4 가중치 용량</a>을 색인만으로 계산해 보세요.</p>
   <p><a href={withPagePath('/ko/chapter-17/commercial-model-benchmarks')}>{modelSnapshot.models.length}개 프로필 비교표</a>에서 11월 25일에 확인한 벤치마크 점수와 과업당 비용·소요 시간을 살펴보세요. <a href={withPagePath('/ko/chapter-17/commercial-model-benchmarks') + '#model-glm-54'}>GLM-5.4</a>는 어떤 경로로 쓸 수 있을까요? <a href={withPagePath('/ko/chapter-17/commercial-model-benchmarks') + '#ling-32-air-context'}>Ling-3.2-air</a>는 공개 가중치로 몇 토큰까지 처리할 수 있을까요? GPT-6.2 Astra와 Sol의 <a href={withPagePath('/ko/chapter-17/commercial-model-benchmarks') + '#long-context-cost'}>긴 문맥 요금</a>도 실제 숫자로 계산해 보세요. <a href={withPagePath('/ko/chapter-11/audio-and-speech-integration')}>음성</a>·<a href={withPagePath('/ko/chapter-11/image-diffusion-models')}>이미지</a>·<a href={withPagePath('/ko/chapter-11/commercial-video-models')}>비디오 모델</a>은 각 장에서 따로 다룹니다.</p>
-
-  <LearningRoutes lang="ko" />
 
   <h2>CPU에서 작은 디코더 학습하기</h2>
   <p>기호 네 개를 반복하도록 학습한 디코더에 평가용 수열 <code>12 13 16 14</code>를 보여 줍니다. 첫 예측은 7입니다. 네 칸 뒤에도 같은 실수가 나올까요? <a href={withPagePath('/ko/chapter-7/tiny-decoder-lab') + '#decoder-copy-trace'}>한 수열의 예측을 따라가거나</a>, <a href="https://nbviewer.org/urls/sungeuns.github.io/foundation-model-engineering/labs/2026-11/tiny-decoder-worked-ko.ipynb#cell-id=compare-results">앞 기호를 가리면 테스트 손실이 얼마나 오르는지 확인하거나</a>, <a href="https://mybinder.org/v2/gh/sungeuns/foundation-model-engineering/b6a54ff80e80cbf10d68b15d4419bbae2269ef7e?urlpath=lab%2Ftree%2Fpublic%2Flabs%2Ftiny-decoder-lab-ko.ipynb">Binder에서 로그인 없이 직접 학습</a>해 보세요. 로컬 Jupyter에서는 <a href={withBasePath('/labs/tiny-decoder-lab-ko.ipynb')} download="tiny-decoder-lab-ko.ipynb">한국어 노트북을 내려받아</a> 실행할 수 있습니다.</p>
@@ -46,55 +50,9 @@ const getPath = (p) => `/ko${p}`;
   <p>Seongeun So가 관리하는 교재입니다. 첫 한국어판은 Gemini의 도움을 받아 영어 원고를 번역했습니다. 최근 실습에는 Codex로 작성한 코드와 직접 실행한 측정값이 들어 있습니다. 절을 개정할 때는 영문을 먼저 고친 뒤 코드와 예제 풀이까지 한국어판에 함께 반영합니다. <a href="#book-contents">전체 {chapters.reduce((n, chapter) => n + chapter.subs.length, 0)}개 절</a>을 둘러보거나 <a href="https://github.com/sungeuns/foundation-model-engineering">GitHub에서 책을 저장</a>할 수 있습니다. 예제가 설명과 다르게 동작하면 해당 장과 재현 조건을 적어 <a href="https://github.com/sungeuns/foundation-model-engineering/issues/new/choose">수정을 요청해 주세요</a>.</p>
   <p class="last-update">최근 업데이트 <time datetime="2026-12-13">2026-12-13</time></p>
 
-  <h2 id="book-contents">목차</h2>
-  <div class="toc">
-    {chapters.map(ch => (
-      <div class="toc-chapter">
-        <h3 id={`chapter-${ch.id}`}>
-          <a href={`#chapter-${ch.id}`}>{ch.title.ko}</a>
-          <small>({ch.subs.length}개 절)</small>
-        </h3>
-        <p class="chapter-question"><a href={withPagePath(getPath(ch.example.lesson)) + (ch.example.fragment ?? '')}>{ch.example.ko}</a></p>
-        <ul>
-          {ch.subs.map(sub => (
-            <li><a href={withPagePath(getPath(sub.path))}>{sub.title.ko}</a></li>
-          ))}
-        </ul>
-      </div>
-    ))}
-  </div>
-
+  <BookDirectory lang="ko" />
 </BookLayout>
 
 <style>
   .last-update { color: var(--secondary-color); font-size: .9rem; }
-  .toc {
-    margin-top: 2rem;
-  }
-  .toc-chapter {
-    margin-bottom: 1.5rem;
-  }
-  .toc h3 {
-    font-size: 1.3rem;
-    margin-bottom: 0.5rem;
-    color: var(--text-color);
-    scroll-margin-top: 4rem;
-  }
-  .toc h3 a { color: inherit; }
-  .toc h3 small { font-size: .88rem; font-weight: normal; color: var(--secondary-color); }
-  .chapter-question { margin: 0 0 .45rem; }
-  .toc ul {
-    list-style: none;
-    padding-left: 1rem;
-  }
-  .toc li {
-    margin-bottom: 0.25rem;
-  }
-  .toc a {
-    text-decoration: none;
-    color: var(--accent-color);
-  }
-  .toc a:hover {
-    text-decoration: underline;
-  }
 </style>

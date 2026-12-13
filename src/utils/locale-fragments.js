@@ -75,7 +75,7 @@ export function sharedLocaleFragments(chapterPath, modelIds = []) {
   if (!chapterPath) return [];
   const models = chapterPath === '/chapter-17/commercial-model-benchmarks'
     ? modelIds.map(id => `model-${id}`) : [];
-  return ['quizzes', 'references', ...(lessonFragments[chapterPath] || []), ...models];
+  return ['overview', 'quizzes', 'references', ...(lessonFragments[chapterPath] || []), ...models];
 }
 
 // An empty anchor immediately before a heading names the same passage.

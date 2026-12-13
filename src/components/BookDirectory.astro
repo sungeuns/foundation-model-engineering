@@ -1,0 +1,44 @@
+---
+import { readingParts } from '../data/reading-parts.js';
+import { withPagePath } from '../utils/paths.js';
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+const path = (route: string) => withPagePath((ko ? '/ko' : '') + route);
+---
+<h2 id="book-contents">{ko ? '전체 목차' : 'Table of contents'}</h2>
+{readingParts.map(part => (
+  <section aria-labelledby={part.id}>
+    <div class="part">
+      <h2 id={part.id}>{part[lang]}</h2>
+      <a href="#topics">{ko ? '주제 목록' : 'Topics'} ↑</a>
+    </div>
+    {part.chapters.map(ch => (
+      <div class="toc-chapter">
+        <h3 id={'chapter-' + ch.id}>
+          <a href={'#chapter-' + ch.id}>{ch.title[lang]}</a>
+          <small>{ch.subs.length}{ko ? '개 절' : ' lessons'}</small>
+        </h3>
+        <p><a href={path(ch.example.lesson) + (ch.example.fragment ?? '')}>{ch.example[lang]}</a></p>
+        <ul>
+          {ch.subs.map(sub => <li><a href={path(sub.path)}>{sub.title[lang]}</a></li>)}
+        </ul>
+      </div>
+    ))}
+  </section>
+))}
+<style>
+  .part, h3 { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; line-height: 1.45; }
+  .part { border-bottom: 2px solid var(--accent-color); margin-top: 2.5rem; padding-bottom: .6rem; }
+  .part a, small { font-size: .9rem; font-weight: 500; white-space: nowrap; }
+  h2 { font-size: 1.4rem; margin: 0; color: var(--accent-color); }
+  .toc-chapter { padding: 1.4rem 0; border-bottom: 1px solid #dedbe1; }
+  h3 { margin: 0; font-size: 1.2rem; }
+  h3 a, li a { color: inherit; text-decoration: none; }
+  small { color: var(--secondary-color); }
+  p { margin: .45rem 0; font-size: 1rem; }
+  ul { column-width: 20rem; column-gap: 1.5rem; padding: 0; list-style: none; margin: .75rem 0 0; }
+  li { break-inside: avoid; font-size: 1rem; line-height: 1.55; }
+  li a { display: block; padding: .35rem 0; }
+  a:hover { color: var(--accent-color); text-decoration: underline; }
+  :target { background: #efe8fa; }
+</style>

@@ -4,6 +4,10 @@
 
 A free textbook on training, serving, and evaluating foundation models. [Browse the labs and teaching materials](https://sungeuns.github.io/foundation-model-engineering/labs/) for worked examples, CPU notebooks, and printable worksheets.
 
+[Browse six topics](https://sungeuns.github.io/foundation-model-engineering/#topics) · [Follow the four-step course](https://sungeuns.github.io/foundation-model-engineering/#learning-routes-title) · [Read a short investigation](https://sungeuns.github.io/foundation-model-engineering/#short-reads)
+
+Press `/` in the book to search for a symptom such as `GPU OOM` or a method such as `SELFWRITE`. Select a heading’s `#` to share that explanation, or follow the lesson number back to its key idea.
+
 **Can an LLM edit its own weights?** [Change one answer in your browser](https://sungeuns.github.io/foundation-model-engineering/chapter-19/mechanistic-interpretability/#weight-edit-lab). Protect the neighbor and watch what happens to the control. [Compare SELFWRITE, WeightCode and SEAL](https://sungeuns.github.io/foundation-model-engineering/chapter-19/mechanistic-interpretability/#selfwrite) or [run the Python lab](public/labs/weight_edit.py).
 
 First visit? [Work through a serving incident on paper](https://sungeuns.github.io/foundation-model-engineering/chapter-1/learning-path-and-mastery/#first-study-session). Double a prompt, time an attention kernel, then decide how many requests fit. For a short Python experiment, [trace the state that disappears at a chunk boundary](https://sungeuns.github.io/foundation-model-engineering/chapter-20/mamba-and-s6/#chunk-boundary-state) or run `python3 public/labs/chunk_state.py` from a checkout (Python 3.10+, standard library).

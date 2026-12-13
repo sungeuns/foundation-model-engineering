@@ -1,0 +1,47 @@
+---
+import { readingParts } from '../data/reading-parts.js';
+import { chapters } from '../data/chapters.js';
+import { withPagePath } from '../utils/paths.js';
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+const lessons = chapters.flatMap(ch => ch.subs).length;
+---
+<nav id="topics" aria-label={ko ? '주제별 목차' : 'Browse by topic'}>
+  <div class="start-links">
+    <a class="start" href="#learning-routes-title">{ko ? '처음부터 공부하기' : 'Start the course'} →</a>
+    <a href={withPagePath(ko ? '/ko/labs' : '/labs')}>{ko ? '실습과 활동지' : 'Labs and worksheets'}</a>
+    <a href="#short-reads">{ko ? '짧은 글' : 'Short reads'}</a>
+    <a href="#book-contents">{ko ? '전체 목차' : 'All lessons'}</a>
+  </div>
+  <h2>{ko ? '주제별로 찾기' : 'Browse by topic'} <small>{ko ? chapters.length + '장 · ' + lessons + '개 절' : chapters.length + ' chapters · ' + lessons + ' lessons'}</small></h2>
+  <ul>
+    {readingParts.map(part => (
+      <li><a href={'#' + part.id}>
+        <span>{ko ? part.range + '장' : 'Ch. ' + part.range}</span>
+        <strong>{part[lang]}</strong>
+      </a></li>
+    ))}
+  </ul>
+</nav>
+<style>
+  #topics { margin-bottom: 2rem; }
+  .start-links { display: flex; gap: .45rem 1.25rem; flex-wrap: wrap; align-items: center; font-size: 1rem; }
+  .start-links a { padding-block: .5rem; font-weight: 600; }
+  .start-links .start { padding: .6rem 1rem; color: white; background: var(--accent-color); border-radius: .45rem; text-decoration: none; }
+  .start:hover { background: #412561; }
+  h2 { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .35rem; font-size: 1.4rem; margin: 2rem 0 .7rem; }
+  small { font-size: .88rem; font-weight: 500; color: var(--secondary-color); }
+  ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: .65rem; }
+  li a { display: flex; flex-direction: column; gap: .2rem; padding: .85rem 1rem; border-radius: .5rem; border: 1px solid #d8d2e0; background: white; text-decoration: none; height: 100%; box-sizing: border-box; line-height: 1.45; }
+  span { color: var(--accent-color); font-size: .85rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  strong { color: var(--text-color); font-size: 1rem; }
+  li a:hover { background: #f4effa; border-color: var(--accent-color); }
+  @media (max-width: 540px) {
+    .start-links { gap: .25rem 1rem; font-size: .94rem; }
+    h2 { margin-top: 1.4rem; font-size: 1.2rem; }
+    ul { grid-template-columns: 1fr; gap: .4rem; }
+    li a { flex-direction: row; align-items: baseline; padding: .65rem .75rem; }
+    span { flex: 0 0 5rem; }
+    strong { font-size: .94rem; }
+  }
+</style>

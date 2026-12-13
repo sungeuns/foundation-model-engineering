@@ -3,6 +3,8 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { parse } from 'parse5';
+import { readingParts } from '../src/data/reading-parts.js';
+import { lessonGuides } from '../src/data/lesson-guides.js';
 import { chapters } from '../src/data/chapters.js';
 import { normalizePathname, withPagePath } from '../src/utils/paths.js';
 import { findSections, readSectionIndex } from '../src/utils/section-search.js';
@@ -64,6 +66,23 @@ function renderedTargets(html) {
   return { elementsById, chapterHeadings, outlineLinks };
 }
 
+test('reading parts and bilingual takeaways cover the canonical inventory exactly', () => {
+  assert.deepEqual(readingParts.flatMap(part => part.chapters), chapters);
+  assert.equal(new Set(readingParts.map(part => part.id)).size, readingParts.length);
+  assert.deepEqual(Object.keys(lessonGuides).sort(), inventory.map(sub => sub.id).sort());
+  for (const lang of ['en', 'ko']) {
+    const summaries = new Set();
+    for (const sub of inventory) {
+      const guide = lessonGuides[sub.id];
+      assert.equal(/[가-힣]/u.test(guide[lang]), lang === 'ko', sub.id);
+      assert.ok(guide[lang].length > 30 && !summaries.has(guide[lang]), sub.id);
+      summaries.add(guide[lang]);
+      assert.notEqual(guide.related, sub.id);
+      assert.ok(lessonGuides[guide.related], sub.id);
+    }
+  }
+});
+
 for (const lang of ['en', 'ko']) {
   test(`${lang} section index resolves every heading and model in canonical chapter order`, {
     skip: !existsSync(output) && 'Build the site first',
@@ -88,11 +107,24 @@ for (const lang of ['en', 'ko']) {
       .map(item => '/' + localizedArticles + '/' + item.name);
     const published = articlePages.map(page => withPagePath(page, base));
     const localizedHome = readFileSync(join(output, lang === 'ko' ? 'ko' : '', 'index.html'), 'utf8');
-    const input = renderedTargets(localizedHome).elementsById.get('chapterSearch');
+    const homeIds = renderedTargets(localizedHome).elementsById;
+    const input = homeIds.get('chapterSearch');
+    const shared = JSON.parse(homeIds.get('localeLink').attrs.find(attr => attr.name === 'data-shared-fragments').value);
+    for (const id of ['topics', ...readingParts.map(part => part.id), 'learning-routes-title', 'featured-lessons-title']) {
+      assert.ok(shared.includes(id) && homeIds.has(id), id);
+    }
     const allowed = JSON.parse(input.attrs.find(attr => attr.name === 'data-article-paths').value);
     assert.deepEqual(allowed.toSorted(), published.toSorted());
     assert.deepEqual(index.articles.map(item => item.path).toSorted(), published.toSorted());
     const entries = readSectionIndex(index, lang, new Set(index.chapters.map(chapter => chapter.path)), hubPath, new Set(allowed));
+    for (const [query, id] of [
+      ['GPU OOM', '12-1'], ['메모리 부족', '12-1'], ['가중치 편집', '19-1'], ['SELFWRITE', '19-1'],
+      ['TTFT', '12-6'], ['RAG 실패', '14-6'], ['Flash Attention', '7-4'], ['환각', '18-3'], ['LoRA', '9-3'],
+    ]) {
+      const result = findSections(entries, query).matches[0];
+      const lesson = index.chapters[inventory.findIndex(sub => sub.id === id)];
+      assert.equal(result?.href.split('#')[0], lesson.path, query);
+    }
     for (const page of articlePages) {
       const targets = renderedTargets(readFileSync(join(output, page, 'index.html'), 'utf8')).elementsById;
       const main = targets.get('main-content');
@@ -120,6 +152,21 @@ for (const lang of ['en', 'ko']) {
       assert.ok(Array.isArray(entry.sections));
       const html = readFileSync(join(output, localized[i], 'index.html'), 'utf8');
       const { elementsById, chapterHeadings, outlineLinks } = renderedTargets(html);
+      const guide = lessonGuides[sub.id];
+      const overview = elementsById.get('overview');
+      assert.ok(headingText(overview).includes(guide[lang]), entry.path);
+      const related = index.chapters[inventory.findIndex(item => item.id === guide.related)];
+      const guideLinks = overview.childNodes.find(node => node.tagName === 'div').childNodes
+        .filter(node => node.tagName === 'a').map(node => node.attrs.find(attr => attr.name === 'href').value);
+      assert.deepEqual(guideLinks, [related.path, '#quizzes'], entry.path);
+      const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+      assert.equal(schema.abstract, guide[lang]);
+      assert.ok(schema.hasPart.length);
+      for (const { name, url } of schema.hasPart) {
+        const target = new URL(url);
+        assert.equal(target.pathname, entry.path);
+        assert.equal(chapterHeadings.get(decodeURIComponent(target.hash.slice(1))), name);
+      }
       const outlineHeadings = [...chapterHeadings].filter(([id]) => elementsById.get(id).tagName !== 'h4');
       assert.deepEqual(outlineLinks, outlineHeadings, `static outline labels, order and targets: ${entry.path}`);
       const labelsById = new Map();

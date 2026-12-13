@@ -4,6 +4,10 @@
 
 모델 학습부터 서빙과 평가까지 다루는 무료 한영 교재입니다. [실습과 수업 자료](https://sungeuns.github.io/foundation-model-engineering/ko/labs/)에서 예제 풀이, CPU용 노트북, 인쇄용 활동지를 골라 보세요.
 
+[여섯 주제로 찾아보기](https://sungeuns.github.io/foundation-model-engineering/ko/#topics) · [네 단계로 공부하기](https://sungeuns.github.io/foundation-model-engineering/ko/#learning-routes-title) · [짧은 기술 글 읽기](https://sungeuns.github.io/foundation-model-engineering/ko/#short-reads)
+
+교재에서 `/`를 눌러 `GPU 메모리 부족`이나 `가중치 편집`을 검색해 보세요. 소제목 옆 `#`을 누르면 해당 설명의 링크를 복사하거나 절 번호를 눌러 핵심 설명으로 돌아갈 수 있습니다.
+
 **LLM이 자기 가중치를 직접 고칠 수 있을까요?** [브라우저에서 답 하나를 바꿔 보세요.](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-19/mechanistic-interpretability/#weight-edit-lab) 이웃의 두 점수를 유지하면 대조군에는 어떤 일이 생길까요? [SELFWRITE·WeightCode·SEAL 비교](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-19/mechanistic-interpretability/#selfwrite)와 [Python 실습](public/labs/weight_edit.py)으로 확인할 수 있습니다.
 
 처음이라면 [종이 한 장으로 서빙 장애를 진단해 보세요](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-1/learning-path-and-mastery/#first-study-session). 프롬프트 길이를 두 배로 늘리고, 어텐션에 걸린 시간을 계산한 뒤, 동시에 받을 수 있는 요청 수를 정합니다. 짧은 Python 실험을 원한다면 [청크 경계에서 어떤 값이 사라지는지](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-20/mamba-and-s6/#chunk-boundary-state) 따라가 보세요. 저장소에서 `python3 public/labs/chunk_state.py`로 재현할 수 있습니다(Python 3.10 이상, 표준 라이브러리).

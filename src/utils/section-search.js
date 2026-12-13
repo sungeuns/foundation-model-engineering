@@ -78,6 +78,18 @@ export function searchableText(text) {
   return text === expanded ? normalized : normalized + ' ' + normalizeSearchText(expanded);
 }
 
+// Expand complete queries only. The target phrases are drawn from lesson headings.
+// Keep the reader's own words too, so newly added exact matches still rank first.
+const topicQueries = [
+  ['selfwrite', 'weight edit', 'weight editing', 'model editing', '가중치 편집', '가중치 수정', '자기 가중치', 'write its own weights', 'rank one edit'],
+  ['oom', 'gpu oom', 'out of memory', 'gpu 메모리 부족', '메모리 부족', 'kv cache calculator', 'kv 캐시 계산기'],
+  ['first token latency', '첫 토큰 지연', 'ttft', 'time to first token'],
+  ['rag 오답', 'rag 실패', 'rag failure', 'wrong rag answer', 'rag locate the failure', 'rag 실패 위치'],
+  ['flash attention', 'flashattention', '플래시 어텐션'],
+  ['lora', '로라', 'low rank adaptation'],
+  ['hallucination', '환각', '할루시네이션', 'faithfulness truth uncertainty', '충실성 사실성 불확실성'],
+];
+
 export function searchPhrases(query) {
   const phrase = normalizeSearchText(query);
   if (!phrase) return [];
@@ -89,6 +101,8 @@ export function searchPhrases(query) {
     translations.add(variant.replace(/(kv (?:cache|캐시)) calculator(?= |$)/gu, '$1 계산기'));
     translations.add(variant.replace(/(kv (?:cache|캐시)) 계산기(?= |$)/gu, '$1 calculator'));
   }
+  const topic = topicQueries.find(group => group.includes(phrase));
+  if (topic) for (const synonym of topic) translations.add(synonym);
   return [...translations];
 }
 

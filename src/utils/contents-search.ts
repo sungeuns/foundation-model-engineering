@@ -4,13 +4,17 @@ export function setupContentsSearch(sidebar: HTMLElement, closeDrawer: () => voi
   const input = sidebar.querySelector<HTMLInputElement>('#chapterSearch')!;
   const status = sidebar.querySelector<HTMLElement>('#searchStatus')!;
   const panel = sidebar.querySelector<HTMLElement>('#sectionResults')!;
+  const more = panel.querySelector<HTMLButtonElement>('#showMore')!;
+  const pageSize = 10;
+  let limit = pageSize;
   const list = panel.querySelector('ul')!;
   const contents = sidebar.querySelector<HTMLElement>('#contentsLinks')!;
   const currentChapter = contents.querySelector<HTMLElement>('a[aria-current="page"]');
-  const groups = [...sidebar.querySelectorAll<HTMLElement>('.chapter-group')].map(group => ({
-    group,
+  const parts = [...contents.querySelectorAll<HTMLElement>('.chapter-part')];
+  const groups = [...sidebar.querySelectorAll<HTMLDetailsElement>('.chapter-group')].map(group => ({
+    group, wasOpen: group.open,
     links: [...group.querySelectorAll<HTMLAnchorElement>('li a')].map(link => ({
-      link, text: searchableText(link.dataset.search || ''),
+      link, text: searchableText([link.dataset.search, link.dataset.summary].join(' ')),
     })),
   }));
   const paths = new Set(groups.flatMap(({ links }) => links.map(({ link }) => link.pathname)));
@@ -21,7 +25,9 @@ export function setupContentsSearch(sidebar: HTMLElement, closeDrawer: () => voi
   let index: ReturnType<typeof readSectionIndex> | undefined;
   let loading = false;
   let failed = false;
-  let chapterCount = 0;
+  let lessonCount = 0;
+  let filtering = false;
+  let previousScroll = 0;
 
   function renderSections() {
     const query = input.value.trim();
@@ -33,7 +39,8 @@ export function setupContentsSearch(sidebar: HTMLElement, closeDrawer: () => voi
       return;
     }
 
-    const { total, matches } = findSections(index || [], query);
+    const { total, matches } = findSections(index || [], query, limit);
+    more.hidden = total <= matches.length;
     if (matches.length) {
       const items = matches.map(match => {
         const li = document.createElement('li');
@@ -50,14 +57,14 @@ export function setupContentsSearch(sidebar: HTMLElement, closeDrawer: () => voi
       panel.hidden = false;
     }
 
-    const chapters = ko ? `장 ${chapterCount}개` : `${chapterCount} chapter${chapterCount === 1 ? '' : 's'}`;
-    if (loading) status.textContent = ko ? `${chapters} · 절과 글 검색 중…` : `${chapters} · Searching sections and articles…`;
-    else if (failed) status.textContent = ko ? `${chapters} · 절과 글 목록을 불러오지 못했습니다. 다시 시도하려면 검색어를 수정하세요.` : `${chapters} · Sections and articles unavailable. Edit the query to retry.`;
-    else if (!chapterCount && !total) status.textContent = ko ? '검색 결과가 없습니다.' : 'No matches.';
+    const lessons = ko ? `관련 절 ${lessonCount}개` : `${lessonCount} lesson${lessonCount === 1 ? '' : 's'}`;
+    if (loading) status.textContent = ko ? `${lessons} · 소제목과 글 검색 중…` : `${lessons} · Searching sections and articles…`;
+    else if (failed) status.textContent = ko ? `${lessons} · 소제목과 글 목록을 불러오지 못했습니다. 다시 시도하려면 검색어를 수정하세요.` : `${lessons} · Sections and articles unavailable. Edit the query to retry.`;
+    else if (!lessonCount && !total) status.textContent = ko ? '검색 결과가 없습니다.' : 'No matches.';
     else {
-      const sections = ko ? `관련 절·글 ${total}개` : `${total} matching ${total === 1 ? 'section or article' : 'sections or articles'}`;
+      const sections = ko ? `소제목·글 ${total}개` : `${total} matching ${total === 1 ? 'section or article' : 'sections or articles'}`;
       const capped = total > matches.length ? (ko ? ` (상위 ${matches.length}개 표시)` : ` (showing ${matches.length})`) : '';
-      status.textContent = `${chapters} · ${sections}${capped}`;
+      status.textContent = `${lessons} · ${sections}${capped}`;
     }
   }
 
@@ -89,22 +96,46 @@ export function setupContentsSearch(sidebar: HTMLElement, closeDrawer: () => voi
   function search() {
     const query = input.value.trim();
     const termSets = termPatterns(searchPhrases(query));
-    chapterCount = 0;
-    for (const { group, links } of groups) {
+    limit = pageSize;
+    if (query && !filtering) {
+      previousScroll = contents.scrollTop;
+      for (const item of groups) item.wasOpen = item.group.open;
+    }
+    lessonCount = 0;
+    for (const { group, links, wasOpen } of groups) {
       let visible = 0;
       for (const { link, text } of links) {
         const matches = !query || termSets.some(terms => terms.every(term => term.test(text)));
         link.parentElement!.hidden = !matches;
+        // Set the preview only on matching lessons, leaving the static
+        // navigation and the accessible link name compact when browsing.
+        const preview = link.nextElementSibling;
+        if (matches && query && !preview) {
+          const summary = document.createElement('small');
+          summary.textContent = link.dataset.summary || '';
+          link.after(summary);
+        } else if (!matches || !query) preview?.remove();
         if (matches) visible++;
       }
       group.hidden = !visible;
-      chapterCount += visible;
+      if (query) group.open = !!visible;
+      else if (filtering) group.open = wasOpen;
+      lessonCount += visible;
     }
+    for (const part of parts) part.hidden = !part.querySelector('.chapter-group:not([hidden])');
     if (query && !index && !loading) void loadIndex();
     renderSections();
-    positionChapterList(query);
+    if (!query && filtering) contents.scrollTop = previousScroll;
+    else positionChapterList(query);
+    filtering = !!query;
   }
 
+  more.addEventListener('click', () => {
+    const firstNew = list.children.length;
+    limit += pageSize;
+    renderSections();
+    list.children[firstNew]?.querySelector('a')?.focus();
+  });
   input.addEventListener('input', search);
   sidebar.querySelector<HTMLElement>('#contentsSearch')!.hidden = false;
   positionChapterList(input.value.trim());
