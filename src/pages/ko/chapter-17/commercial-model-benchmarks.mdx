@@ -11,7 +11,42 @@ import RequestCostExample from '../../../components/chapter-17/RequestCostExampl
 
 토큰 단가가 낮은 모델로 바꿨는데, 같은 작업을 끝내기까지 도구를 두 배 더 호출한다면 비용이 줄었다고 할 수 있을까? 순위표만으로는 답할 수 없다. 평가에 쓴 설정, 과금 규칙, 과업 성공의 기준을 함께 알아야 한다.
 
-아래 45개 프로필에는 GLM-5.4, Ling-3.2-air, GPT-6.2 Astra/Sol, Gemini 4 Neon/Carbon 등이 포함된다. 제공사 정보는 2026-11-24 기준이며, GLM-5.4와 Gemini 4 Argon·Carbon은 **2026-12-09 기준** 으로 갱신했다. 모델별 날짜는 API 출시일, 가중치 공개일 또는 체크포인트 갱신일을 가리킨다. **Artificial Analysis(AA) 평가는 2026-11-25 기준이다.** 34개 프로필에서 해당 설정의 지수를 확인했고, 그중 32개는 과업당 비용과 시간도 공개돼 있다. 배포 예산을 잡을 때는 각 행에 연결된 출처에서 이용 조건과 단가를 다시 확인한다.
+먼저 **2026-12-13 기준** 으로 확인한 평가 설정 여덟 가지를 살펴본다. 아래 [49개 프로필과 탐색기](#release-record)는 제공사 기록과 **2026-11-25 기준** Artificial Analysis(AA) 평가 스냅샷을 함께 보여 준다. 두 날짜의 측정값을 섞지 않는다.
+
+<a id="december-evaluations"></a>
+
+## 12월에 다시 확인한 평가 조건과 비용
+
+AA Intelligence Index v5.0.2의 공개 프로필이다. 지수는 점수이고, 비용과 시간은 AA가 과업당 추정한 값이다. 시간에는 실제 서비스의 대기 시간이 반영되지 않는다. 추론 강도, 도구, 대체 모델 사용과 출력 예산이 다를 수 있어 같은 연산량으로 비교한 순위로 해석할 수 없다. 각 행의 링크는 이후에 갱신될 수 있다. [[137]](#ref-137)
+
+| AA 평가 대상(2026-12-13 기준) | 지수 | 달러/과업 | 분/과업 | 출처 |
+|---|---:|---:|---:|---|
+| GPT-6.3 Astra (Max) | 64 | 6.13 | 13.0 | [[147]](#ref-147) |
+| GPT-6.2 Astra (Max) | 62 | 4.00 | 17.1 | [[95]](#ref-95) |
+| Claude Fable 5.2 (Max, Default Fallback) | 65 | 26.54 | 41.9 | [[83]](#ref-83) |
+| Gemini 4 Carbon (High) | 60 | 7.76 | 27.1 | [[4]](#ref-4) |
+| GLM-5.4 (Max) | 42 | 5.08 | 13.2 | [[148]](#ref-148) |
+| Kimi K3.1 Pro | 47 | 3.68 | 41.5 | [[66]](#ref-66) |
+| Muse Ember 1.1 (Max) | 41 | 0.0773 | 8.1 | [[149]](#ref-149) |
+| Qwen4 35B A3B (Xhigh) | 25 | 0.55 | 29.4 | [[150]](#ref-150) |
+
+<a id="astra-persistent"></a>
+
+### GPT-6.3 Astra에 시간을 더 주면 항상 유리할까?
+
+**2026-12-13 기준** OpenAI는 12월 11일 `gpt-6.3-astra` 를 API에 출시하고 ChatGPT와 Codex에 순차 제공하기 시작했다. 세부 아키텍처와 학습 데이터 구성은 미공개다. 문맥은 1,050,000토큰이며 입력 922,000토큰과 출력 128,000토큰에 각각 상한이 있다. Responses API에서는 오디오를 직접 입력하고 영상은 분석 도구로 확인한다. [[141]](#ref-141) [[142]](#ref-142)
+
+두 Astra의 짧은 문맥 Standard 텍스트 단가는 백만 토큰당 일반 입력 8달러, 출력 40달러로 같다. 그런데 AA의 Max 설정에서는 과업당 비용 추정치가 2.13달러 차이 난다. 실제 입력과 캐시 적중량, 추론·답변 토큰, 재시도 횟수를 기록해야 차이를 설명할 수 있다. [[95]](#ref-95) [[141]](#ref-141) [[147]](#ref-147)
+
+[요금 계산 예제](#long-context-cost)의 `text_request_usd` 함수로 차이의 일부를 검산할 수 있다. AA가 두 설정에 대해 보고한 평균 출력량은 44.6K와 41K이다. 반올림한 차이 3,600토큰에 짧은 문맥의 출력 단가만 적용하면 0.144달러다. 이 가정만으로는 2.13달러를 설명하기 어렵다. 나머지를 특정 항목에 배분하려면 요청별 사용량과 적용 요율이 필요하다. [[147]](#ref-147) [[95]](#ref-95)
+
+6.3의 **지속 추론** 은 여러 번 시도하고 결과를 검증하는 Responses API 베타 모드다. 호스팅 도구 `clock` 을 포함하고 `reasoning.experimental.persistent.deadline` 을 `"24h"` 로 지정한다. 고정 강도 `reasoning.effort` 는 생략한다. 24시간은 허용 시간이다. 실제 소요 시간이나 과금 상한을 뜻하지 않는다. [[143]](#ref-143)
+
+OpenAI의 내부 KernelGen 1P에서는 Max가 60.8%, 문제당 최대 24시간을 준 지속 추론이 76.5%였다. 반면 AA의 종합 지수는 각각 64점과 63점이다. 과업과 단위가 다르다. 이 수치만으로 한 모드가 일관되게 앞선다거나 1점 차이가 유의하다고 판단할 수 없다. [[141]](#ref-141) [[137]](#ref-137)
+
+**출시 전에는 마감까지 해결한 건수를 세자.** 가상의 장애 20건을 동일한 도구와 테스트로 평가한다. 30분 안에 Max가 14건, 지속 추론이 12건을 해결했고 24시간 뒤에는 각각 14건과 17건을 해결했다고 하자. 긴 실행에서 뒤늦게 해결한 다섯 건은 야간 작업에는 유용하지만 30분 목표에는 기여하지 않는다. 시간 초과도 분모에 남기고, 실패와 재시도 비용까지 합쳐 기한 내 성공 건수로 나눈다. 같은 장애에서 승패가 바뀐 쌍도 [따로 분석한다](../experimental-design-and-uncertainty/#release-lab).
+
+**비용을 옮겨 쓰기 전에 실행 환경을 확인하자.** Meta는 12월 8일 `muse-ember-1.1` 을 공개하면서 12월 15일까지 무료로 제공하고 이후 백만 토큰당 입력 0.07달러, 출력 0.35달러를 받겠다고 발표했다. 위 표의 0.0773달러는 정가 기준 추정치다. Qwen4 행은 호스팅 환경에서 평가했다. [BF16·FP8 체크포인트의 저장 용량](/ko/chapter-4/various-llm-architectures#qwen4-storage)과 로컬 처리량은 별도로 확인한다. [[144]](#ref-144) [[149]](#ref-149) [[150]](#ref-150)
 
 ## 1. 숫자가 무엇을 측정하는지 먼저 확인하기
 
@@ -23,12 +58,20 @@ Artificial Analysis(AA)는 2026년 11월 24일 **v5.0.2** 를 발표했다. Term
 
 각 점은 모델에 **추론 강도와 평가 시스템을 결합한 결과** 다. Fallback, 도구, scaffold, 토큰 예산, 샘플링, 채점기가 결과에 영향을 준다. 동일한 연산량을 쓴 실험이 아니다. 지수는 정확도 백분율이 아니고, 문맥 한도는 검색 정확도가 아니다. “미공개”는 해당 리비전과 평가 방식에 대응하는 값을 이 자료에서 확인하지 못했다는 뜻이며, 0이라는 뜻이 아니다.
 
+<a id="release-record"></a>
+
 ## 2. 공개 상태와 평가 기록
+
+제공사 정보는 2026-11-24, GLM-5.4와 Gemini 4 Argon·Carbon은 2026-12-09, 아래 첫 네 행은 2026-12-13 기준이다. 날짜는 출시 또는 체크포인트 갱신일이다. **이 표와 탐색기의 AA 값은 2026-11-25 기준** 이다. 지수는 34건, 비용과 시간은 32건을 확인했다. 당시 자료에 없던 12월 모델은 미공개로 표시한다. 실제 예산을 정할 때는 행별 출처를 다시 확인한다.
 
 모델 이름을 누르면 해당 행으로 바로 연결된다. **AA 과업당 시간** 은 벤치마크 과업 하나에 드는 추론 시간 추정치다. AA는 하위 평가별로 과업당 출력 토큰 수를 출력 속도로 나누고, 지수에서 그 평가가 차지하는 비중을 반영해 가중 평균을 구한다. [[137]](#ref-137)
 
 | 모델 | 출시 / 리비전 기준일 | 제공사 공개 상태 | AA 추론 설정 | 지수 | $/AA 과업 | 분/AA 과업 | 출처 |
 |---|---|---|---|---:|---:|---:|---|
+| <a id="model-gpt-63-astra" href="#model-gpt-63-astra">GPT-6.3 Astra</a> | 2026-12-11 | 호스팅 API, ChatGPT·Codex 순차 제공 | 미공개 | 미공개 | 미공개 | 미공개 | [[141]](#ref-141) [[142]](#ref-142) [[143]](#ref-143) |
+| <a id="model-muse-ember-11" href="#model-muse-ember-11">Muse Ember 1.1</a> | 2026-12-08 | Meta Model API·Muse Code | 미공개 | 미공개 | 미공개 | 미공개 | [[144]](#ref-144) |
+| <a id="model-qwen4-35b-a3b" href="#model-qwen4-35b-a3b">Qwen4-35B-A3B</a> | 2026-12-07 | 가중치 공개(BF16) | 미공개 | 미공개 | 미공개 | 미공개 | [[145]](#ref-145) |
+| <a id="model-qwen4-35b-a3b-fp8" href="#model-qwen4-35b-a3b-fp8">Qwen4-35B-A3B-FP8</a> | 2026-12-07 | 가중치 공개(FP8) | 미공개 | 미공개 | 미공개 | 미공개 | [[146]](#ref-146) |
 | <a id="model-glm-54" href="#model-glm-54">GLM-5.4</a> | 2026-11-23 | 호스팅 종량제 API·Coding Plan | 미공개 | 미공개 | 미공개 | 미공개 | [[5]](#ref-5) [[7]](#ref-7) [[139]](#ref-139) |
 | <a id="model-ling-32-air" href="#model-ling-32-air">Ling-3.2-air</a> | 2026-11-23 | 가중치 공개 | 추론형·강도 미공개 | 23 | 미공개 | 미공개 | [[112]](#ref-112) [[113]](#ref-113) [[114]](#ref-114) |
 | <a id="model-inkling-2-mini" href="#model-inkling-2-mini">Inkling 2 Mini</a> | 2026-11-20 | 가중치 공개 | 추론형·강도 미공개 | 20 | 0.59 | 13.6 | [[108]](#ref-108) [[109]](#ref-109) |
@@ -77,7 +120,7 @@ Artificial Analysis(AA)는 2026년 11월 24일 **v5.0.2** 를 발표했다. Term
 
 **과업당 비용과 토큰 단가는 확인 날짜가 다르다.** AA의 11월 비용 추정치는 평가에 쓴 토큰 수와 당시 단가, 캐시 적중률 가정으로 계산한 값이다. 2026-12-09 기준 Google의 Argon·Carbon Standard 요금은 모두 100만 토큰당 입력 4달러, 출력 20달러다. Google은 12월 15일부터 Argon API 요청을 Carbon으로 보낼 예정이다. 전환 후 같은 ID로 평가를 반복할 때는 실제 응답 모델을 기록하고 결과를 다시 채점한다. 이전 점수는 Argon에서 측정한 값이다. [[2]](#ref-2) [[3]](#ref-3) [[35]](#ref-35) [[98]](#ref-98)
 
-빈값 중에는 의도적으로 남긴 항목이 있다. 9월 DeepSeek 항목과 Bolt 74B에는 현재 지수의 대응 관계를 확인하지 못했다. Ling 3.1 Flash의 평가 대상인 1019 변형도 표의 체크포인트와 같다고 확인되지 않았다. Agnes 공개 설정은 262,144 토큰이지만 AA의 호스팅 프로필은 다른 문맥 조건을 제시하므로, 그 점수를 로컬 아티팩트에 옮기지 않았다. GLM-5.4에는 이 스냅샷에서 확인한 AA 측정값이 없다. Wonder Full은 지수는 있지만 검증된 공개 API 과업 비용은 없다.
+빈값 중에는 의도적으로 남긴 항목이 있다. 9월 DeepSeek 항목과 Bolt 74B에는 현재 지수의 대응 관계를 확인하지 못했다. Ling 3.1 Flash의 평가 대상인 1019 변형도 표의 체크포인트와 같다고 확인되지 않았다. Agnes 공개 설정은 262,144 토큰이지만 AA의 호스팅 프로필은 다른 문맥 조건을 제시하므로, 그 점수를 로컬 아티팩트에 옮기지 않았다. GLM-5.4의 위 평가값은 11월 스냅샷 이후에 확인했다. Wonder Full은 지수는 있지만 검증된 공개 API 과업 비용은 없다.
 
 ## 3. 최근 공개에서 달라진 점
 
@@ -155,7 +198,7 @@ InclusionAI는 11월 23일 가중치를 MIT 라이선스로 공개했다. 모델
 
 ### 가중치 공개만으로 호스팅·로컬 실행의 동등성을 알 수는 없다
 
-Alibaba는 11월 11일 Token Plan 프리뷰에 이어 11월 16일 **Qwen4-Max** 를 QwenCloud의 API와 Token Plan, QwenWork, QwenStudio에서 정식 제공한다고 발표했다. 가중치 공개 계획은 Qwen4 계열의 더 작은 모델에 관한 것이다. [[14]](#ref-14) [[130]](#ref-130)
+Alibaba는 11월 11일 Token Plan 프리뷰에 이어 11월 16일 **Qwen4-Max** 를 QwenCloud의 API와 Token Plan, QwenWork, QwenStudio에서 정식 제공한다고 발표했다. 2026-12-13 기준 소형 Qwen4-35B-A3B와 FP8판의 가중치가 공개됐다. 12월 7일 MTP를 갱신한 이 두 체크포인트와 Max는 구분해야 한다. [[145]](#ref-145) [[146]](#ref-146) [[14]](#ref-14) [[130]](#ref-130)
 
 **전환 일정(2026-11-25 확인).** Alibaba는 싱가포르 Token Plan에서 `qwen4-max-preview`의 제공을 11월 25일 오전 10시(UTC+8), 한국 시각 오전 11시에 끝낼 계획이라고 공지했다. 정식 모델 ID는 `qwen4-max`다. 야간 평가 작업에서 ID를 바꾸고 프롬프트를 배치로 제출한다고 해보자. Model Studio 문서에 따르면 정식 모델의 배치 추론은 베이징 리전에서 지원하고 싱가포르 리전에서는 지원하지 않는다. 평가를 다시 실행할 때는 모델 ID와 함께 리전과 요청 방식도 기록해야 한다. [[134]](#ref-134) [[135]](#ref-135)
 
@@ -253,7 +296,7 @@ Sol 요청 두 건에 입력 544,000토큰과 과금 대상 출력 20,000토큰�
 </details>
 
 <details>
-<summary>Quiz 6: Astra의 두 추론 강도에서 지수가 모두 62점이다. 과업당 8.1분이라는 값으로 문의의 95%를 10분 안에 해결한다고 약속할 수 있을까?</summary>
+<summary>Quiz 6: GPT-6.2 Astra의 두 추론 강도에서 지수가 모두 62점이다. 과업당 8.1분이라는 값으로 문의의 95%를 10분 안에 해결한다고 약속할 수 있을까?</summary>
 *8.1분은 xhigh에서 AA 과업 하나에 드는 추론 시간 추정치다. 95백분위수는 실제 고객 문의 중 오래 걸리는 사례에 좌우된다. 대기와 도구 호출, 재시도를 포함한 문의별 완료 시간을 재고, 두 강도의 95백분위수와 정확히 해결한 비율을 비교해야 한다.*
 </details>
 
@@ -399,3 +442,13 @@ Sol 요청 두 건에 입력 544,000토큰과 과금 대상 출력 20,000토큰�
 138. <a id="ref-138"></a>[OpenAI, GPT-6.2 이관 안내의 API 요청 필드와 모델 매개변수](https://developers.openai.com/api/docs/guides/latest-model#gpt-6.2-astra-update-api-and-model-parameters).
 139. <a id="ref-139"></a>Z.ai. [GLM-5.4 model API](https://docs.z.ai/guides/llm/glm-5.4).
 140. <a id="ref-140"></a>Z.ai. [Public checkpoint catalog](https://huggingface.co/zai-org/models?search=GLM-5.4).
+141. <a id="ref-141"></a>[OpenAI, GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/).
+142. <a id="ref-142"></a>[OpenAI, GPT-6.3 Astra API](https://developers.openai.com/api/docs/models/gpt-6.3-astra).
+143. <a id="ref-143"></a>[OpenAI, Persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning).
+144. <a id="ref-144"></a>[Meta, Muse Ember 1.1](https://research.meta.ai/blog/muse-ember-1-1).
+145. <a id="ref-145"></a>[Qwen, Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B).
+146. <a id="ref-146"></a>[Qwen, Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8).
+147. <a id="ref-147"></a>[Artificial Analysis, GPT-6.3 Astra](https://artificialanalysis.ai/models/gpt-6-3-astra).
+148. <a id="ref-148"></a>[Artificial Analysis, GLM-5.4](https://artificialanalysis.ai/models/glm-5-4).
+149. <a id="ref-149"></a>[Artificial Analysis, Muse Ember 1.1](https://artificialanalysis.ai/models/muse-ember-1-1).
+150. <a id="ref-150"></a>[Artificial Analysis, Qwen4 35B A3B](https://artificialanalysis.ai/models/qwen4-35b-a3b).

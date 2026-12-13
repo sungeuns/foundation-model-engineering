@@ -11,7 +11,42 @@ import RequestCostExample from '../../components/chapter-17/RequestCostExample.a
 
 Suppose a model is cheaper per token but takes twice as many tool turns to finish your task. Has your system become cheaper? A leaderboard cannot answer that by itself. You need the evaluated configuration, the billing rules and a definition of a successful task.
 
-This static snapshot covers 45 profiles, including GLM-5.4, Ling-3.2-air, GPT-6.2 Astra/Sol and Gemini 4 Neon/Carbon. Provider information is as of 2026-11-24, with GLM-5.4, Gemini 4 Argon and Carbon updated **as of 2026-12-09**. Each release date identifies an API launch, publication of weights or checkpoint revision. **Artificial Analysis (AA) evaluations as of 2026-11-25.** We matched 34 profiles to an index score. For 32 of those, AA also published a cost and a time per task. Before budgeting a deployment, use the linked sources in each row to reverify access and pricing.
+Start with eight evaluated configurations checked **as of 2026-12-13**. The [49 profiles and explorer](#release-record) below pair provider records with a separate **static snapshot of Artificial Analysis (AA) evaluations as of 2026-11-25**. Keep the two measurement dates separate.
+
+<a id="december-evaluations"></a>
+
+## December evaluation settings and costs
+
+These are public AA Intelligence Index v5.0.2 profiles. The index is in points. Cost and inference time are AA estimates per task. Time excludes your service queue. Effort, tools, fallback and output budgets can differ, so these rows cannot establish an equal-compute ranking. The linked profiles can change after this reading. [[137]](#ref-137)
+
+| AA system as of 2026-12-13 | Index | USD/task | Minutes/task | Source |
+|---|---:|---:|---:|---|
+| GPT-6.3 Astra (Max) | 64 | 6.13 | 13.0 | [[147]](#ref-147) |
+| GPT-6.2 Astra (Max) | 62 | 4.00 | 17.1 | [[95]](#ref-95) |
+| Claude Fable 5.2 (Max, Default Fallback) | 65 | 26.54 | 41.9 | [[83]](#ref-83) |
+| Gemini 4 Carbon (High) | 60 | 7.76 | 27.1 | [[4]](#ref-4) |
+| GLM-5.4 (Max) | 42 | 5.08 | 13.2 | [[148]](#ref-148) |
+| Kimi K3.1 Pro | 47 | 3.68 | 41.5 | [[66]](#ref-66) |
+| Muse Ember 1.1 (Max) | 41 | 0.0773 | 8.1 | [[149]](#ref-149) |
+| Qwen4 35B A3B (Xhigh) | 25 | 0.55 | 29.4 | [[150]](#ref-150) |
+
+<a id="astra-persistent"></a>
+
+### Does giving GPT-6.3 Astra more time always help?
+
+**As of 2026-12-13.** OpenAI released `gpt-6.3-astra` through its API on December 11 and began rolling it out in ChatGPT and Codex. Detailed architecture and training mixture remain undisclosed. The 1,050,000-token window caps input at 922,000 and output at 128,000. The Responses API accepts audio directly and uses a tool to inspect video. [[141]](#ref-141) [[142]](#ref-142)
+
+The two Astra versions share Standard short-context text rates of USD 8 per million ordinary input tokens and USD 40 per million output tokens. Yet the two Max profiles differ by USD 2.13 per AA task. To explain a gap like this, record actual input and cache hits, reasoning and answer tokens, and retries. [[95]](#ref-95) [[141]](#ref-141) [[147]](#ref-147)
+
+Use `text_request_usd` in the [pricing example](#long-context-cost) to check one possible explanation. AA reports average output volumes of 44.6K and 41K tokens for these settings. At the short-context output rate alone, the rounded difference of 3,600 tokens would cost USD 0.144. That assumption explains little of the USD 2.13 gap. Attributing the rest requires per-request usage and applicable tiers. [[147]](#ref-147) [[95]](#ref-95)
+
+For 6.3, **persistent reasoning** is a Responses API beta mode for repeated attempts and verification. Include the hosted `clock` tool, set `reasoning.experimental.persistent.deadline` to `"24h"` and omit the fixed `reasoning.effort` field. The deadline is a time allowance. It guarantees neither a particular runtime nor a spending limit. [[143]](#ref-143)
+
+OpenAI reports 60.8% at Max and 76.5% with up to 24 hours in persistent mode on its internal KernelGen 1P evaluation. AA's broader index shows 64 and 63 points respectively. The tasks and units differ. These readings establish neither a universal advantage nor the significance of a one-point difference. [[141]](#ref-141) [[137]](#ref-137)
+
+**Count fixes by the deadline.** On 20 hypothetical incidents with identical tools and tests, suppose Max solves 14 and persistent mode solves 12 within 30 minutes. At 24 hours the counts are 14 and 17. The five late fixes help an overnight queue but miss the 30-minute target. Keep timeouts in the denominator of the success rate. Divide all spending, including failures and retries, by on-time successes. [Check which incidents switched outcomes](../experimental-design-and-uncertainty/#release-lab) as pairs.
+
+**Check what the price buys.** Meta's December 8 announcement offered `muse-ember-1.1` free through December 15, then USD 0.07 per million input and USD 0.35 per million output tokens. AA's USD 0.0773 estimate uses list prices. The Qwen4 row describes a hosted evaluation. Measure [BF16 and FP8 checkpoint storage](/chapter-4/various-llm-architectures#qwen4-storage) and local throughput separately. [[144]](#ref-144) [[149]](#ref-149) [[150]](#ref-150)
 
 ## 1. Know What the Number Measures
 
@@ -23,12 +58,20 @@ For Gemini 4 Carbon at High reasoning effort, AA reports **65.2%** on Terminal-B
 
 Each point represents a model **plus** an effort setting and evaluation system. Fallback, tools, scaffold, token budgets, sampling and grader can all affect the result. These are not equal-compute experiments. An index is not an accuracy percentage, and a context limit is not retrieval accuracy. “Not reported” means that this record has no verified value for the mapped revision and methodology; it never means zero.
 
+<a id="release-record"></a>
+
 ## 2. Release and Evaluation Record
+
+Provider records are as of 2026-11-24, with GLM-5.4 and Gemini 4 Argon/Carbon updated as of 2026-12-09 and the first four rows as of 2026-12-13. Dates mark releases or checkpoint revisions. **This table and explorer retain AA readings as of 2026-11-25**, with 34 index scores and 32 cost/time pairs. December releases are marked “not reported” for that date. Reverify each row's terms before budgeting.
 
 Each model name links directly to its row. **Minutes per AA task** estimates inference time on the index workload. AA divides each evaluation’s output tokens per task by output speed, then weights the estimates using the index weights. [[137]](#ref-137)
 
 | Model | Release / revision milestone | Provider access | AA reasoning configuration | Index | $/AA task | Minutes/AA task | Sources |
 |---|---|---|---|---:|---:|---:|---|
+| <a id="model-gpt-63-astra" href="#model-gpt-63-astra">GPT-6.3 Astra</a> | 2026-12-11 | Hosted API, ChatGPT and Codex rollout | not reported | not reported | not reported | not reported | [[141]](#ref-141) [[142]](#ref-142) [[143]](#ref-143) |
+| <a id="model-muse-ember-11" href="#model-muse-ember-11">Muse Ember 1.1</a> | 2026-12-08 | Meta Model API and Muse Code | not reported | not reported | not reported | not reported | [[144]](#ref-144) |
+| <a id="model-qwen4-35b-a3b" href="#model-qwen4-35b-a3b">Qwen4-35B-A3B</a> | 2026-12-07 | released/open-weight (BF16) | not reported | not reported | not reported | not reported | [[145]](#ref-145) |
+| <a id="model-qwen4-35b-a3b-fp8" href="#model-qwen4-35b-a3b-fp8">Qwen4-35B-A3B-FP8</a> | 2026-12-07 | released/open-weight (FP8) | not reported | not reported | not reported | not reported | [[146]](#ref-146) |
 | <a id="model-glm-54" href="#model-glm-54">GLM-5.4</a> | 2026-11-23 | Hosted API and Coding Plan | not reported | not reported | not reported | not reported | [[5]](#ref-5) [[7]](#ref-7) [[139]](#ref-139) |
 | <a id="model-ling-32-air" href="#model-ling-32-air">Ling-3.2-air</a> | 2026-11-23 | released/open-weight | reasoning; effort not reported | 23 | not reported | not reported | [[112]](#ref-112) [[113]](#ref-113) [[114]](#ref-114) |
 | <a id="model-inkling-2-mini" href="#model-inkling-2-mini">Inkling 2 Mini</a> | 2026-11-20 | released/open-weight | reasoning; effort not reported | 20 | 0.59 | 13.6 | [[108]](#ref-108) [[109]](#ref-109) |
@@ -77,7 +120,7 @@ Each model name links directly to its row. **Minutes per AA task** estimates inf
 
 **Cost per task and token rates have separate dates.** AA’s November cost estimates use benchmark token counts, prices and assumed cache hits. As of 2026-12-09, Google lists USD 4 per million input tokens and USD 20 per million output tokens at Standard rates for both Argon and Carbon. Google schedules Argon API requests to route to Carbon on December 15. If you replay an Argon evaluation after the redirect, record which model served the request and evaluate the outputs again. The old score belongs to Argon. [[2]](#ref-2) [[3]](#ref-3) [[35]](#ref-35) [[98]](#ref-98)
 
-Several gaps are deliberate. The September DeepSeek entry and Bolt 74B lack a verified current index here. Ling 3.1 Flash's evaluated 1019 variant is not established as the listed checkpoint. Agnes's public configuration specifies 262,144 tokens, while the hosted AA profile advertises a different context contract; that score is not transferred to the local artifact. GLM-5.4 has no verified matching AA measurement in this snapshot. Wonder Full has an index but no verified public API task cost.
+Several gaps are deliberate. The September DeepSeek entry and Bolt 74B lack a verified current index here. Ling 3.1 Flash's evaluated 1019 variant is not established as the listed checkpoint. Agnes's public configuration specifies 262,144 tokens, while the hosted AA profile advertises a different context contract; that score is not transferred to the local artifact. The November snapshot predates the GLM-5.4 reading above. Wonder Full has an index but no verified public API task cost.
 
 ## 3. What the Latest Releases Change
 
@@ -155,7 +198,7 @@ InclusionAI released the MIT-licensed weights on November 23. The model card rep
 
 ### Public weights do not settle serving equivalence
 
-**Qwen4-Max** launched on November 16 through QwenCloud (API and Token Plan), QwenWork and QwenStudio, following the November 11 Token Plan preview. Alibaba announced plans to release weights for smaller Qwen4 models. [[14]](#ref-14) [[130]](#ref-130)
+**Qwen4-Max** launched on November 16 through QwenCloud (API and Token Plan), QwenWork and QwenStudio, following the November 11 Token Plan preview. As of 2026-12-13, the smaller Qwen4-35B-A3B and FP8 checkpoints are public. Their December 7 MTP revision does not release Max weights. [[145]](#ref-145) [[146]](#ref-146) [[14]](#ref-14) [[130]](#ref-130)
 
 **Migration note, as of 2026-11-25.** For the Token Plan served from Singapore, Alibaba scheduled the end of `qwen4-max-preview` for November 25 at 10:00 UTC+8 (11:00 in Seoul). The production model ID is `qwen4-max`. Suppose an overnight evaluation switches to that ID and submits its prompts as a batch. Model Studio lists batch inference for the production model in Beijing and marks it unsupported in Singapore. Record the model ID, region and request mode when you rerun the evaluation. [[134]](#ref-134) [[135]](#ref-135)
 
@@ -253,7 +296,7 @@ Keep weights or API revision, tokenizer/template, quantization, runtime, generat
 </details>
 
 <details>
-<summary>Quiz 6: Both Astra effort settings score 62. Can a team use the 8.1-minute figure to promise a ten-minute p95?</summary>
+<summary>Quiz 6: Both GPT-6.2 Astra effort settings score 62. Can a team use the 8.1-minute figure to promise a ten-minute p95?</summary>
 *The 8.1 minutes is an estimate for an AA task at xhigh. The team needs the time by which 95% of its own tickets finish. Time each ticket through queues, tools and retries, then compare the p95 and the fraction resolved correctly at each effort.*
 </details>
 
@@ -399,3 +442,13 @@ Keep weights or API revision, tokenizer/template, quantization, runtime, generat
 138. <a id="ref-138"></a>[OpenAI, GPT-6.2 migration guide, API and model parameters](https://developers.openai.com/api/docs/guides/latest-model#gpt-6.2-astra-update-api-and-model-parameters).
 139. <a id="ref-139"></a>Z.ai. [GLM-5.4 model API](https://docs.z.ai/guides/llm/glm-5.4).
 140. <a id="ref-140"></a>Z.ai. [Public checkpoint catalog](https://huggingface.co/zai-org/models?search=GLM-5.4).
+141. <a id="ref-141"></a>[OpenAI, GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/).
+142. <a id="ref-142"></a>[OpenAI, GPT-6.3 Astra API](https://developers.openai.com/api/docs/models/gpt-6.3-astra).
+143. <a id="ref-143"></a>[OpenAI, Persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning).
+144. <a id="ref-144"></a>[Meta, Muse Ember 1.1](https://research.meta.ai/blog/muse-ember-1-1).
+145. <a id="ref-145"></a>[Qwen, Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B).
+146. <a id="ref-146"></a>[Qwen, Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8).
+147. <a id="ref-147"></a>[Artificial Analysis, GPT-6.3 Astra](https://artificialanalysis.ai/models/gpt-6-3-astra).
+148. <a id="ref-148"></a>[Artificial Analysis, GLM-5.4](https://artificialanalysis.ai/models/glm-5-4).
+149. <a id="ref-149"></a>[Artificial Analysis, Muse Ember 1.1](https://artificialanalysis.ai/models/muse-ember-1-1).
+150. <a id="ref-150"></a>[Artificial Analysis, Qwen4 35B A3B](https://artificialanalysis.ai/models/qwen4-35b-a3b).

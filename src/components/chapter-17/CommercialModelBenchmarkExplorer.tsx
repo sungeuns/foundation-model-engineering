@@ -54,7 +54,7 @@ const metricLabels: Record<Locale, Record<MetricKey, string>> = {
 
 const labels = {
   en: {
-    title: 'Commercial Model Benchmark Map',
+    title: 'Commercial and Open-Weight Model Map',
     subtitle:
       'Compare the time and cost of an Artificial Analysis (AA) task at each model’s published reasoning setting. Select a point to see its source and conditions.',
     dates: `Provider records as of ${snapshot.asOf}, selected updates as of ${snapshot.providerUpdateAsOf} · AA evaluations as of ${snapshot.evaluationAsOf}`,
@@ -85,7 +85,7 @@ const labels = {
       'AA estimates minutes per task from output token counts and endpoint speeds, weighted by evaluation. Measure end-to-end latency on your own requests. AA estimates cost from benchmark token usage, prices and cache-hit assumptions. Points require a reported value on both axes.',
   },
   ko: {
-    title: '상용 모델 비교 지도',
+    title: '상용·오픈 웨이트 모델 비교 지도',
     subtitle:
       '각 모델의 공개된 추론 설정에서 Artificial Analysis(AA) 과업 하나에 걸린 시간과 비용을 비교해 보세요. 점을 선택하면 해당 평가의 출처와 조건을 볼 수 있습니다.',
     dates: `제공사 정보 ${snapshot.asOf} 기준, 일부 모델 갱신일 ${snapshot.providerUpdateAsOf} · AA 평가 기준일 ${snapshot.evaluationAsOf}`,
@@ -268,7 +268,7 @@ export default function CommercialModelBenchmarkExplorer({ locale = 'en' }: { lo
         <div>
           <h3>{text.title}</h3>
           <p>{text.dates} · {snapshot.methodology}</p>
-          <p>{text.subtitle}</p>
+          <p>{text.subtitle} <a href="#december-evaluations">{locale === 'ko' ? '12월 평가표 보기' : 'See December evaluations'}</a></p>
           <noscript><p>{text.staticHint}</p></noscript>
         </div>
         <div className="commercial-benchmark-controls" aria-label={text.controlAria}>
@@ -396,7 +396,7 @@ export default function CommercialModelBenchmarkExplorer({ locale = 'en' }: { lo
             {selected.evaluationMethodology && <> · {selected.evaluationMethodology} · {formatSetting(selected.setting, locale)}</>}
             {selected.releaseStatus ? ` · ${releaseStatusLabels[locale][selected.releaseStatus]}` : ''}
           </p>
-          {!selected.evaluationMethodology && <p className="commercial-note">{locale === 'ko' ? '이 항목에 대응하는 AA 평가값을 확인하지 못했습니다.' : 'No matched AA evaluation is verified for this entry.'}</p>}
+          {!selected.evaluationMethodology && <p className="commercial-note">{locale === 'ko' ? '이 시점의 AA 자료에는 대응하는 평가값이 없습니다.' : 'No matching AA reading in this snapshot.'}</p>}
           <p className="commercial-note">{locale === 'ko' ? selected.accessKo : selected.access}</p>
           <div className="commercial-detail-grid">
             <div>
@@ -462,7 +462,7 @@ export default function CommercialModelBenchmarkExplorer({ locale = 'en' }: { lo
             >
               <span>{row.release}</span>
               <strong>{row.model}</strong>
-              <em>{row.evaluationMethodology ? formatSetting(row.setting, locale) : (locale === 'ko' ? 'AA 평가 미확인' : 'AA evaluation not verified')}</em>
+              <em>{row.evaluationMethodology ? formatSetting(row.setting, locale) : (locale === 'ko' ? '해당 시점 AA 값 없음' : 'No AA entry at cutoff')}</em>
             </button>
           ))}
         </div>

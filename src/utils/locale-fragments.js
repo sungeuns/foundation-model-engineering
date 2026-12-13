@@ -23,7 +23,7 @@ const lessonFragments = {
   '/chapter-4/encoder-only': ['mlm-target-example'],
   '/chapter-4/decoder-only': ['shifted-target-example'],
   '/chapter-4/encoder-decoder': ['cross-attention-example'],
-  '/chapter-4/various-llm-architectures': ['glm-54-layer-reuse', 'glm-54-cache-positions', 'mla-cache-example', 'variable-loop-checkpoint', 'loop-cache-storage'],
+  '/chapter-4/various-llm-architectures': ['qwen4-storage', 'glm-54-layer-reuse', 'glm-54-cache-positions', 'mla-cache-example', 'variable-loop-checkpoint', 'loop-cache-storage'],
   '/chapter-4/hybrid-prefix-lm': ['prefix-mask-test'],
   '/chapter-5/sparse-vs-dense-models': ['moe-routing-lab'],
   '/chapter-5/expert-parallelism': ['expert-dispatch-lab'],
@@ -60,12 +60,12 @@ const lessonFragments = {
   '/chapter-16/decision-models-and-selective-prediction': ['calibration-drift-example'],
   '/chapter-17/elo-rating-and-leaderboards': ['elo-vote-order'],
   '/chapter-17/academic-benchmarks': ['pass-at-k-example'],
-  '/chapter-17/commercial-model-benchmarks': ['long-context-cost', 'background-completion-cost', 'prompt-cache-cost', 'ling-32-air-context', 'astra-effort-time', 'gpt-62-api-requests'],
+  '/chapter-17/commercial-model-benchmarks': ['december-evaluations', 'astra-persistent', 'release-record', 'long-context-cost', 'background-completion-cost', 'prompt-cache-cost', 'ling-32-air-context', 'astra-effort-time', 'gpt-62-api-requests'],
   '/chapter-17/production-evaluation-and-release-gates': ['release-gate-example'],
   '/chapter-17/contamination-issues': ['contamination-review-queue'],
   '/chapter-17/llm-as-a-judge': ['translation-rubric-example'],
   '/chapter-17/experimental-design-and-uncertainty': ['release-lab'],
-  '/chapter-19/mechanistic-interpretability': ['induction-copy-trace', 'induction-probe'],
+  '/chapter-19/mechanistic-interpretability': ['selfwrite', 'weight-edit-lab', 'induction-copy-trace', 'induction-probe'],
   '/chapter-19/probing-classifiers': ['probe-projection-coordinates'],
 };
 

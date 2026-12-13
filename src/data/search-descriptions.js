@@ -71,8 +71,8 @@ export const searchDescriptions = {
     ko: '벤치마크 오염을 검사할 때 재현율이 80%, 오탐률이 1%여도 검토 대상으로 표시된 문서 116쌍 중 실제 중복이 16쌍뿐인 이유를 계산합니다.',
   },
   '/chapter-17/commercial-model-benchmarks': {
-    en: 'Compare GLM-5.4 access and Ling-3.2-air weights across 45 profiles. Explore November 25 benchmark scores, costs and task times, including GPT-6.2 Astra.',
-    ko: '45개 모델의 공개 상태와 평가 조건을 비교합니다. GLM-5.4 이용 경로와 Ling-3.2-air 공개 가중치를 확인하고, 11월 25일 기준 GPT-6.2 Astra의 추론 설정별 점수와 과업 시간을 살펴보세요.',
+    en: 'Check eight December 2026 evaluations and 49 model profiles. Compare GPT-6.3 Astra Max and persistent reasoning, task costs and Qwen4 open weights.',
+    ko: '2026년 12월에 확인한 평가 설정 8개와 모델 프로필 49개를 살펴봅니다. GPT-6.3 Astra의 지속 추론과 Max, 과업당 비용, Qwen4 공개 가중치를 구분합니다.',
   },
   '/chapter-18/red-teaming': {
     en: 'Explore LLM red teaming through threat taxonomies, automated testing, multi-turn attacks, and the gap between refusal behavior and robust safety.',
@@ -91,8 +91,8 @@ export const searchDescriptions = {
     ko: '사람의 평가 역량이 갖는 한계를 출발점으로, 평가 보조·작업 분해·멀티 에이전트 비평을 활용한 확장 가능한 감독을 살펴봅니다.',
   },
   '/chapter-19/mechanistic-interpretability': {
-    en: 'Which earlier token does an induction head read? Trace a four-token example, then zero one SmolLM2 attention head and measure how its predictions change.',
-    ko: '귀납 헤드가 앞선 토큰 중 어느 자리를 읽는지 네 토큰으로 추적합니다. 실제 SmolLM2에서 헤드 하나의 출력을 껐을 때 예측이 얼마나 달라지는지 CPU 실험으로 확인하세요.',
+    en: 'Trace an induction head in SmolLM2, then try a rank-one weight edit. Compare SELFWRITE, WeightCode, SEAL and Doc-to-LoRA and test for side effects.',
+    ko: 'SmolLM2 귀납 헤드를 추적하고 랭크 1 가중치 편집을 실험합니다. SELFWRITE, WeightCode, SEAL, Doc-to-LoRA의 차이와 편집 부작용을 확인하세요.',
   },
   '/chapter-19/logit-lens-and-attention-visualization': {
     en: 'Inspect residual-stream predictions with the logit lens, compare the tuned lens, and understand the limits of interpreting attention visualizations.',
@@ -307,8 +307,8 @@ export const searchDescriptions = {
     ko: '일곱 토큰으로 접두사 언어 모델의 어텐션 마스크를 만듭니다. 각 위치에서 읽을 수 있는 토큰을 표로 확인하고 PyTorch에서 미래 토큰 누출을 검사합니다.',
   },
   '/chapter-4/various-llm-architectures': {
-    en: 'Why can a model run more layers than it stores? Explore the reused 28-layer block in GLM-5.4, sparsity, and a worked example of multi-head latent attention (MLA).',
-    ko: '가중치를 한 번 저장한 층을 두 번 실행하면 무엇이 달라질까요? GLM-5.4의 28층 블록 재사용 사례와 MLA 예제로 어텐션·희소성·연산량을 비교합니다.',
+    en: 'Audit the storage of Qwen4-35B-A3B and FP8 from two public indexes. Trace GLM-5.4 layer reuse and DeepSeek latent attention cache costs.',
+    ko: 'Qwen4-35B-A3B와 FP8판의 실제 텐서 용량을 색인으로 계산합니다. GLM-5.4의 층 재사용과 DeepSeek의 잠재 어텐션 캐시 비용도 추적합니다.',
   },
   '/chapter-5/sparse-vs-dense-models': {
     en: 'Calculate top-k mixture-of-experts (MoE) routing, then use active and total parameter counts to budget memory for dense and sparse models. Includes a CPU PyTorch example.',

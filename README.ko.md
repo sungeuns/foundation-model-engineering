@@ -4,6 +4,8 @@
 
 모델 학습부터 서빙과 평가까지 다루는 무료 한영 교재입니다. [실습과 수업 자료](https://sungeuns.github.io/foundation-model-engineering/ko/labs/)에서 예제 풀이, CPU용 노트북, 인쇄용 활동지를 골라 보세요.
 
+**LLM이 자기 가중치를 직접 고칠 수 있을까요?** [브라우저에서 답 하나를 바꿔 보세요.](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-19/mechanistic-interpretability/#weight-edit-lab) 이웃의 두 점수를 유지하면 대조군에는 어떤 일이 생길까요? [SELFWRITE·WeightCode·SEAL 비교](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-19/mechanistic-interpretability/#selfwrite)와 [Python 실습](public/labs/weight_edit.py)으로 확인할 수 있습니다.
+
 처음이라면 [종이 한 장으로 서빙 장애를 진단해 보세요](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-1/learning-path-and-mastery/#first-study-session). 프롬프트 길이를 두 배로 늘리고, 어텐션에 걸린 시간을 계산한 뒤, 동시에 받을 수 있는 요청 수를 정합니다. 짧은 Python 실험을 원한다면 [청크 경계에서 어떤 값이 사라지는지](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-20/mamba-and-s6/#chunk-boundary-state) 따라가 보세요. 저장소에서 `python3 public/labs/chunk_state.py`로 재현할 수 있습니다(Python 3.10 이상, 표준 라이브러리).
 
 **[24 GiB KV 캐시 계산기 열기](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-12/kv-cache-management/?kv=1&batch=9&sequence=8192&generated=2048&layers=80&heads=8&dimension=128&precision=2&budget=24#kv-calculator)**. 예제의 프롬프트 9개는 22.5 GiB를 차지합니다. 요청마다 2,048토큰을 더 생성한다면, 최대 길이의 캐시를 몇 개까지 동시에 담을 수 있을까요?
@@ -23,11 +25,13 @@
 | 정확한 벡터 검색인데 왜 결과가 비었을까? | [문서 여섯 개에 권한 필터 적용하기](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-14/vector-indexing-and-db-solutions/#filtered-recall) | [파이썬 표준 라이브러리 실습](public/labs/filtered_recall.py)으로 열람 가능한 두 문서를 모두 찾는 데 필요한 최소 후보 수를 구합니다. |
 | RAG 답변이 틀렸다. 어디서 근거가 사라졌을까? | [청크 ID 추적 예제](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-14/rag-failure-modes-and-operational-design/#trace-a-rag-answer) | 여섯 사례에서 잃어버린 근거를 추적한 뒤 [재순위화에 넘기는 후보 수](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-14/advanced-retrieval/#rrf-candidate-cutoff)를 바꿔 봅니다. |
 | MoE에서 같은 단어가 왜 다른 전문가를 고를까? | [Top-k 라우터 실습](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-5/sparse-vs-dense-models/#moe-routing-lab) | 앞 문맥에 따라 라우팅이 달라지는지 확인한 뒤, [CPU 프로세스 두 개에서 여섯 토큰의 왕복 경로](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-5/expert-parallelism/#expert-dispatch-lab)를 추적합니다. |
-| 새 모델은 무엇이 공개됐고, 어떤 조건에서 비교해야 할까? | [모델 비교와 공개 근거](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-17/commercial-model-benchmarks/) | 45개 모델을 비교하고 [Astra의 두 설정이 같은 62점인데 걸리는 시간은 왜 다른지](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-17/commercial-model-benchmarks/#astra-effort-time) 살펴봅니다. [Python 예제로 긴 문맥 요금](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-17/commercial-model-benchmarks/#long-context-cost)을 계산합니다. |
+| 새 모델은 무엇이 공개됐고, 어떤 조건에서 비교해야 할까? | [모델 비교와 공개 근거](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-17/commercial-model-benchmarks/) | 49개 프로필을 비교하고 [GPT-6.2 Astra의 두 설정이 같은 62점인데 걸리는 시간은 왜 다른지](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-17/commercial-model-benchmarks/#astra-effort-time) 살펴봅니다. [Python 예제로 긴 문맥 요금](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-17/commercial-model-benchmarks/#long-context-cost)을 계산합니다. |
 | 평가 점수가 올랐다면 바로 배포해도 될까? | [실험 설계와 불확실성](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-17/experimental-design-and-uncertainty/) | [평가 사례 다섯 건이 여섯 번 채점된 이유](https://sungeuns.github.io/foundation-model-engineering/ko/articles/ddp-sampler-audit/)를 추적하고, 같은 사례의 결과를 대응 비교해 배포 여부를 판단합니다. |
 | 작은 모델을 학습하고, 일부러 망가뜨린 뒤 정확히 재개할 수 있을까? | [작은 디코더 실습](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-7/tiny-decoder-lab/) | 실행 전에도 [첫 오답이 4번 반복된 예측 기록](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-7/tiny-decoder-lab/#decoder-copy-trace)을 읽고, CPU에서 재현할 수 있습니다. |
 
-GLM-5.4 이용 경로와 Gemini 4 Argon·Carbon 요금은 2026-12-09에 갱신했습니다. 나머지 제공사 정보는 2026-11-24, 벤치마크 점수와 과업당 비용·소요 시간은 2026-11-25 기준입니다. [GLM-5.4의 공개 상태](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-17/commercial-model-benchmarks/#model-glm-54), [Ling-3.2-air 공개 체크포인트의 문맥 길이](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-17/commercial-model-benchmarks/#ling-32-air-context), [GPT-6.2 Sol의 평가 조건](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-17/commercial-model-benchmarks/#model-gpt-62-sol), [GLM-5.4의 레이어 재사용 설명](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-4/various-llm-architectures/#glm-54-레이어-재사용으로-깊이와-용량을-구분하기)으로 바로 이동할 수 있습니다. 이후 바뀔 수 있는 공개 상태와 가격은 연결된 원문에서 다시 확인하세요. [작은 모델의 CPU 실험에서 토큰을 하나 더 읽었을 때 KV 저장 공간이 4,608바이트 줄어든 이유를 살펴보세요.](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-4/various-llm-architectures/#loop-cache-storage)
+[2026-12-13 기준 평가 설정 8개](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-17/commercial-model-benchmarks/#december-evaluations)와 11월 25일 탐색기 자료를 구분했습니다. [GPT-6.3 Astra의 지속 추론](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-17/commercial-model-benchmarks/#astra-persistent)을 평가하거나 [Qwen4의 가중치를 내려받지 않고 BF16·FP8 용량을 계산](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-4/various-llm-architectures/#qwen4-storage)해 보세요.
+
+[GLM-5.4의 공개 상태](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-17/commercial-model-benchmarks/#model-glm-54), [Ling-3.2-air 공개 체크포인트의 문맥 길이](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-17/commercial-model-benchmarks/#ling-32-air-context), [GPT-6.2 Sol의 평가 조건](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-17/commercial-model-benchmarks/#model-gpt-62-sol), [GLM-5.4의 레이어 재사용 설명](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-4/various-llm-architectures/#glm-54-레이어-재사용으로-깊이와-용량을-구분하기)으로 바로 이동할 수 있습니다. 이후 바뀔 수 있는 공개 상태와 가격은 연결된 원문에서 다시 확인하세요. [작은 모델의 CPU 실험에서 토큰을 하나 더 읽었을 때 KV 저장 공간이 4,608바이트 줄어든 이유를 살펴보세요.](https://sungeuns.github.io/foundation-model-engineering/ko/chapter-4/various-llm-architectures/#loop-cache-storage)
 
 ## 짧은 실습부터 시작하기
 
@@ -54,7 +58,9 @@ python public/labs/paired_release.py --scenario missing
 
 한국어판과 영문판 모두 [20개 장, 108개 절](https://sungeuns.github.io/foundation-model-engineering/ko/#book-contents)을 읽을 수 있습니다. 마지막 네 장에서 다루는 주제는 [평가(7개 절)](https://sungeuns.github.io/foundation-model-engineering/ko/#chapter-17), [안전성(4개 절)](https://sungeuns.github.io/foundation-model-engineering/ko/#chapter-18), [해석 가능성(4개 절)](https://sungeuns.github.io/foundation-model-engineering/ko/#chapter-19), [상태 공간 모델을 비롯한 새로운 아키텍처(7개 절)](https://sungeuns.github.io/foundation-model-engineering/ko/#chapter-20)입니다. 각 절에는 이해를 확인할 퀴즈와 참고문헌이 있습니다. 시점에 따라 달라지는 비교에는 기준일과 출처를 붙이고, 제공자의 발표와 독립 평가를 구분합니다.
 
-스터디에서는 [15분 검색·평가 활동지](docs/teaching/retrieval-review.ko.md)를 이용할 수 있습니다. 짝과 함께 두 문제의 분모를 먼저 구하고 풀이를 열어 비교해 보세요.
+[15분 가중치 편집 활동지](docs/teaching/weight-edit.ko.md)에서는 한 사람이 편집안을 내고 다른 사람은 반례를 찾습니다.
+
+검색 스터디에서는 [15분 검색·평가 활동지](docs/teaching/retrieval-review.ko.md)를 이용할 수 있습니다. 짝과 함께 두 문제의 분모를 먼저 구하고 풀이를 열어 비교해 보세요.
 
 ## 업데이트와 기여
 

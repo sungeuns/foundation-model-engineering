@@ -13,7 +13,7 @@ You have room for the weights, but does another pass through the same layers nee
 
 This chapter follows three design decisions through an inference request. Which earlier tokens can a layer see? Which parameters does it touch? What stays in memory after the request advances by one token?
 
-The [November 24 update](#glm-54-reusing-layers-separates-depth-from-capacity) adds GLM-5.4's shared-depth design and GPT-6.2's documented interface. Earlier dated tables remain historical snapshots.
+Read the [Qwen4 checkpoint indexes](#qwen4-storage) to budget storage, then trace the cost of running a [GLM-5.4 block twice](#glm-54-layer-reuse). Earlier dated tables remain historical snapshots.
 
 ---
 
@@ -98,7 +98,7 @@ The most useful comparison is not a product-name table. It is a **claim-boundary
 
 | Model | Public state on September 15, 2026 | Verified architectural disclosure | What is still unknown |
 | :--- | :--- | :--- | :--- |
-| GLM-5.2 | MIT-licensed weights and configuration are public | 753B MoE, 78 layers, first 3 dense layers, 256 routed + 1 shared expert, 8 routed experts per token, 1M positions, DeepSeek Sparse Attention, IndexShare, and one MTP layer [[8]](#ref-8) [[9]](#ref-9) | The complete pre-training corpus mixture and filtering recipe are not published |
+| GLM-5.2 | MIT-licensed weights and configuration are public | 753B MoE, 78 layers, first 3 dense layers, 256 routed + 1 shared expert, 8 routed experts per token, 1M positions, DeepSeek Sparse Attention, IndexShare, and one MTP layer [[8]](#ref-8) [[9]](#ref-9) [[10]](#ref-10) | The complete pre-training corpus mixture and filtering recipe are not published |
 | Kimi K3 | Released/open-weight; weights, technical report, MoonEP, FlashKDA, and AgentEnv are public [[14]](#ref-14) | 2.8T parameters, native multimodality, 1M context, Kimi Delta Attention, Attention Residuals, Stable LatentMoE, and 16-of-896 expert routing [[11]](#ref-11) [[14]](#ref-14) | The exact pre-training data mixture and complete filtering recipe remain undisclosed |
 | Qwen3.7 | Released as an agent-oriented Qwen generation | 1M-context product configuration and long-horizon agent examples are documented [[12]](#ref-12) | It is not evidence for Qwen3.8 internals |
 | Qwen3.8-2.4T-A95B (downloadable checkpoint) | Released/open-weight as Qwen3.8-2.4T-A95B [[15]](#ref-15) | Public weights and configuration establish 2.4T total parameters, 95B active parameters, 262,144 native positions, and documented context extension [[13]](#ref-13) [[15]](#ref-15) | The exact corpus mixture and complete data-filtering and post-training recipes remain undisclosed |
@@ -154,7 +154,7 @@ Rather than memorizing product names, it is more useful to compare architectures
 | Design Pressure | Common Architectural Response | What You Gain | What You Give Up |
 | :--- | :--- | :--- | :--- |
 | Long contexts | Hybrid linear attention, local attention, sparse attention | Lower asymptotic attention cost | Less uniform behavior across layers and more custom kernels |
-| KV-cache growth | GQA, MQA, MLA, sliding windows | Lower memory traffic during serving | More specialized implementation details |
+| KV-cache growth | GQA [[2]](#ref-2), MQA, MLA, sliding windows | Lower memory traffic during serving | More specialized implementation details |
 | Massive parameter counts | MoE layers | Higher capacity per unit inference compute | Routing and load-balancing complexity |
 | More computation without duplicating a layer block | Shared-depth loops | More transformations using the same block weights | Repeated computation, state management, and stability checks |
 | Throughput during decoding | MTP, speculative-friendly objectives | Faster generation paths | More training and serving coordination |
@@ -256,15 +256,32 @@ GPT-6.1 Terra and Claude Fable/Mythos 5.2 add hosted operating points, but their
 
 ## Qwen4: Separate Backbone, Active Compute, and Lookup Capacity
 
-**As of 2026-11-17.** Qwen's November 16 launch reports a 2.4T backbone, 71B active parameters per token, plus 328B n-gram embedding parameters. It combines three Gated DeltaNet layers per Qwen Sparse Attention layer, micro-block context selection, four gated residual branches, and second-layer n-gram lookup [[36]](#ref-36). These are provider disclosures; training data composition remains undisclosed. Smaller open models are announced/planned, not released weights.
+**As of 2026-11-17**, Qwen described the November 16 Qwen4-Max release as a 2.4T backbone with 71B parameters active per token plus 328B n-gram embedding parameters. Its design places three Gated DeltaNet layers per sparse attention layer and looks up n-grams at the second layer. The training mixture remains undisclosed [[36]](#ref-36).
 
-Engineering inference: active parameters estimate neither resident weight memory nor lookup traffic. Benchmark recurrent-state compression, sparse retrieval and lexical lookup separately; do not attribute a system-level gain to one component without ablations. This connects Chapters 5, 12 and 13: compute, stored capacity and recoverable context are different budgets.
+<a id="qwen4-storage"></a>
+
+### How can 3B active parameters come with over 100 GiB of weights?
+
+**As of 2026-12-13**, Qwen4-35B-A3B and its FP8 edition are separate released open-weight checkpoints. The card counts 3B active out of a 35B language backbone, plus 20B n-gram embeddings and a 2B multi-token prediction (MTP) module. Of 40 layers, 30 use Gated DeltaNet and ten use sparse attention. Each MoE layer selects eight of 256 routed experts and also runs one shared expert. The next token can choose different experts. [[48]](#ref-48) [[49]](#ref-49)
+
+Read `model.safetensors.index.json` for each revision. Divide `metadata.total_size` by $2^{30}$ to get GiB of tensor data. Each `weight_map` key names a tensor and each value names a file.
+
+| Checkpoint revision | Tensor bytes | GiB | Files | Tensor names |
+|---|---:|---:|---:|---:|
+| BF16 `c93e56b` [[50]](#ref-50) | 113,646,523,896 | 105.84 | 33 | 1,466 |
+| FP8 `96ea0a8` [[51]](#ref-51) | 60,156,564,986 | 56.03 | 33 | 64,361 |
+
+**The file count stays fixed while the number of names grows more than fortyfold.** The BF16 index groups first-layer experts under keys like `experts.gate_up_proj`. FP8 lists per-expert keys like `experts.0.gate_proj.weight` and has 31,488 keys ending in `.weight_scale_inv` across the checkpoint. Its configuration specifies 128 × 128 blocks and excludes the `lm_head` and token embeddings from conversion, among others. Counting names would mislead you about parameter count. Halving the BF16 bytes would underestimate storage. [[50]](#ref-50) [[51]](#ref-51) [[52]](#ref-52)
+
+<a href={withBasePath('/labs/qwen_index.py')} download>Fetch only the two indexes, verify their hashes and reproduce the table (Python 3.10+, standard library)</a>
+
+On a 64 GiB device, a single unchanged copy of the FP8 tensors would leave 7.97 GiB on paper. Allow for kernel repacking, temporary load buffers, activations, recurrent state and KV cache. Measure peak allocation separately during loading and long prefill. If offloading, record host memory and transfer stalls. Qwen also reports a December 7 MTP revision with unchanged main weights. Replay identical requests with MTP on and off, recording draft acceptance and time per emitted token to explain any speed change. [[48]](#ref-48) [[49]](#ref-49)
 
 <a id="glm-54-layer-reuse"></a>
 
 ## GLM-5.4: Reusing Layers Separates Depth from Capacity
 
-**As of 2026-11-24.** Z.ai's November 23 announcement describes a **750B-scale** Loop Transformer adapted from a pretrained GLM-5 base, with **28 shared layers executed twice** [[37]](#ref-37). Exact total/active parameter counts, the complete training mixture and a future weight license remain undisclosed.
+**As of 2026-11-24.** Z.ai's November 23 announcement describes a **750B-scale** Loop Transformer adapted from a pretrained GLM-5 base, with **28 shared layers executed twice** [[37]](#ref-37). Z.ai documents model selection separately for its Coding Plan [[38]](#ref-38). Exact total/active parameter counts, the complete training mixture and a future weight license remain undisclosed.
 
 Think of applying the same editing procedure to a revised draft. The procedure is reused, but its second application sees a changed representation and still takes work. A simple execution count makes this distinction concrete. Let $L$ be the original number of layers, $k$ the size of the shared block, and $r$ its iteration count. If all other layers execute once, the number of layer executions per forward pass is
 
@@ -473,3 +490,8 @@ For an agent comparison, record whether a result used a single model call or orc
 46. <a id="ref-46"></a>[Hugging Face Transformers, decoder passes and cache allocation](https://github.com/huggingface/transformers/blob/fa9c04ea60c5e1d2ecc38064442973fa1ddccc72/src/transformers/models/inkling2_loop/modeling_inkling2_loop.py#L1354-L1427).
 
 47. <a id="ref-47"></a>[PyTorch 2.15, tensor storage and views](https://docs.pytorch.org/docs/2.15/storage.html).
+48. <a id="ref-48"></a>Qwen. [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B).
+49. <a id="ref-49"></a>Qwen. [Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8).
+50. <a id="ref-50"></a>Qwen. [BF16 tensor index](https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/model.safetensors.index.json).
+51. <a id="ref-51"></a>Qwen. [FP8 tensor index](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/raw/96ea0a8503cae69ab63ba4710bce595e50d2998e/model.safetensors.index.json).
+52. <a id="ref-52"></a>Qwen. [FP8 quantization configuration](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/blob/main/config.json).

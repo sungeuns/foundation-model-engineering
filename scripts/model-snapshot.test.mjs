@@ -131,3 +131,14 @@ test('the bilingual GPT-6.2 request examples send the same case with each endpoi
     assert.ok(!responses.include?.includes('message.output_text.logprobs'));
   }
 });
+
+test('GPT-6.3 Astra reprices the full request after the last short-context token', () => {
+  execFileSync('python3', ['-B', '-c', `
+from decimal import Decimal
+from request_cost import text_request_usd
+
+cache = dict(cached_tokens=200_000, write_30m_tokens=50_000, write_12h_tokens=20_000)
+assert text_request_usd("gpt-6.3-astra", 272_000, 2_000, **cache) == Decimal("1.076")
+assert text_request_usd("gpt-6.3-astra", 272_001, 2_000, **cache) == Decimal("2.112016")
+`], { cwd: 'public/labs' });
+});

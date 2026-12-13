@@ -13,7 +13,7 @@ import AttentionMaskVisualizer from '../../../components/chapter-4/AttentionMask
 
 이 절에서는 추론 요청 하나를 따라가며 세 가지를 살펴봅니다. 각 층은 앞선 토큰 중 어디까지 볼 수 있을까요? 토큰 하나를 처리할 때 어떤 파라미터를 쓸까요? 다음 토큰으로 넘어갈 때 무엇이 메모리에 남을까요?
 
-[11월 24일 업데이트](#glm-54-레이어-재사용으로-깊이와-용량을-구분하기)에서는 GLM-5.4의 레이어 반복 구조와 GPT-6.2의 공개된 인터페이스를 추가합니다. 앞선 날짜가 붙은 표는 당시의 기록입니다.
+[Qwen4 공개 가중치](#qwen4-storage)에서 파일 용량을 직접 계산하고 [GLM-5.4](#glm-54-layer-reuse)에서 한 블록을 두 번 실행하는 비용을 살펴봅니다. 앞선 날짜가 붙은 표는 당시의 기록입니다.
 
 ---
 
@@ -98,7 +98,7 @@ Optical context compression은 마지막 범주에 속합니다. 스캔 문서, 
 
 | 모델 | 2026년 9월 15일 공개 상태 | 검증 가능한 아키텍처 정보 | 아직 공개되지 않은 것 |
 | :--- | :--- | :--- | :--- |
-| GLM-5.2 | MIT 라이선스 가중치와 설정 공개 | 753B MoE, 78개 레이어, 앞쪽 3개 dense layer, 256 routed + 1 shared expert, 토큰당 routed expert 8개, 1M position, DeepSeek Sparse Attention, IndexShare, MTP layer 1개 [[8]](#ref-8) [[9]](#ref-9) | 전체 pre-training corpus 구성과 filtering recipe |
+| GLM-5.2 | MIT 라이선스 가중치와 설정 공개 | 753B MoE, 78개 레이어, 앞쪽 3개 dense layer, 256 routed + 1 shared expert, 토큰당 routed expert 8개, 1M position, DeepSeek Sparse Attention, IndexShare, MTP layer 1개 [[8]](#ref-8) [[9]](#ref-9) [[10]](#ref-10) | 전체 pre-training corpus 구성과 filtering recipe |
 | Kimi K3 | 출시/open-weight; weights, technical report, MoonEP, FlashKDA, AgentEnv 공개 [[14]](#ref-14) | 2.8T parameter, native multimodality, 1M context, Kimi Delta Attention, Attention Residuals, Stable LatentMoE, 16-of-896 expert routing [[11]](#ref-11) [[14]](#ref-14) | 정확한 pre-training data mixture와 전체 filtering recipe는 미공개 |
 | Qwen3.7 | agent 중심 Qwen 세대로 공개 | 1M-context 제품 설정과 long-horizon agent 사례 [[12]](#ref-12) | 이 정보는 Qwen3.8 내부 구조의 증거가 아님 |
 | Qwen3.8-2.4T-A95B (downloadable checkpoint) | Qwen3.8-2.4T-A95B로 출시/open-weight [[15]](#ref-15) | 공개 weights와 configuration으로 2.4T total parameter, 95B active parameter, native 262,144 위치와 문서화된 문맥 확장 확인 [[13]](#ref-13) [[15]](#ref-15) | 정확한 corpus mixture와 전체 data-filtering 및 post-training recipe는 미공개 |
@@ -154,7 +154,7 @@ Engram은 토큰 조건의 lookup을 MoE 연산과 함께 사용하는 방향을
 | 설계 압력 | 자주 쓰이는 대응 | 얻는 것 | 치르는 대가 |
 | :--- | :--- | :--- | :--- |
 | 긴 컨텍스트 | hybrid linear attention, local attention, sparse attention | 낮은 attention 비용 | 레이어별 동작이 덜 균일해지고 custom kernel 의존성이 커짐 |
-| KV cache 증가 | GQA, MQA, MLA, sliding windows | 서빙 메모리와 대역폭 절감 | 구현이 더 특수해짐 |
+| KV cache 증가 | GQA [[2]](#ref-2), MQA, MLA, sliding windows | 서빙 메모리와 대역폭 절감 | 구현이 더 특수해짐 |
 | 거대한 파라미터 수 | MoE 레이어 | 추론 비용 대비 더 큰 용량 | routing과 load balancing 복잡도 |
 | 레이어 블록을 복제하지 않고 연산 확대 | 같은 가중치를 쓰는 반복 구조 | 같은 블록 가중치로 더 많은 변환 수행 | 반복 연산, 상태 관리, 안정성 검증 |
 | 디코딩 처리량 | MTP, speculative-friendly objective | 더 빠른 생성 경로 | 학습/서빙 협업 설계 필요 |
@@ -256,15 +256,32 @@ GPT-6.1 Terra와 Claude Fable/Mythos 5.2는 새로운 hosted 선택지를 제공
 
 ## Qwen4: Backbone·활성 연산·조회 용량을 구분하기
 
-**As of 2026-11-17.** 11월 16일 Qwen 발표는 2.4T backbone, 토큰당 71B 활성 매개변수, 별도의 328B n-gram embedding을 공개했습니다. Qwen Sparse Attention 한 층마다 Gated DeltaNet 세 층을 배치하고, micro-block 문맥 선택, 네 개의 gated residual 경로, 두 번째 층의 n-gram 조회를 결합합니다 [[36]](#ref-36). 제공자 공개 내용이며 학습 데이터 구성은 미공개입니다. 소형 open 모델은 announced/planned 상태로, 공개된 가중치가 아닙니다.
+**2026-11-17 기준** Qwen은 11월 16일 공개한 Qwen4-Max의 본체가 2.4T이고 토큰마다 71B가 활성화되며, 별도로 n-gram 임베딩 328B가 있다고 설명했습니다. 희소 어텐션 한 층마다 Gated DeltaNet 세 층을 배치하고 두 번째 층에서 n-gram을 조회합니다. 학습 데이터 구성은 미공개입니다 [[36]](#ref-36).
 
-공학적 해석: 활성 매개변수만으로 상주 가중치 메모리나 조회 트래픽을 추정할 수 없습니다. 순환 상태 압축, 희소 검색, 어휘 조회를 따로 평가하고 ablation 없이 시스템 개선을 한 구성요소의 효과로 돌리지 마세요. 5·12·13장이 다루는 연산량, 저장 용량, 복원 가능한 문맥은 서로 다른 예산입니다.
+<a id="qwen4-storage"></a>
+
+### 토큰당 3B가 활성화되는데 왜 100 GiB가 넘을까?
+
+**2026-12-13 기준** Qwen4-35B-A3B와 FP8판은 가중치가 공개된 별도 체크포인트입니다. 모델 카드에서는 언어 모델 본체 35B 중 3B가 활성화되며, 여기에 n-gram 임베딩 20B와 다중 토큰 예측(MTP) 모듈 2B가 더해진다고 설명합니다. 40개 층 중 30개는 Gated DeltaNet, 10개는 희소 어텐션을 씁니다. 각 MoE 층은 라우팅 대상 전문가 256개 중 8개를 고르고 공유 전문가 하나를 함께 씁니다. 다음 토큰은 다른 전문가를 고를 수 있습니다. [[48]](#ref-48) [[49]](#ref-49)
+
+모델명 대신 두 리비전의 `model.safetensors.index.json` 을 읽어 봅시다. `metadata.total_size` 를 $2^{30}$ 으로 나누면 텐서 용량이 GiB로 나옵니다. `weight_map` 의 키는 텐서 이름이고 값은 파일명입니다.
+
+| 체크포인트 리비전 | 텐서 용량(바이트) | GiB | 파일 수 | 텐서 이름 수 |
+|---|---:|---:|---:|---:|
+| BF16 `c93e56b` [[50]](#ref-50) | 113,646,523,896 | 105.84 | 33 | 1,466 |
+| FP8 `96ea0a8` [[51]](#ref-51) | 60,156,564,986 | 56.03 | 33 | 64,361 |
+
+**파일 수는 같은데 텐서 이름이 40배 넘게 늘었습니다.** BF16 색인은 첫 층의 전문가를 `experts.gate_up_proj` 처럼 묶습니다. FP8 색인에는 `experts.0.gate_proj.weight` 처럼 전문가별로 나뉜 키가 있고, 전체에서 `.weight_scale_inv` 로 끝나는 키만 31,488개입니다. FP8 설정은 128×128 블록을 지정하고 출력층 `lm_head` 와 토큰 임베딩 등은 변환에서 제외합니다. 텐서 이름 수로 파라미터 수를 비교하거나 BF16 용량을 무조건 반으로 나누면 틀리는 이유입니다. [[50]](#ref-50) [[51]](#ref-51) [[52]](#ref-52)
+
+<a href={withBasePath('/labs/qwen_index.py')} download>두 색인만 내려받아 해시와 계산 결과 확인하기(Python 3.10 이상, 표준 라이브러리)</a>
+
+64 GiB 장치에 FP8 텐서를 그대로 한 벌 올린다고 가정하면 산술상 7.97 GiB가 남습니다. 실제로는 커널에 맞춘 재배치, 로딩 중 임시 버퍼, 활성값, 순환 상태와 KV 캐시가 필요합니다. 로딩 시점과 긴 입력 처리 시점의 최대 메모리를 따로 재고, 오프로딩한다면 호스트 메모리와 전송 지연도 기록하세요. 12월 7일에는 본체를 그대로 두고 MTP를 갱신했다고 합니다. 같은 요청으로 MTP를 켜고 끄면서 제안 토큰 채택률과 실제 출력 토큰당 시간을 함께 재야 속도 변화를 해석할 수 있습니다. [[48]](#ref-48) [[49]](#ref-49)
 
 <a id="glm-54-layer-reuse"></a>
 
 ## GLM-5.4: 레이어 재사용으로 깊이와 용량을 구분하기
 
-**As of 2026-11-24.** Z.ai의 11월 23일 발표는 사전 학습된 GLM-5 기반 모델을 변환한 **750B 규모** 의 Loop Transformer를 설명합니다. **공유 레이어 28개를 두 번 실행** 합니다 [[37]](#ref-37). 정확한 전체·활성 매개변수 수, 전체 학습 데이터 혼합, 향후 공개할 가중치의 라이선스는 미공개입니다.
+**As of 2026-11-24.** Z.ai의 11월 23일 발표는 사전 학습된 GLM-5 기반 모델을 변환한 **750B 규모** 의 Loop Transformer를 설명합니다. **공유 레이어 28개를 두 번 실행** 합니다 [[37]](#ref-37). Coding Plan에서 모델을 선택하는 방법은 서비스 문서에서 확인할 수 있습니다 [[38]](#ref-38). 정확한 전체·활성 매개변수 수, 전체 학습 데이터 혼합, 향후 공개할 가중치의 라이선스는 미공개입니다.
 
 수정한 초고에 같은 편집 절차를 다시 적용한다고 생각해 봅시다. 절차는 재사용하지만 두 번째 적용은 달라진 표현을 입력으로 받으며, 여전히 작업이 필요합니다. 간단한 실행 횟수 식으로 이 차이를 구분할 수 있습니다. 원래 레이어 수를 $L$, 공유 블록의 레이어 수를 $k$, 반복 횟수를 $r$이라고 하겠습니다. 나머지 레이어를 한 번씩 실행한다면, 한 번의 순전파에서 실행하는 레이어의 총횟수는 다음과 같습니다.
 
@@ -473,3 +490,8 @@ print(kept.nbytes, kept.untyped_storage().nbytes())       # 192 256
 46. <a id="ref-46"></a>[Hugging Face Transformers의 디코더 반복과 캐시 할당 구현](https://github.com/huggingface/transformers/blob/fa9c04ea60c5e1d2ecc38064442973fa1ddccc72/src/transformers/models/inkling2_loop/modeling_inkling2_loop.py#L1354-L1427).
 
 47. <a id="ref-47"></a>[PyTorch 2.15의 텐서 저장 공간과 뷰 설명](https://docs.pytorch.org/docs/2.15/storage.html).
+48. <a id="ref-48"></a>Qwen. [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B).
+49. <a id="ref-49"></a>Qwen. [Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8).
+50. <a id="ref-50"></a>Qwen. [BF16 tensor index](https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/model.safetensors.index.json).
+51. <a id="ref-51"></a>Qwen. [FP8 tensor index](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/raw/96ea0a8503cae69ab63ba4710bce595e50d2998e/model.safetensors.index.json).
+52. <a id="ref-52"></a>Qwen. [FP8 quantization configuration](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/blob/main/config.json).

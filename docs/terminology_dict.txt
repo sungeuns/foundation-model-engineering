@@ -30,3 +30,6 @@ estimand = 추정 대상
 noninferiority = 비열등성
 cluster bootstrap = 집단 단위 부트스트랩
 induction head = 귀납 헤드
+weight editing = 가중치 편집
+rank-one update = 랭크 1 갱신
+hypernetwork = 하이퍼네트워크

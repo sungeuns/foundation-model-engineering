@@ -86,6 +86,10 @@ export const teachingLabGroups = [
     id: 'cache-memory',
     title: localized('How much cache does a batch need?', '배치 하나에 캐시가 얼마나 필요할까?'),
     tasks: [
+      task('/chapter-4/various-llm-architectures', 'qwen4-storage',
+        'Budget memory before allocating cache. Read two Qwen4 checkpoint indexes without downloading weights.',
+        '캐시 공간을 정하기 전에 Qwen4 색인 두 개로 가중치 용량을 계산하세요. 가중치 다운로드는 필요 없습니다.',
+        [file('python', '/labs/qwen_index.py')]),
       task(cacheChapter, 'mixed-request-budget',
         'Fit requests of different lengths into a fixed KV memory budget.',
         '길이가 다른 요청들을 정해진 KV 메모리 안에 배치하세요.',
@@ -139,6 +143,10 @@ export const teachingLabGroups = [
     id: 'release-decisions',
     title: localized('What would change a release decision?', '어떤 결과가 나오면 배포 결정을 바꿀까?'),
     tasks: [
+      task('/chapter-19/mechanistic-interpretability', 'weight-edit-lab',
+        'Change one answer with a rank-one edit. Check which other scores move and how selection can inflate gains.',
+        '랭크 1 편집으로 답을 하나 바꿔 보세요. 다른 점수의 변화와 후보 선별 효과도 계산합니다.',
+        [file('python', '/labs/weight_edit.py')]),
       task('/chapter-17/experimental-design-and-uncertainty', 'release-lab',
         'Compare paired synthetic evaluations with the same gain and different retention outcomes.',
         '목표 점수 상승폭은 같지만 기존 능력 유지 결과는 다른 두 합성 평가를 비교하세요.',

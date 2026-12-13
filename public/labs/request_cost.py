@@ -1,9 +1,11 @@
-"""Standard text requests with optional prompt caching, USD. Rates checked 2026-11-25.
+"""Standard text requests with optional prompt caching, USD. Rates as of 2026-11-25 for GPT-6.2
+and 2026-12-13 for GPT-6.3. Excludes tools, audio and tier discounts.
 
 Foundation Model Engineering, section 17.6
 English: https://sungeuns.github.io/foundation-model-engineering/chapter-17/commercial-model-benchmarks/#long-context-cost
 Korean: https://sungeuns.github.io/foundation-model-engineering/ko/chapter-17/commercial-model-benchmarks/#long-context-cost
 
+https://developers.openai.com/api/docs/models/gpt-6.3-astra
 https://developers.openai.com/api/docs/models/gpt-6.2-sol
 https://developers.openai.com/api/docs/models/gpt-6.2-astra
 https://developers.openai.com/api/docs/guides/background
@@ -16,6 +18,7 @@ from decimal import Decimal
 
 RATES_PER_MILLION = {
     "gpt-6.2-sol": (Decimal("2"), Decimal("10")),
+    "gpt-6.3-astra": (Decimal("8"), Decimal("40")),
     "gpt-6.2-astra": (Decimal("8"), Decimal("40")),
 }
 

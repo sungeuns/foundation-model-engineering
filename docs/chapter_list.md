@@ -32,7 +32,7 @@
 * **4.2 Decoder-only (GPT-style):** Causal Language Modeling과 차세대 생성 모델의 주류화.
 * **4.3 Encoder-Decoder (T5/BART):** 원문과 출력의 길이가 다를 때 교차 어텐션의 마스크를 검산하고 T5와 BART의 복원 정답을 비교.
 * **4.4 Hybrid & Prefix LM:** 다양한 입출력 구조에 따른 학습 효율성 비교.
-* **4.5 다양한 LLM 아키텍처와 최신 트렌드:** Hybrid/linear/sparse attention, MLA, MoE, MTP와 Causal Encoder-Decoder·조건부 메모리를 공개 범위와 함께 비교.
+* **4.5 다양한 LLM 아키텍처와 최신 트렌드:** Hybrid/linear/sparse attention, MLA, MoE, MTP와 Causal Encoder-Decoder·조건부 메모리를 공개 범위와 함께 비교. Qwen4의 BF16·FP8 색인으로 텐서 용량 계산.
 * **Summary:** 목적에 따라 달라지는 모델 아키텍처의 유형과 생성형 AI에서 Decoder-only가 널리 쓰이는 이유를 분석합니다.
 
 ### **Chapter 5: Scaling Mixture of Experts (MoE)**
@@ -157,7 +157,7 @@
 * **17.3 Elo Rating & Leaderboards:** LMSYS Chatbot Arena와 같은 인간 선호도 기반 평가.
 * **17.4 Contamination Issues:** 학습 데이터에 평가셋이 포함되는 문제와 검증법.
 * **17.5 Production Evaluation and Release Gates:** 오프라인 평가와 평가자 보정, 점진 배포, 롤백을 연결하고 목표 점수가 올랐어도 배포를 막아야 하는 사례를 검산.
-* **17.6 Commercial and Open-weight Model Benchmarks:** 2026-12-09에 종량제 단가를 확인한 GLM-5.4·GPT-6.2 Astra/Sol·Gemini 4 Neon/Carbon 등을 포함한 45개 프로필. 공개 상태·평가 설정·가격 가정을 구분하고 Python 예제로 긴 문맥 비용을 계산.
+* **17.6 Commercial and Open-weight Model Benchmarks:** 2026-12-13 기준 평가 설정 8개와 별도의 49개 프로필. GPT-6.3 Astra 지속 추론, 기한 내 성공률, 공개 가중치와 호스팅 비용, Python 긴 문맥 요금 계산.
 * **17.7 Experimental Design and Uncertainty:** 실험 설계와 불확실성.
 * **Summary:** 모델의 '진짜 실력'을 객관적이고 공정하게 측정하기 위한 평가 방법론과 지표를 다룹니다.
 
@@ -171,7 +171,7 @@
 
 ### **Chapter 19: Interpretability & Science of LLMs**
 
-* **19.1 Mechanistic Interpretability:** 네 토큰으로 귀납 헤드의 읽기 위치를 추적하고, SmolLM2에서 헤드 하나의 출력을 끈 뒤 예측이 얼마나 달라지는지 CPU로 측정.
+* **19.1 Mechanistic Interpretability:** SmolLM2 귀납 헤드의 출력 제거 실험, SELFWRITE와 가중치 편집 연구, 랭크 1 편집의 부작용과 후보 선별 효과 실습.
 * **19.2 Logit Lens & Attention Visualization:** 내부 상태가 어떻게 최종 토큰을 결정하는지 시각화.
 * **19.3 Probing Classifiers:** 모델 내부에 특정 지식이 저장되어 있는지 테스트하는 법.
 * **19.4 Sparse Autoencoders (SAE):** 겹쳐진 특징(Superposition)을 분리하여 해석하는 최신 기술.

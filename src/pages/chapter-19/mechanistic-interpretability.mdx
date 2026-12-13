@@ -5,6 +5,7 @@ lang: en
 ---
 
 import { withBasePath } from '../../utils/paths.js';
+import WeightEditLab from '../../components/chapter-19/WeightEditLab.tsx';
 import InductionHeadVisualizer from '../../components/chapter-19/InductionHeadVisualizer.tsx';
 
 # 19.1 Mechanistic Interpretability
@@ -125,6 +126,67 @@ In their 2025 circuit-tracing study, Ameisen and colleagues trained a replacemen
 
 For the delivery-date example, record the difference between the new-date and old-date logits. On prompts that differ only in the date, patch a candidate activation and compare the change in this difference with a control intervention. Repeat on held-out dates and document layouts. Report the cases where the intervention has no effect, too.
 
+<a id="selfwrite"></a>
+
+### Can a language model write its own weights?
+
+Zeroing the head above changed one forward pass. Change its output matrix and **every subsequent prompt** runs through the edited layer. Suppose the assistant now quotes the right delivery date. Did we repair a rule for reading dates, or just bias the model toward Friday? Test a second order due on Monday.
+
+Ask **who computes the numbers** in the weight update. These studies give different answers.
+
+| Method | What is generated? | What changes at inference? |
+|---|---|---|
+| SEAL [[8]](#ref-8) | The LLM proposes examples and update instructions. A fine-tuning optimizer computes the update. | The adapted model can retain the change after the examples leave context. |
+| Doc-to-LoRA [[9]](#ref-9) | A trained hypernetwork maps context to adapter weights in a forward pass. | Subsequent queries can reuse the adapter. Check what details it loses against a full-context baseline. |
+| WeightCode [[10]](#ref-10) | A frozen LLM writes an executable program that modifies a target network. | The target changes. The program author stays fixed. |
+| SELFWRITE [[11]](#ref-11) | The current model inspects weights and activations and programs its own low-rank update without a gradient step. | After a successful merge, the edited model writes the next program. |
+
+The last two require access to the target tensors. An API that lets a model spend longer revising a solution, such as [Astra's persistent mode](/chapter-17/commercial-model-benchmarks#astra-persistent), provides no evidence of a weight change.
+
+Figure 3 of SELFWRITE sketches a program that contrasts mean activations on wrong and right answers. Let the unit column vector $u$ point along that contrast. For an output projection $W$, attenuate that direction by a fraction $\beta$. For any input $x$ the result satisfies [[11]](#ref-11)
+
+$$
+W' = W-\beta u(u^\top W),\qquad u^\top W'x=(1-\beta)u^\top Wx.
+$$
+
+The update is an outer product of a column and a row, so its rank is at most one. With $\beta=0.5$, the component along $u$ halves for **every input**. If wrong answers were simply longer, this could suppress useful long calculations too. Estimate the direction again after matching length and difficulty, and compare with attenuating a random direction. This is an illustrative program. The accepted edits need not all have this form.
+
+<a id="weight-edit-lab"></a>
+
+### Can a rank-one edit change just one answer?
+
+Start with a two-score linear layer $W=I_2$. For input $x$, the sign of the first score minus the second decides between A and B. We want the target $k=(1,0)^\top$ to switch from A to B. Add $d=(-1,1)^\top$ to its scores. One family of edits uses a read direction $v$ with $v^\top k=1$ and strength $\alpha$ between zero and one.
+
+$$
+\Delta W=\alpha d v^\top,\qquad (W+\Delta W)x=Wx+\alpha d(v^\top x).
+$$
+
+At full strength the target receives exactly $d$. Every other input receives a multiple of the same vector. ROME also uses rank-one updates to edit factual associations [[12]](#ref-12). This two-score example isolates the algebra. It skips layer localization, key statistics and target optimization.
+
+Try $v=(1,0)^\top$. For a neighbor $x=(\rho,-1)^\top$, the margin goes from $\rho+1$ to $1-\rho$ at full strength. **Predict the first value of $\rho$ that produces a tie.** Then protect the neighbor by setting $v=(1,\rho)^\top$. Its dot product with the neighbor is zero. Watch the control $(0,1)^\top$.
+
+<WeightEditLab lang="en" client:visible />
+
+At $\rho=1.5$ and $\alpha=1$, protection restores the neighbor's margin from $-0.5$ to $2.5$. The control still chooses B, yet its margin moves from $-1$ to $-4$. Checking only the winning token would miss this. The edit's Frobenius norm, $\|\Delta W\|_F=\alpha\|d\|_2\|v\|_2$, grows from 1.414 to 2.550. If the neighbor were an exact nonzero multiple of the target, no linear edit could protect it while moving the target.
+
+### How much did the editor learn from selection?
+
+In the November 2026 SELFWRITE preprint, eight sessions per generation propose edits to Qwen3.8-27B. Each changed matrix has a rank cap of 64 on its update and a relative Frobenius norm cap of 0.1. The authors select the largest strictly positive paired gain on 500 gate problems, merge in BF16 and let the winner propose more edits. Four merges occurred in five generations. The authors used eight GPUs. Forward sampling and scoring still cost compute. [[11]](#ref-11)
+
+On **500 separate DAPO-Math test problems**, the authors report 76.30% → 77.75% for avg@4 and 82.60% → 84.80% for pass@4 (Table 2). With four samples per problem at fixed decoding settings, the first counts 29 additional correct samples out of 2,000 net. The second counts 11 additional problems with at least one success out of 500 net. Neither tells us how many previously correct problems broke. For uncertainty, resample paired problems with their four answers together. [[11]](#ref-11)
+
+The gate gained 2.50 percentage points on avg@4. Its problems were hidden, but its decisions and feedback shaped later proposals. To see why this matters, try a **separate null experiment**. Fix an incumbent at 250 correct out of 500. Give each of eight independent candidates a fair coin for each answer. Keep the incumbent unless a candidate beats it. For one candidate's correct count $X$, let $F(j)=P(X\le j)$ and let $M$ be the best count including the incumbent.
+
+$$
+\mathbb{E}[M-250]=\sum_{j=250}^{499}\big(1-F(j)^8\big).
+$$
+
+Each term is the probability that someone clears one more threshold. The expected apparent gain is **3.183 percentage points** on the gate and zero on fresh fair coins. Real edits share a base model, problems and history. This calculation illustrates selection pressure and cannot be subtracted from the paper's result.
+
+<a href={withBasePath('/labs/weight_edit.py')} download>Reproduce both calculations in Python 3.10+ (standard library)</a>
+
+For a replication, freeze the parent checkpoint, tokenizer, prompt template, grader and decoding settings. Compare against the unchanged parent, norm-matched random edits and a frozen editor with the same search budget. Isolate generated code from credentials, the network and evaluation data. Save each program, delta and parent hash. Reject nonfinite updates and check paraphrases, neighboring facts, unrelated skills and earlier edits after every merge. Reserve a fresh [paired release evaluation](/chapter-17/experimental-design-and-uncertainty#release-lab) for the final candidate. Restore the immutable parent on a critical regression. Subtracting a delta after rounding can lose information.
+
 ## 7. Summary and Open Questions
 
 There are three results worth writing down separately: the behavior changes when the prompt changes, an internal signal tracks that change, and an intervention on the signal changes the behavior. Each answers a different question. [Section 19.2 compares attention maps with intermediate vocabulary readouts](../logit-lens-and-attention-visualization/), and [Section 19.4 examines features that share activation dimensions.](../sparse-autoencoders-sae/)
@@ -151,6 +213,16 @@ There are three results worth writing down separately: the behavior changes when
 *Both earlier A tokens have visible successors. Positions 1 and 4 hold B and C. Choosing a winner requires information the rule does not specify, such as the learned attention weights and each source's contribution to the vocabulary logits.*
 </details>
 
+<details>
+<summary>Quiz 5: Why can the control move when both neighbor scores are protected?</summary>
+*The read direction was chosen to have zero dot product with the neighbor. Its dot product with the control equals the neighbor's first coordinate, so increasing that coordinate amplifies the change on the control.*
+</details>
+
+<details>
+<summary>Quiz 6: Can you report the gate as a final test if the editor never reads its questions?</summary>
+*Accepting or rejecting a candidate conveys information. Repeated selection shapes later proposals, so reserve separate problems for the final comparison.*
+</details>
+
 ## References
 
 1. <a id="ref-1"></a>Olah, C., et al. (2020). [Zoom In: An Introduction to Circuits](https://distill.pub/2020/circuits/zoom-in/).
@@ -160,3 +232,8 @@ There are three results worth writing down separately: the behavior changes when
 5. <a id="ref-5"></a>Ameisen, E., et al. (2025). [Circuit Tracing: Revealing Computational Graphs in Language Models](https://transformer-circuits.pub/2025/attribution-graphs/methods.html).
 6. <a id="ref-6"></a>PyTorch. [MultiheadAttention](https://docs.pytorch.org/docs/2.15/generated/torch.nn.MultiheadAttention.html).
 7. <a id="ref-7"></a>Hugging Face. [SmolLM2-135M base checkpoint and model card](https://huggingface.co/HuggingFaceTB/SmolLM2-135M/blob/93efa2f097d58c2a74874c7e644dbc9b0cee75a2/README.md).
+8. <a id="ref-8"></a>Zweiger et al. (2025). [Self-Adapting Language Models](https://arxiv.org/abs/2506.10943).
+9. <a id="ref-9"></a>Charakorn et al. (2026). [Doc-to-LoRA](https://arxiv.org/abs/2602.15902).
+10. <a id="ref-10"></a>Li et al. (2026). [WeightCode](https://arxiv.org/abs/2611.25476).
+11. <a id="ref-11"></a>Zhang & Li (2026). [Recursive Self-Editing, Algorithm 1 and Table 2](https://arxiv.org/html/2611.29513v1).
+12. <a id="ref-12"></a>Meng et al. (2022). [Locating and Editing Factual Associations in GPT](https://arxiv.org/abs/2202.05262).
